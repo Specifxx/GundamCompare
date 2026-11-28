@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-11-28T01:35:14.681Z",
+ "generatedAt": "2026-11-28T23:46:18.295Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,9 +19,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619080_200w.jpg",
-   "refCents": 5484,
+   "refCents": 5290,
    "refLabel": "TCGplayer market price",
-   "savingPct": 45
+   "savingPct": 43
   },
   {
    "kind": "deal",
@@ -55,29 +55,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Starter Deck 09: Destiny Ignition",
-   "url": "https://www.gundamcompare.com/card/starter-deck-09-destiny-ignition",
-   "cents": 5000,
-   "currency": "USD",
-   "store": "PixelThat TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5841,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
    "title": "Starter Deck 03: Zeon's Rush",
    "url": "https://www.gundamcompare.com/card/starter-deck-03-zeons-rush",
    "cents": 5000,
    "currency": "USD",
    "store": "PixelThat TCG",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5758,
+   "refCents": 5711,
    "refLabel": "TCGplayer market price",
-   "savingPct": 13
+   "savingPct": 12
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Starter Deck 09: Destiny Ignition",
+   "url": "https://www.gundamcompare.com/card/starter-deck-09-destiny-ignition",
+   "cents": 5000,
+   "currency": "USD",
+   "store": "PixelThat TCG",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
+   "refCents": 5684,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 12
   },
   {
    "kind": "deal",
@@ -89,9 +89,9 @@
    "currency": "USD",
    "store": "Retrofix Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 16085,
+   "refCents": 15918,
    "refLabel": "TCGplayer market price",
-   "savingPct": 13
+   "savingPct": 12
   },
   {
    "kind": "preorder",
@@ -136,6 +136,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
+   "title": "HG 1/144 MS-06F Zaku II F Type Solari Custom (Gundam Requiem For Vengeance)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-zaku-ii-f-type-solari",
+   "cents": 2099,
+   "currency": "AUD",
+   "store": "Frontline Hobbies",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-zaku-ii-f-type-solari-requiem-for-vengeance-gp.jpg?v=1737742327",
+   "refCents": 3499,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
    "title": "HG 1/144 Char's Zaku (GQ)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-chars-zaku-gq",
    "cents": 2599,
@@ -171,20 +185,6 @@
    "store": "HobbyTech Toys",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78nt-1-gundam-nt-1-alex-gp.jpg?v=1745270454",
    "refCents": 3174,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 Gundam Jiyan Altron",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-jiyan-altron",
-   "cents": 2099,
-   "currency": "AUD",
-   "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgbd-gundam-jiyan-altron-gpr.jpg?v=1737672502",
-   "refCents": 3375,
    "refLabel": "median store price",
    "savingPct": 38
   },
