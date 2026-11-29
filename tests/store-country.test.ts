@@ -13,6 +13,7 @@ test("Prime Protector is priced as Austria, in EUR", () => {
   assert.equal(countryOf(s), "AT");
 });
 
-test("every other eurozone store still defaults to ES", () => {
-  for (const s of STORES.filter((x) => x.market === "EU" && !x.country)) assert.equal(countryOf(s), "ES");
+// A country override is a decision (DECISIONS.md): the list is pinned, so a new one is added here on purpose.
+test("only the stores listed here override their market's country", () => {
+  assert.deepEqual(STORES.filter((x) => x.country).map((x) => x.key).sort(), ["primeprotector"]);
 });
