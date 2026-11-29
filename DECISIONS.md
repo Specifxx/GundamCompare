@@ -3142,7 +3142,7 @@ code, credit or countdown (`tests/offer-calendar.test.ts`). The card keeps its r
 never while typing; after the sale its ✕ keeps it away for 7 days instead of for good. Both re-read the clock in the browser, so the
 switch needs no build. Change a partner line only after reading its page again.
 
-## 2026-11-29: Prime Protector is asked for prices as Austria
+## 2026-11-29 — Prime Protector is asked for prices as Austria
 
 Prime Protector (primeprotector.at), one of the 62 eurozone shops of the EU sweep (#261), failed the import's currency check
 every day since 26 Nov: asked with `?country=ES` (the eurozone default in `countryOf`) its Shopify Markets answers in US
