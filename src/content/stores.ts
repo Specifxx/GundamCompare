@@ -183,7 +183,7 @@ export const STORES: StoreConfig[] = [
   { key: "pokemillon", name: "POKEMILLON - La Tienda Pokémon", base: "https://www.pokemillon.com", market: "EU", collections: ["gundam-tcg"], kind: "both" },
   { key: "pokepower", name: "PokePower", base: "https://poke-power.eu", market: "EU", collections: ["gundam-card-game"], kind: "sealed" },
   { key: "poneglyphcards", name: "PoneglyphCards", base: "https://poneglyphcards.it", market: "EU", collections: ["box-gundam-eng"], kind: "sealed" },
-  { key: "primeprotector", name: "Prime Protector", base: "https://primeprotector.at", market: "EU", collections: ["gundam-card-game"], kind: "sealed" },
+  { key: "primeprotector", name: "Prime Protector", base: "https://primeprotector.at", market: "EU", country: "AT", collections: ["gundam-card-game"], kind: "sealed" },
   { key: "ronintcg", name: "Ronin il Covo dei Samurai", base: "https://ronintcg.it", market: "EU", collections: ["gundam"], kind: "sealed" },
   { key: "sarumangames", name: "Saruman Games", base: "https://sarumangames.es", market: "EU", collections: ["gundam-tcg"], kind: "sealed" },
   { key: "sgames", name: "S-Games", base: "https://s-games.at", market: "EU", collections: ["gundam-tcg"], kind: "sealed" },
