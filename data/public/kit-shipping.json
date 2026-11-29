@@ -1,14 +1,38 @@
 {
  "401games": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Toronto",
   "fee": 1095,
-  "freeFrom": 19045,
-  "paidAt": 17250,
-  "maxTested": 19045
+  "freeFrom": 17146,
+  "paidAt": 15530,
+  "maxTested": 17146
+ },
+ "bananagames": {
+  "at": "2026-11-29",
+  "to": "Toronto",
+  "fee": 1599,
+  "freeFrom": null,
+  "paidAt": 31063,
+  "maxTested": 31063
+ },
+ "bentogaming": {
+  "at": "2026-11-29",
+  "to": "Toronto",
+  "fee": 2500,
+  "freeFrom": null,
+  "paidAt": 31760,
+  "maxTested": 31760
+ },
+ "clawmebaby": {
+  "at": "2026-11-29",
+  "to": "Toronto",
+  "fee": 1099,
+  "freeFrom": 26832,
+  "paidAt": 24184,
+  "maxTested": 26832
  },
  "dragoongaming": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "London",
   "fee": 600,
   "freeFrom": 6400,
@@ -16,7 +40,7 @@
   "maxTested": 6400
  },
  "gaijingadgets": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "London",
   "fee": 389,
   "freeFrom": 10498,
@@ -24,7 +48,7 @@
   "maxTested": 10498
  },
  "galactictoys": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "New York",
   "fee": 865,
   "freeFrom": null,
@@ -32,12 +56,20 @@
   "maxTested": 31280
  },
  "gamesportal": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 966,
   "freeFrom": null,
   "paidAt": 30000,
   "maxTested": 30000
+ },
+ "gapgames": {
+  "at": "2026-11-29",
+  "to": "Sydney",
+  "fee": 1000,
+  "freeFrom": null,
+  "paidAt": 30588,
+  "maxTested": 30588
  },
  "generalgames": {
   "at": "2026-11-22",
@@ -48,15 +80,23 @@
   "maxTested": 30800
  },
  "goodgames": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 950,
-  "freeFrom": 9380,
-  "paidAt": 7985,
-  "maxTested": 9380
+  "freeFrom": 9356,
+  "paidAt": 7967,
+  "maxTested": 9356
+ },
+ "gundamplacestore": {
+  "at": "2026-11-29",
+  "to": "New York",
+  "fee": 1099,
+  "freeFrom": null,
+  "paidAt": 30477,
+  "maxTested": 30477
  },
  "gundamplanet": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "New York",
   "fee": 800,
   "freeFrom": 15255,
@@ -64,39 +104,39 @@
   "maxTested": 27120
  },
  "hearnshobbies": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 1399,
-  "freeFrom": 15791,
-  "paidAt": 15391,
-  "maxTested": 17590
+  "freeFrom": 15917,
+  "paidAt": 15499,
+  "maxTested": 17734
  },
  "hobbyco": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 990,
   "freeFrom": 13000,
-  "paidAt": 11990,
+  "paidAt": 12240,
   "maxTested": 13000
  },
  "hobbykitz": {
-  "at": "2026-11-13",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 800,
-  "freeFrom": 11200,
-  "paidAt": 10500,
-  "maxTested": 12800
+  "freeFrom": 10500,
+  "paidAt": 9900,
+  "maxTested": 12000
  },
  "hobbytechtoys": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 1495,
-  "freeFrom": 25545,
+  "freeFrom": 25725,
   "paidAt": 25241,
-  "maxTested": 27344
+  "maxTested": 25725
  },
  "japanfigure": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "New York",
   "fee": 2217,
   "freeFrom": null,
@@ -104,15 +144,15 @@
   "maxTested": 30020
  },
  "lvlupgaming": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "London",
   "fee": 300,
   "freeFrom": 9180,
-  "paidAt": 6240,
+  "paidAt": 5700,
   "maxTested": 9180
  },
  "megaculture": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 2000,
   "freeFrom": null,
@@ -120,31 +160,63 @@
   "maxTested": 31600
  },
  "metrohobbiesau": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Sydney",
   "fee": 1299,
   "freeFrom": 15990,
   "paidAt": 15690,
   "maxTested": 25584
  },
+ "nerdzoic": {
+  "at": "2026-11-29",
+  "to": "New York",
+  "fee": 821,
+  "freeFrom": null,
+  "paidAt": 31287,
+  "maxTested": 31287
+ },
  "pandahobby": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Toronto",
   "fee": 0,
-  "freeFrom": 1600,
+  "freeFrom": 1610,
   "paidAt": 0,
-  "maxTested": 1600
+  "maxTested": 1610
+ },
+ "principalityofg": {
+  "at": "2026-11-29",
+  "to": "Sydney",
+  "fee": 3500,
+  "freeFrom": null,
+  "paidAt": 30644,
+  "maxTested": 30644
+ },
+ "pucapucagames": {
+  "at": "2026-11-29",
+  "to": "London",
+  "fee": 400,
+  "freeFrom": 21900,
+  "paidAt": 19500,
+  "maxTested": 21900
  },
  "redsuncollectables": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "London",
   "fee": 290,
   "freeFrom": 7043,
   "paidAt": 4738,
   "maxTested": 7043
  },
+ "retrofixgames": {
+  "at": "2026-11-29",
+  "to": "New York",
+  "fee": 1126,
+  "freeFrom": null,
+  "paidAt": 13000,
+  "maxTested": 13000
+ },
  "torchlightgh": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "Toronto",
   "fee": 1500,
   "freeFrom": 17492,
@@ -152,7 +224,7 @@
   "maxTested": 17492
  },
  "toyarena": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "New York",
   "fee": 1299,
   "freeFrom": null,
@@ -160,23 +232,31 @@
   "maxTested": 30384
  },
  "travellingman": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "London",
   "fee": 299,
-  "freeFrom": 4799,
-  "paidAt": 3299,
-  "maxTested": 4799
+  "freeFrom": 4998,
+  "paidAt": 3398,
+  "maxTested": 4998
+ },
+ "turtletcg": {
+  "at": "2026-11-29",
+  "to": "Sydney",
+  "fee": 1000,
+  "freeFrom": null,
+  "paidAt": 30544,
+  "maxTested": 30544
  },
  "uniongundam": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "London",
   "fee": 600,
   "freeFrom": 7500,
   "paidAt": 6600,
-  "maxTested": 9000
+  "maxTested": 7500
  },
  "usagundamstore": {
-  "at": "2026-11-22",
+  "at": "2026-11-29",
   "to": "New York",
   "fee": 1099,
   "freeFrom": null,
