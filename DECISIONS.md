@@ -3150,3 +3150,17 @@ dollars, so the import refused it ("store charges USD, but is configured for EU"
 173 listings in EUR. Its row now carries `country: "AT"`; every other eurozone store keeps ES (`tests/store-country.test.ts`).
 The currency check is unchanged: if Austria ever answers in another currency the store is refused again. The same row in
 YGO Compare and BandaiCompare has the same failure (noted for those sites; this change is Gundam's only).
+
+## 2026-11-29 — European shops' words for a box, a pack and a starter deck
+
+The 26 Nov EU sweep added shops that read fine but matched nothing: 45 on Gundam. Their titles were English, but
+said "Display" (or "Display Box", "Boosters Box") for a booster box, a bare "Booster" for one pack, and "ST07" for
+"Starter Deck 07". `sealedTitle` in `lib/import/match.ts` now spells the type out before `matchSealed` reads the
+title, and only when the title names no type the catalogue knows: a lone singular "Booster" with no count, box or
+event word is a pack; one unlettered ST code adds its number. A card number (`ST05-015`), several codes or a
+Gundam Assemble set (`ST07A`) adds nothing, and "Display Case" stays unread (it can be an acrylic case). Every
+other check (set, name, code, the price band) is unchanged, so it can only find products the title already
+names. On the probe's sample titles: 290 unmatched before, about 190 after, none of the earlier matches changed.
+`tests/match.test.ts` carries each format.
+The same read found "(DE)", "(FR)" and "(IT)" inside `isForeign`'s `\b…\b`, where a bracket after a space never
+matches; `FOREIGN_TAG` reads a bracketed language tag on its own ("(EN/DE)" stays a two-language listing).
