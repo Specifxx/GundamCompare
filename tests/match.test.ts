@@ -226,4 +226,8 @@ test("gundam: European shops' own words for a box, a pack and a starter deck (EU
   // Several codes, or a lettered Gundam Assemble set, are no one deck.
   assert.equal(id("Gundam Card Game Starter Deck Bundle ST05 ST07 – 2 Mazzi ENG"), null);
   assert.equal(id("Gundam Card Game - Celestial Drive Gundam Assemble Starter Deck Set [ST07A] - English"), null);
+  // A bracketed language tag is another print; "(EN/DE)" is a two-language listing.
+  assert.equal(id("Gundam Card Game Freedom Ascension Booster Box (DE)"), null);
+  assert.equal(id("[FR] Gundam Card Game Freedom Ascension Booster Box"), null);
+  assert.equal(id("Gundam Card Game Freedom Ascension Booster Box (EN/DE)"), 1);
 });

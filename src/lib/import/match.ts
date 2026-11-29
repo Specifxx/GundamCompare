@@ -287,9 +287,12 @@ export interface MatchResult {
 // "JPN" was missing until 2026-11-08: The Avid Collectors (SG) lists every
 // box as "... [GD06] JPN" and its S$70 Japanese Stardust Trails box sat on
 // the English box's page. Japanese, Chinese and Korean script count too.
-const FOREIGN = /\b(japanese|japan|jpn|jap|jp|chinese|simplified|traditional|chn|french|fran[cç]ais|german|deutsch|italian|italiano|spanish|espa[nñ]ol|korean|kor|portuguese|thai|indonesian|\(fr\)|\(de\)|\(it\)|\(jp\)|\(cn\)|\(kr\))\b/i;
+const FOREIGN = /\b(japanese|japan|jpn|jap|jp|chinese|simplified|traditional|chn|french|fran[cç]ais|german|deutsch|italian|italiano|spanish|espa[nñ]ol|korean|kor|portuguese|thai|indonesian)\b/i;
+// "(DE)" and "[FR]" sat inside FOREIGN's \b…\b until 2026-11-29, where a bracket after a space never matched:
+// "Booster Box (DE)" read as English. A bracketed language tag is read on its own; "(EN/DE)" is two languages.
+const FOREIGN_TAG = /[([](fr|de|it|es|pt|jp|cn|kr)[)\]]/i;
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
-export const isForeign = (title: string) => FOREIGN.test(title) || CJK.test(title);
+export const isForeign = (title: string) => FOREIGN.test(title) || FOREIGN_TAG.test(title) || CJK.test(title);
 
 /** The listing's own URL slug ("...-gd06-jpn"): a store that keeps the
  *  language only in the handle is still a foreign product. Read for the

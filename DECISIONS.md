@@ -3162,3 +3162,5 @@ Gundam Assemble set (`ST07A`) adds nothing, and "Display Case" stays unread (it 
 other check (set, name, code, the price band) is unchanged, so it can only find products the title already
 names. On the probe's sample titles: 290 unmatched before, about 190 after, none of the earlier matches changed.
 `tests/match.test.ts` carries each format.
+The same read found "(DE)", "(FR)" and "(IT)" inside `isForeign`'s `\b…\b`, where a bracket after a space never
+matches; `FOREIGN_TAG` reads a bracketed language tag on its own ("(EN/DE)" stays a two-language listing).
