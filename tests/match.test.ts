@@ -179,3 +179,51 @@ test("gundam: Japanese boxes and wrong set codes never match (live, 2026-11-08)"
   // The deck build box carries its parent set's code.
   assert.equal(matchSealed("Gundam Freedom Ascension Deck Build Box [GD05]", gidx)?.product.id, 693625);
 });
+
+test("gundam: European shops' own words for a box, a pack and a starter deck (EU sweep, 2026-11-29)", () => {
+  const gsets: SetInfo[] = [
+    { ...set(24699, "Freedom Ascension"), code: "GD05" },
+    { ...set(24650, "Phantom Aria"), code: "GD04" },
+    { ...set(24500, "Starter Deck 07: Celestial Drive"), code: "ST07" },
+    { ...set(24501, "Starter Deck 05: Iron Bloom"), code: "ST05" },
+  ];
+  const gidx = buildIndex(
+    [
+      sealed(1, "Freedom Ascension Booster Box", 24699),
+      sealed(2, "Freedom Ascension Booster Pack", 24699),
+      sealed(3, "Freedom Ascension Booster Box Case", 24699),
+      sealed(4, "Phantom Aria Booster Box", 24650),
+      sealed(5, "Starter Deck 07: Celestial Drive", 24500),
+      sealed(6, "Starter Deck 07: Celestial Drive Display", 24500),
+      sealed(7, "Starter Deck: Celestial Drive Bonus Pack", 24500),
+      sealed(8, "Starter Deck 05: Iron Bloom", 24501),
+    ],
+    gsets,
+    "code",
+  );
+  const id = (t: string) => matchSealed(t, gidx)?.product.id ?? null;
+  // "Display" (Fantasia Cards, Deichcards, Games Avenue) and "Boosters Box" (Defcon Due Zero) are the booster box.
+  assert.equal(id("Gundam Card Game - GD05 - Freedom Ascension - Display [ENG]"), 1);
+  assert.equal(id("Gundam Card Game GD-04 (EN) - Phantom Aria - Display Box"), 4);
+  assert.equal(id("Phantom Aria - GD-04 - Gundam Card Game - Boosters Box (EN)"), 4);
+  assert.equal(id('Gundam ! Display "Freedom Ascension" GD05 - Anglais !'), 1);
+  // A lone "Booster" is one pack (Fantasia Cards, Manamecha, Spielewelt).
+  assert.equal(id("Gundam Card Game - GD05 - Freedom Ascension - Booster [ENG]"), 2);
+  assert.equal(id("GD05 Freedom Ascension - Booster - Gundam Card Game"), 2);
+  // ...but never a count of boosters or an event.
+  assert.equal(id("Gundam Card Game Freedom Ascension 3 Booster"), null);
+  assert.equal(id("Gundam Card Game – 2-Booster Battle | Freedom Ascension"), null);
+  // "Display Case" is left alone: it can be an acrylic case, so it is not read as the box case.
+  assert.equal(id("Gundam Card Game GD05 Freedom Ascension Display Case"), null);
+  assert.equal(id("Gundam Card Game GD05 Freedom Ascension Booster Box Case"), 3);
+  // "ST07" is starter deck 07 (Animerch, Cardsplace, Kazuma); its display and bonus pack stay apart.
+  assert.equal(id("Gundam Card Game Celestial Drive ST07 Starter Deck EN"), 5);
+  assert.equal(id("Gundam Card Game - Celestial Drive Starter Deck [ST07] - English"), 5);
+  assert.equal(id("GUNDAM TCG - ST05 - IRON BLOOM"), 8);
+  assert.equal(id("Gundam Card Game Celestial Drive ST07 Starter Deck Display"), 6);
+  // A card's own number is a single, never the deck (Manamarket).
+  assert.equal(id("Isaribi (ST05-015) (V.1 - Common) - Starter Deck: Iron Bloom (Common) [ST05-015]"), null);
+  // Several codes, or a lettered Gundam Assemble set, are no one deck.
+  assert.equal(id("Gundam Card Game Starter Deck Bundle ST05 ST07 – 2 Mazzi ENG"), null);
+  assert.equal(id("Gundam Card Game - Celestial Drive Gundam Assemble Starter Deck Set [ST07A] - English"), null);
+});

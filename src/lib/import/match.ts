@@ -406,8 +406,35 @@ function codesAgree(p: Product, codes: Set<number>, idx: MatchIndex): boolean {
   return false;
 }
 
-export function matchSealed(title: string, idx: MatchIndex): MatchResult | null {
-  if (isForeign(title)) return null;
+/** European shops name sealed product the way their own market does, not the
+ *  way TCGplayer does (2026-11-29, Gundam's EU sweep: 45 shops read, none
+ *  matched). This only spells out the product type a store title already
+ *  states, and only when the title names no type the catalogue knows:
+ *  - "Display", "Display Box", "Boosters Box" is a booster box;
+ *  - a lone singular "Booster" (no count, no box) is one booster pack;
+ *  - one starter code "ST07" / "ST-07" is that starter deck's number ("07").
+ *  Everything after it still has to agree (set, name, code), and the import's
+ *  price band (a quarter to four times TCGplayer's) still drops a box price
+ *  on a pack. tests/match.test.ts carries every title format. */
+export function sealedTitle(title: string): string {
+  let t = title;
+  // A single card's number ("Isaribi (ST05-015) - Starter Deck: Iron Bloom") is a card, never the deck.
+  if (/(?<![A-Za-z0-9])[A-Z]{2,4}\d{2}-\d{3}/i.test(t)) return t;
+  // One starter code, not a lettered variant (ST04A, a Gundam Assemble set) or several.
+  const st = [...new Set([...t.matchAll(/(?<![A-Za-z0-9])ST[\s-]?(\d{2})(?![A-Za-z0-9])/gi)].map((m) => m[1]))];
+  const lettered = /(?<![A-Za-z0-9])ST[\s-]?\d{2}[A-Za-z]/i.test(t);
+  if (sealedTypeOf(t) === "Other") {
+    if (/\bdisplay\b|\bboosters?[\s-]+box\b/i.test(t)) t = `${t} Booster Box`;
+    else if (/\bbooster\b/i.test(t) && !/\bboosters\b|\d+\s*x?\s*booster|\bbox\b|bo[iî]te|caja|scatola|\blot\b|\bbattle\b/i.test(t)) t = `${t} Booster Pack`;
+    else if (st.length === 1 && !lettered) t = `${t} Starter Deck`;
+  }
+  if (st.length === 1 && !lettered && sealedTypeOf(t) === "Starter Deck") t = `${t} ${st[0]}`;
+  return t;
+}
+
+export function matchSealed(rawTitle: string, idx: MatchIndex): MatchResult | null {
+  if (isForeign(rawTitle)) return null;
+  const title = sealedTitle(rawTitle);
   const have = new Set(tokens(title).filter((t) => !STOP.has(t) || t === "booster"));
   const type = sealedTypeOf(title);
   const codes = setCodesInTitle(title, idx);
