@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-11-28T23:46:18.295Z",
+ "generatedAt": "2026-11-30T00:23:50.409Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,9 +19,23 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619080_200w.jpg",
-   "refCents": 5290,
+   "refCents": 4968,
    "refLabel": "TCGplayer market price",
-   "savingPct": 43
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Starter Deck 09: Destiny Ignition",
+   "url": "https://www.gundamcompare.com/card/starter-deck-09-destiny-ignition",
+   "cents": 3999,
+   "currency": "USD",
+   "store": "Atlantis Games & Comics",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
+   "refCents": 5696,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -29,11 +43,25 @@
    "region": "US",
    "title": "Sazabi (LR++)",
    "url": "https://www.gundamcompare.com/card/sazabi-lr-freedom-ascension",
-   "cents": 100174,
+   "cents": 94999,
    "currency": "USD",
    "store": "Cape Fear Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/707603_200w.jpg",
    "refCents": 126900,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 25
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Starter Deck 03: Zeon's Rush",
+   "url": "https://www.gundamcompare.com/card/starter-deck-03-zeons-rush",
+   "cents": 4499,
+   "currency": "USD",
+   "store": "Impact Gaming Center",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
+   "refCents": 5683,
    "refLabel": "TCGplayer market price",
    "savingPct": 21
   },
@@ -47,7 +75,7 @@
    "currency": "USD",
    "store": "Wayward City Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 14331,
+   "refCents": 14309,
    "refLabel": "TCGplayer market price",
    "savingPct": 16
   },
@@ -55,43 +83,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Starter Deck 03: Zeon's Rush",
-   "url": "https://www.gundamcompare.com/card/starter-deck-03-zeons-rush",
-   "cents": 5000,
+   "title": "Gundam (LR+)",
+   "url": "https://www.gundamcompare.com/card/gundam-lr",
+   "cents": 10103,
    "currency": "USD",
-   "store": "PixelThat TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5711,
+   "store": "PunkOuter Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/641452_200w.jpg",
+   "refCents": 11860,
    "refLabel": "TCGplayer market price",
-   "savingPct": 12
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Starter Deck 09: Destiny Ignition",
-   "url": "https://www.gundamcompare.com/card/starter-deck-09-destiny-ignition",
-   "cents": 5000,
-   "currency": "USD",
-   "store": "PixelThat TCG",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5684,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 12
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Freedom Ascension Booster Box",
-   "url": "https://www.gundamcompare.com/card/freedom-ascension-booster-box",
-   "cents": 13999,
-   "currency": "USD",
-   "store": "Retrofix Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 15918,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 12
+   "savingPct": 15
   },
   {
    "kind": "preorder",
