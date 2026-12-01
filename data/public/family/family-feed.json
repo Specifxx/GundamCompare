@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-11-30T00:23:50.409Z",
+ "generatedAt": "2026-12-01T08:40:52.443Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -61,9 +61,9 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5683,
+   "refCents": 5615,
    "refLabel": "TCGplayer market price",
-   "savingPct": 21
+   "savingPct": 20
   },
   {
    "kind": "deal",
@@ -75,23 +75,23 @@
    "currency": "USD",
    "store": "Wayward City Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 14309,
+   "refCents": 14082,
    "refLabel": "TCGplayer market price",
-   "savingPct": 16
+   "savingPct": 15
   },
   {
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Gundam (LR+)",
-   "url": "https://www.gundamcompare.com/card/gundam-lr",
-   "cents": 10103,
+   "title": "Stardust Trails Booster Box",
+   "url": "https://www.gundamcompare.com/card/stardust-trails-booster-box",
+   "cents": 8699,
    "currency": "USD",
-   "store": "PunkOuter Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/641452_200w.jpg",
-   "refCents": 11860,
+   "store": "Gamers Guild AZ",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/710652_200w.jpg",
+   "refCents": 9560,
    "refLabel": "TCGplayer market price",
-   "savingPct": 15
+   "savingPct": 9
   },
   {
    "kind": "preorder",
@@ -108,57 +108,15 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
-   "title": "RG 1/144 Shining Gundam",
-   "url": "https://www.gundamcompare.com/kit/rg-1-144-shining-gundam",
-   "cents": 3299,
-   "currency": "AUD",
-   "store": "Mecha Express Australia",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/rg-gf13-017nj-shining-gundam-base.jpg?v=1750793537",
-   "refCents": 6124,
-   "refLabel": "median store price",
-   "savingPct": 46
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 Immortal Justice Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-immortal-justice-gundam",
-   "cents": 2519,
+   "title": "MG 1/100 Qubeley Mk-II Ple",
+   "url": "https://www.gundamcompare.com/kit/mg-amx-004-3-qubeley-mk-ii-puru-two-custom",
+   "cents": 4799,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-immortal-justice-gundam-gp.jpg?v=1737728203",
-   "refCents": 4248,
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-amx-004-3-qubeley-mk-ii-puru-two-custom-00.jpg?v=1737659199",
+   "refCents": 8499,
    "refLabel": "median store price",
-   "savingPct": 41
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 MS-06F Zaku II F Type Solari Custom (Gundam Requiem For Vengeance)",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-zaku-ii-f-type-solari",
-   "cents": 2099,
-   "currency": "AUD",
-   "store": "Frontline Hobbies",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-zaku-ii-f-type-solari-requiem-for-vengeance-gp.jpg?v=1737742327",
-   "refCents": 3499,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 Char's Zaku (GQ)",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-chars-zaku-gq",
-   "cents": 2599,
-   "currency": "AUD",
-   "store": "Frontline Hobbies",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-ms-06s-chars-zaku-gq-ver-base.jpg?v=1764626966",
-   "refCents": 4299,
-   "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 44
   },
   {
    "kind": "deal",
@@ -170,7 +128,35 @@
    "currency": "AUD",
    "store": "HobbyTech Toys",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01sr2-gundam-sandrock-custom-gp.jpg?v=1741725469",
-   "refCents": 3445,
+   "refCents": 3483,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
+   "title": "HG 1/144 Immortal Justice Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-immortal-justice-gundam",
+   "cents": 2519,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-immortal-justice-gundam-gp.jpg?v=1737728203",
+   "refCents": 4199,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
+   "title": "HG 1/144 Force Impulse Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-force-impulse-gundam-92415",
+   "cents": 2099,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgce-zgmf-x56s-force-impulse-gundam-revive-00.jpg?v=1737664659",
+   "refCents": 3450,
    "refLabel": "median store price",
    "savingPct": 39
   },
@@ -178,29 +164,29 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
-   "title": "HG 1/144 Gundam NT-1",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-nt-1",
-   "cents": 1979,
+   "title": "HG 1/144 Rising Freedom Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-rising-freedom-gundam",
+   "cents": 2519,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78nt-1-gundam-nt-1-alex-gp.jpg?v=1745270454",
-   "refCents": 3174,
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-rising-freedom-gundam-gp2_1.jpg?v=1737728182",
+   "refCents": 4124,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 39
   },
   {
    "kind": "deal",
    "cluster": "hobby",
-   "region": "US",
-   "title": "HG 1/144 Alyzeus",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-alyzeus",
-   "cents": 7603,
-   "currency": "USD",
-   "store": "Japan Figure",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-tx-ff104-alyzeus-base.jpg?v=1776699493",
-   "refCents": 14934,
+   "region": "AU",
+   "title": "HG 1/144 Re-GZ",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-re-gz",
+   "cents": 2999,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rgz-91-re-gz-00.jpg?v=1737658870",
+   "refCents": 4949,
    "refLabel": "median store price",
-   "savingPct": 49
+   "savingPct": 39
   },
   {
    "kind": "deal",
@@ -222,13 +208,13 @@
    "region": "US",
    "title": "HG 1/144 Messer Type-M01 (Gawman Use)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-messer-type-m01-gawman-use",
-   "cents": 2494,
+   "cents": 2386,
    "currency": "USD",
    "store": "Japan Figure",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-me02r-m01-messer-type-m01-gawman-use-base.jpg?v=1779736258",
    "refCents": 4005,
    "refLabel": "median store price",
-   "savingPct": 38
+   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -275,16 +261,16 @@
   {
    "kind": "deal",
    "cluster": "hobby",
-   "region": "CA",
-   "title": "HG 1/144 GQuuuuuuX (Endymion Unit Awakened)",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gquuuuuux-endymion-unit-awakened",
-   "cents": 2519,
-   "currency": "CAD",
-   "store": "Torchlight Games and Hobbies",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gquuuuuux-endymion-unit-awakened-base.jpg?v=1767661272",
-   "refCents": 3945,
+   "region": "US",
+   "title": "SD Sangoku Soketsuden Huang Zhong Gundam Dynames",
+   "url": "https://www.gundamcompare.com/kit/sd-sangoku-soketsuden-huang-zhong-gundam-dynames",
+   "cents": 699,
+   "currency": "USD",
+   "store": "Robot4Less",
+   "image": "https://cdn.shopify.com/s/files/1/0727/8355/products/aceb97fc-0aa8-46e9-95dc-ea08ece310ec.jpg?v=1762269746",
+   "refCents": 999,
    "refLabel": "median store price",
-   "savingPct": 36
+   "savingPct": 30
   },
   {
    "kind": "deal",
@@ -296,9 +282,9 @@
    "currency": "CAD",
    "store": "Banana Games & Hobby",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-lm314v21-v2-gundam-ver-ka-00_2.jpg?v=1737664122",
-   "refCents": 6999,
+   "refCents": 7495,
    "refLabel": "median store price",
-   "savingPct": 30
+   "savingPct": 35
   },
   {
    "kind": "deal",
@@ -310,9 +296,9 @@
    "currency": "CAD",
    "store": "Gundam Extra",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-zgmf-x20a-strike-freedom-gundam-full-burst-mode-00.jpg?v=1737660355",
-   "refCents": 10799,
+   "refCents": 10995,
    "refLabel": "median store price",
-   "savingPct": 26
+   "savingPct": 27
   },
   {
    "kind": "deal",
@@ -324,21 +310,21 @@
    "currency": "CAD",
    "store": "Gundam Extra",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-ibo-gundam-zagan-base2.jpg?v=1764627317",
-   "refCents": 4499,
+   "refCents": 4600,
    "refLabel": "median store price",
-   "savingPct": 24
+   "savingPct": 26
   },
   {
    "kind": "deal",
    "cluster": "hobby",
    "region": "CA",
-   "title": "HG 1/144 Gundam G-Self Equiped with Perfect Pack",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-g-self-perfect-pack",
-   "cents": 3299,
+   "title": "HG 1/144 Gyan Strom (Agnes Giebenrath Custom)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gyan-strom-agnes-giebenrath-custom",
+   "cents": 3399,
    "currency": "CAD",
    "store": "Gundam Extra",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gundam-g-self-perfect-pack-equipped-00.jpg?v=1737663802",
-   "refCents": 4297,
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgce-gyan-strom-agnes-giebenrath-custom-gp.jpg?v=1737734758",
+   "refCents": 4395,
    "refLabel": "median store price",
    "savingPct": 23
   },
@@ -355,6 +341,20 @@
    "refCents": 7249,
    "refLabel": "median store price",
    "savingPct": 23
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "CA",
+   "title": "HG 1/144 Gundam G-Self Equiped with Perfect Pack",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-g-self-perfect-pack",
+   "cents": 3299,
+   "currency": "CAD",
+   "store": "Gundam Extra",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gundam-g-self-perfect-pack-equipped-00.jpg?v=1737663802",
+   "refCents": 4248,
+   "refLabel": "median store price",
+   "savingPct": 22
   },
   {
    "kind": "deal",
