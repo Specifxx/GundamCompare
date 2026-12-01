@@ -47,6 +47,8 @@ export const STORES: StoreConfig[] = [
   { key: "bentogaming", name: "Bento Gaming", base: "https://bentogaming.com", market: "CA", collections: ["gundam-card-game-singles-all-sets", "gundam-card-game-singles-gd03-steel-requiem", "gundam-card-game-singles-gd05-freedom-ascension", "gundam-card-game-singles-gd04-phantom-aria"], kind: "both" },
   { key: "boutiquelechevalier", name: "Le Chevalier", base: "https://boutiquelechevalier.com", market: "CA", collections: ["gundam-cg-singles"], kind: "both" },
   { key: "cardboardhero", name: "Cardboard Hero", base: "https://cardboardhero.com", market: "CA", collections: ["gundam-sealed"], kind: "both" },
+  // Cardboard Hero Fredericton (NB): the same owner's second shop, separate stock (GoAffPro ref COMPAREEMPIRE, 2026-11-24).
+  { key: "cardboardherofredericton", name: "Cardboard Hero Fredericton", base: "https://www.cardboardherofredericton.com", market: "CA", collections: ["gundam-sealed"], kind: "sealed" },
   { key: "cardbrawlers", name: "Card Brawlers", base: "https://cardbrawlers.com", market: "CA", collections: ["gundam-tcg-singles", "gundam-card-game"], kind: "both" },
   { key: "cardcastergames", name: "Card Caster", base: "https://cardcastergames.com", market: "CA", collections: ["gundam-singles", "gundam-sealed"], kind: "both" },
   { key: "carddynasty", name: "Card Dynasty", base: "https://carddynasty.ca", market: "CA", collections: ["gundam", "gundam-sealed"], kind: "both" },
