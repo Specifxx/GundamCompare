@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { culledSetSlug } from "@/lib/culled";
 import { SITE } from "@/site.config";
-import { byValue, historyOf, meta, priceOf, productBySlug, productsInSet, refCents, setById, storeCountOf, storeLowsOf, historyThrough } from "@/lib/data";
+import { byValue, products, historyOf, meta, priceOf, productBySlug, productsInSet, refCents, setById, storeCountOf, storeLowsOf, historyThrough } from "@/lib/data";
 import { imageAt } from "@/lib/image";
 import { money, pct } from "@/lib/format";
 import { buyerRead } from "@/lib/buyer-read";
@@ -35,6 +35,7 @@ import { DropShare } from "@/components/DropShare";
 import { attrHref, rarityHref, sealedHref } from "@/lib/hubs";
 
 import { cardDescriptionCandidates, cardTitleCandidates, fitDescription, fitTitle } from "@/lib/seo-title";
+import { otherPrintings } from "@/lib/printings";
 import { cardAsksIndex, priceValidUntil } from "@/lib/indexing";
 import { searchFound } from "@/lib/search-demand";
 import { gtinLabel, gtinLd } from "@/lib/gtin";
@@ -113,6 +114,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
     marketOrder: MARKETS,
     marketName: (mk) => (mk === "US" || mk === "UK" ? `the ${MARKET_LABEL[mk as Market]}` : MARKET_LABEL[mk as Market] ?? String(mk)),
   });
+  const printings = otherPrintings(p, products(), (slug) => { const x = productBySlug(slug); return x ? refCents(x.id) : null; });
   // Sealed only: the markets' tagged searches, upgraded to the item's own page and this build's price where the API found them.
   // Fetch TCG's own listing of this card (Australia only; Fetch lists no sealed): null without the build-time file.
   const fetchTcg = p.kind === "card" ? fetchRowsFor({ name: p.name, number: p.number, rarity: p.rarity, setName: set?.name ?? null }) : null;
@@ -223,6 +225,20 @@ export default function CardPage({ params }: { params: { slug: string } }) {
             <h2>Is {name} worth it?</h2>
             {/* Written from this product's own prices, stock and history (lib/buyer-read.ts, 2026-11-23 SEO quality pass). */}
             {read.map((t, k) => <p key={k}>{t}</p>)}
+            {printings.length > 0 && (
+              <>
+                <h3>Other printings of {name}</h3>
+                <ul>
+                  {printings.map((r) => (
+                    <li key={r.slug}>
+                      <Link className="link" href={`/card/${r.slug}`}>{shortName(r.label)}{r.number ? ` ${r.number}` : ""}</Link>
+                      {setById(r.setId) ? <> from {setById(r.setId)!.name}</> : null}
+                      {r.cents != null && r.cents < 99900 ? <>, TCGplayer market {money(r.cents)}</> : null}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p className="text-muted">Prices from {SITE.stores.length} stores, TCGplayer and eBay are read and published every day; the price table says when these were checked.</p>
           </section>
         </div>
