@@ -13,12 +13,12 @@
 import { useEffect, useState } from "react";
 import { ebaySearchUrl, goHref } from "@/lib/affiliate";
 import { ago, money } from "@/lib/format";
-import { PAID_ALTERNATIVE_BAND, priceRows } from "@/lib/price-rows";
+import { PAID_ALTERNATIVE_BAND, priceRows, totalCents } from "@/lib/price-rows";
 import { isPaidRow } from "@/lib/best-price";
 import type { AmazonCell } from "@/lib/amazon-live";
 import { MARKET_LABEL, type Market, type Offer } from "@/lib/site-types";
 import { useMarket } from "./ClientPrefs";
-import { PRICE_TABLE_ID, sourceName } from "./PriceTable";
+import { PRICE_TABLE_ID, sourceName, StockAge } from "./PriceTable";
 
 const TOP_BUY_ATTR = "data-top-buy";
 
@@ -35,7 +35,7 @@ function buyClass(o: Offer) {
 
 const AMAZON_MAX_AGE_MS = 24 * 3600_000;
 
-export function CardTopBuy({ offers, productId, ebayQuery, amazon = null }: { offers: Offer[]; productId: number; ebayQuery?: string; /** Kit pages: Amazon's row per market (lib/amazon-live.ts amazonCells), a candidate for the paid alternative (2026-11-10) */ amazon?: Partial<Record<Market, string | AmazonCell>> | null }) {
+export function CardTopBuy({ offers, productId, ebayQuery, amazon = null, checkedAt }: { offers: Offer[]; productId: number; ebayQuery?: string; /** Kit pages: Amazon's row per market (lib/amazon-live.ts amazonCells), a candidate for the paid alternative (2026-11-10) */ amazon?: Partial<Record<Market, string | AmazonCell>> | null; checkedAt?: string | null }) {
   const { market } = useMarket();
   const { cheapest: best, paidAlternative: rowAlt } = priceRows(offers, market);
   // Amazon's own listing of the kit (matched by JAN) counts as a paid alternative like eBay's, at its live price, in the same
@@ -58,10 +58,11 @@ export function CardTopBuy({ offers, productId, ebayQuery, amazon = null }: { of
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="eyebrow">Cheapest in {MARKET_LABEL[market]}</div>
-          <div className="text-lg font-bold tabular-nums text-fg">{money(best.cents, best.currency)}</div>
-          <div className="truncate text-xs text-muted">at {sourceName(best)}{postage(best)}</div>
+          <div className="text-lg font-bold tabular-nums text-fg">{money(totalCents(best), best.currency)}</div>
+          <div className="truncate text-xs text-muted">at {sourceName(best)} · {money(best.cents, best.currency)} item{postage(best)}</div>
+          <StockAge at={best.checkedAt ?? checkedAt} />
         </div>
-        <a href={goHref(best, productId, "card_top")} rel="sponsored nofollow noopener" target="_blank" className={`${buyClass(best)} shrink-0`}>
+        <a href={goHref(best, productId, "card_top")} rel="sponsored nofollow noopener" target="_blank" className={`${buyClass(best)} min-h-11 shrink-0`}>
           Buy →
         </a>
       </div>
@@ -75,7 +76,7 @@ export function CardTopBuy({ offers, productId, ebayQuery, amazon = null }: { of
             target="_blank"
             className="block min-w-0 flex-1 truncate py-2 font-semibold text-brand-400 hover:underline"
           >
-            or <span className="tabular-nums">{money(alt.offer.cents, alt.offer.currency)}</span> on {alt.offer.source === "ebay" ? "eBay" : alt.offer.source === "amazon" ? "Amazon" : "TCGplayer"}
+            or <span className="tabular-nums">{money(totalCents(alt.offer), alt.offer.currency)}</span> on {alt.offer.source === "ebay" ? "eBay" : alt.offer.source === "amazon" ? "Amazon" : "TCGplayer"}
             {alt.pctMore > 0 ? ` (+${alt.pctMore}%)` : ""} →
           </a>
           <span className="shrink-0 ad-pill">Paid link</span>
@@ -127,10 +128,10 @@ export function CardStickyBuyBar({ offers, productId }: { offers: Offer[]; produ
     >
       <div className="mx-auto flex max-w-xl items-center gap-2">
         <div className="min-w-0 flex-1 truncate text-sm">
-          <span className="font-bold tabular-nums text-fg">{money(best.cents, best.currency)}</span>
+          <span className="font-bold tabular-nums text-fg">{money(totalCents(best), best.currency)}</span>
           <span className="text-muted"> at {name.length > 22 ? `${name.slice(0, 21)}…` : name}</span>
         </div>
-        <a href={goHref(best, productId, "card_bar")} tabIndex={show ? 0 : -1} rel="sponsored nofollow noopener" target="_blank" className={`${buyClass(best)} shrink-0`}>
+        <a href={goHref(best, productId, "card_bar")} tabIndex={show ? 0 : -1} rel="sponsored nofollow noopener" target="_blank" className={`${buyClass(best)} min-h-11 shrink-0`}>
           Buy →
         </a>
       </div>
