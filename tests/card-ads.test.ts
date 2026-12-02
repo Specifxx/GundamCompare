@@ -100,7 +100,7 @@ test("the gutter column (owner, 2026-11-25): TCGplayer only, right of the page f
   const read = (f: string) => readFileSync(f, "utf8");
   const g = read("src/components/GutterAds.tsx");
   assert.match(g, /"use client"/);
-  assert.match(g, /data-adfree/, "never for ad-free members");
+  assert.doesNotMatch(g, /data-adfree/, "members see the gutter ads too");
   assert.match(g, /rel="sponsored nofollow noopener"/);
   assert.match(g, /"gutter-tcg"/);
   assert.match(g, /className="ad-pill">Ad</);
