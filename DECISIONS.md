@@ -3217,3 +3217,12 @@ The group-chat share button under the best price (DropShare, 23 Nov) logged 2 sh
 ## 2026-12-02: every visitor sees the ads, on every page
 
 Owner: "every single user must be able to see the ads", signed in and Premium included. The layout's `AdRouteGate` hid the gutter column and phone dock on Premium, account, sign-in, collection, watches and giveaway pages, and those pages drew no banner. Removed `AdRouteGate` and `lib/ad-free-paths.ts`. Pages that draw their own banner are listed in `lib/own-banner-paths.ts`; every other page gets the same banner from the layout (`SiteBanner`). The once-a-visit pop-up already lived in the layout. Nothing depends on who is visiting (`tests/every-visitor-sees-ads.test.ts`). Rules unchanged: one prompt per visit, never while typing, no eBay in pop-ups, no Amazon in pop-ups or the strip, never in the app.
+
+## 2026-12-03: eBay, TCGplayer and Amazon lead the one price table again (owner)
+
+Owner, 2 Dec (all sites): "eBay and TCGplayer should behave exactly like the other store prices … except they have an extra best price tag
+(if they are), are always shown on top, and have coloured buttons." This reverses the 2026-12-02 "cheapest first, marketplaces in a labelled
+block below the stores" (BUG-02, `below` in `PriceTable.tsx`). `lib/price-rows.ts` `display` is again the pinned eBay and TCGplayer rows
+first, then a stale marketplace row, then the stores by delivered total, then out of stock; Amazon (a live price from its own API only, never
+a non-API number) sits right under the last pinned row. The Best price tag stays on the truly cheapest row, whichever it is. Rows keep the
+store layout, cart button, stock age and the "Ad" label; eBay and TCGplayer keep their blue buttons. Links, tags and rel="sponsored" unchanged.
