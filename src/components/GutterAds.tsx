@@ -7,7 +7,7 @@
 //     the sidebar and the page keep their full width; the card is sticky under the header and ends where <main> ends.
 //   • Browser only: nothing in the server HTML (no SEO change), absolutely placed, so nothing moves when it mounts (CLS 0).
 //   • Calm and labelled: the site's card, an "Ad" pill, rel sponsored through /go under `gutter-tcg` (and `gutter-tcg-all`).
-//   • Never for ad-free members or in the app ([data-adfree], .capacitor-native), never on the ad-free pages (AdRouteGate).
+//   • Never in the app (.capacitor-native), never on the ad-free pages (AdRouteGate).
 //   • Static: nothing animates, nothing opens, nothing covers anything. Never eBay or Amazon here.
 import { useEffect, useState } from "react";
 import { SITE } from "@/site.config";
@@ -28,7 +28,7 @@ export function GutterAds({ ads, search }: { ads: CardAds; search: { tcgplayerUr
   const [wide, setWide] = useState(false);
   const { market } = useMarket();
   useEffect(() => {
-    if (document.documentElement.matches("[data-adfree], .capacitor-native")) return;
+    if (document.documentElement.matches(".capacitor-native")) return;
     const mq = window.matchMedia(`(min-width: ${GUTTER_MIN}px)`);
     const update = () => setWide(mq.matches);
     update();
