@@ -52,6 +52,18 @@ export const PIN_OUTLINE = {
 /** Where the phone's sticky buy bar hides (components/CardBuy.tsx). */
 export const PRICE_TABLE_ID = "price-comparison";
 
+ /** "Last known price · checked 5 hours ago" (owner, 2026-12-02): a stale marketplace row keeps its last price with its last-checked time, never a bare "In stock" and never struck through. Relative in the browser, like StockAge, because the page around it is cached for hours. */
+export function StaleAge({ at }: { at: string | null | undefined }) {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => setText(ago(at)), [at]);
+  if (!at) return <span className="block text-xs text-muted">Last known price</span>;
+  return (
+    <span className="block text-xs text-muted" title={new Date(at).toUTCString()} suppressHydrationWarning>
+      Last known price · checked {text ?? new Date(at).toISOString().slice(0, 10)}
+    </span>
+  );
+}
+
  /** "In stock as of 5 hours ago" (BUG-08, 2026-12-02): relative in the browser, because the page around it is cached for hours. */
 export function StockAge({ at }: { at: string | null | undefined }) {
   const [text, setText] = useState<string | null>(null);
@@ -73,7 +85,7 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
   // (owner, 2026-11-01), and with no Amazon price there is no row (owner, 2026-11-12); Amazon is never ranked and
   // never the cheapest. Both marketplaces keep the store row's thumbs and cart button (lib/cart-list.ts: manual lines
   // on their tagged links).
-  const { inStock, refs, outOfStock, cheapest, display, pinned } = priceRows(offers, market);
+  const { inStock, refs, outOfStock, stale, cheapest, display, pinned } = priceRows(offers, market);
   const rows = display;
   // A cheapest row that pays nothing gets a plain tag, not the loud highlight (lib/best-price.ts, owner 2026-11-18).
   const treatment = bestTreatment(cheapest, rows);
@@ -106,7 +118,7 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
         {product && <div className="px-4 pb-3"><ReportPrice product={product} region={market} buttonClassName="btn-ghost px-3 py-1.5" /></div>}
       </div>
     );
-  const live = [...inStock, ...refs];
+  const live = [...inStock, ...refs, ...stale];
   // Delivery (kit pages): each shop's own quote beside its price, and the one line that adds them up.
   const noteOf = (o: Offer) => (delivery && o.inStock && o.source !== "ebay" && o.source !== "tcgplayer" ? deliveryNote(delivery[o.source], o.cents, (c) => money(c, o.currency)) : null);
   const delivered = compact ? null : cheapestDelivered(offers, market, delivery);
@@ -222,11 +234,11 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
             return (
               <Fragment key={i}>
                 {below && i === firstPinned && marketsLabel}
-                <tr className={`border-t border-line ${loud ? "bg-open-soft/40" : ""} ${o.inStock ? "" : "opacity-60"} ${best && inStock.length > 1 ? PIN_OUTLINE.cheapest : o.source === "ebay" && pinned.includes(o) ? PIN_OUTLINE.ebay : ""}`}>
+                <tr className={`border-t border-line ${loud ? "bg-open-soft/40" : ""} ${o.inStock || o.stale ? "" : "opacity-60"} ${best && inStock.length > 1 ? PIN_OUTLINE.cheapest : o.source === "ebay" && pinned.includes(o) ? PIN_OUTLINE.ebay : ""}`}>
                   <td className="px-3 py-2.5">
                     <span className="font-medium text-ink [overflow-wrap:anywhere]">{sourceName(o)}</span>
                     {o.source === "tcgplayer" ? <TcgSaleChip className="ml-2" /> : null}{" "}
-                    {o.inStock ? <StockAge at={o.checkedAt ?? checkedAt} /> : <span className="block text-xs text-muted sm:hidden">Out of stock</span>}
+                    {o.stale ? <StaleAge at={o.checkedAt ?? checkedAt} /> : o.inStock ? <StockAge at={o.checkedAt ?? checkedAt} /> : <span className="block text-xs text-muted sm:hidden">Out of stock</span>}
                     <StoreVote url={o.url} name={sourceName(o)} className="ml-2 text-muted" />
                     {/* Phones: the cart list's add button as a line under the store, where the row has no width to spare. */}
                     {o.inStock && (
@@ -239,7 +251,8 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
                   <td className="hidden px-3 py-2.5 text-xs text-muted sm:table-cell">
                     {o.printing && o.printing !== "Normal" && <span className="tag mr-1">{o.printing}</span>}
                     {o.preorder && <span className="tag mr-1 border-pre text-pre">Pre-order</span>}
-                    {!o.inStock && <span className="tag mr-1">Out of stock</span>}
+                    {o.stale && <span className="tag mr-1">Stale price</span>}
+                    {!o.inStock && !o.stale && <span className="tag mr-1">Out of stock</span>}
                     {o.source === "tcgplayer" && <span>Lowest listing</span>}
                     {o.shippingCents != null && <span>+{money(o.shippingCents, o.currency)} shipping</span>}
                     {o.shippingCents != null && o.shippingCents > 0 && <span className="ml-1 font-semibold text-ink">· ≈ {money(o.cents + o.shippingCents, o.currency)} total</span>}
