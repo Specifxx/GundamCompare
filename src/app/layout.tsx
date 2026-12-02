@@ -37,7 +37,7 @@ import { adSearch, cardAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { SinceLastVisit } from "@/components/SinceLastVisit";
-import { AdRouteGate } from "@/components/AdRouteGate";
+import { SiteBanner } from "@/components/SiteBanner";
 
 // The engine's faces (Geist since design v2, 2026-11-27; Bricolage Grotesque and Inter before it), bundled as the latin
 // subsets of the variable fonts (OFL, src/app/fonts): no font request at build or at runtime. Display is optional, not swap:
@@ -110,9 +110,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="page py-6">
                 {SITE.priceAlerts && <SinceLastVisit />}
                 {children}
+                {/* Pages that draw no banner of their own get this one (lib/own-banner-paths.ts); the same for every visitor. */}
+                <SiteBanner ads={cardAds({ limit: 10 })} search={adSearch()} />
               </div>
               {/* The gutter column (owner, 2026-11-25): TCGplayer tiles right of the page on very wide windows, browser-only. */}
-              <AdRouteGate><GutterAds ads={cardAds({ limit: 14 })} search={adSearch()} /></AdRouteGate>
+              <GutterAds ads={cardAds({ limit: 14 })} search={adSearch()} />
             </main>
           </div>
           <Footer />
@@ -120,7 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
           <RateCard />
           {/* The phone dock (the side rails are gone, owner 2026-11-13): eBay and TCGplayer tiles along the foot of a narrow screen, after a scroll. */}
-          <AdRouteGate><DockAds ads={cardAds({ limit: 6 })} /></AdRouteGate>
+          <DockAds ads={cardAds({ limit: 6 })} />
           {/* The phone bottom nav (BottomNav.tsx, owner 2026-11-18): SITE.bottomNav "optin" (?bn=1 only), "on" or "off" (the rollback). */}
           {(SITE.bottomNav ?? "off") !== "off" && <BottomNav mode={SITE.bottomNav ?? "off"} />}
         </PrefsProvider>
