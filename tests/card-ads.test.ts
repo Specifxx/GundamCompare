@@ -111,7 +111,8 @@ test("the gutter column (owner, 2026-11-25): TCGplayer only, right of the page f
   assert.match(css, /\.gutter-card \{[^}]*position: sticky/);
   const layout = read("src/app/layout.tsx");
   assert.match(layout, /<main id="main" className="relative min-w-0 flex-1">/, "inside main, so it ends where the content ends");
-  assert.match(layout, /<AdRouteGate><GutterAds /, "never on the ad-free pages");
+  assert.match(layout, /<GutterAds /, "on every page");
+  assert.doesNotMatch(layout, /AdRouteGate/, "no page is ad-free");
   assert.deepEqual(pastBanner([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [5, 6, 7, 8, 9, 10]);
   assert.deepEqual(pastBanner([1, 2, 3, 4, 5]), [1, 2, 3, 4, 5]);
 });
