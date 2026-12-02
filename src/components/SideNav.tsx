@@ -39,7 +39,7 @@ export function SideNav({ groups }: { groups: NavGroup[] }) {
             </ul>
           </div>
         ))}
-        <div className="ad-box mx-2 mb-6 p-3">
+        <div className="promo-box mx-2 mb-6 p-3">
           <p className="flex items-center gap-2 text-xs font-semibold">
             <span className="ad-pill">Ad</span> New on eBay
           </p>

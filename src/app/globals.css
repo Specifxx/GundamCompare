@@ -192,7 +192,7 @@ h1, h2, h3 { letter-spacing: -0.01em; }
     @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted;
   }
   /* A sponsored unit: dashed, cool-tinted, always with an .ad-pill. Never a card, never a row. */
-  .ad-box {
+  .promo-box {
     @apply rounded-xl border border-dashed border-ad-line bg-ad;
   }
   /* An ad's own button: eBay's button blue, never the site's own .btn-primary. */
@@ -666,7 +666,7 @@ html:has(.menu-sheet[open]) {
    its clip, so a 390px phone page measured 650-960px wide: the page slid sideways and sticky bars sat off screen. With the
    scroller positioned, its own overflow clips them. :where() keeps it at zero specificity, so `sticky`/`fixed`/`absolute`
    utilities on the same element still win. Pinned by tests/scroller-clip.test.ts. */
-:where(.scroller, .overflow-x-auto, .overflow-x-scroll, .ex-scroll, .ad-scroll) {
+:where(.scroller, .overflow-x-auto, .overflow-x-scroll, .ex-scroll, .promo-scroll) {
   position: relative;
 }
 
