@@ -24,7 +24,15 @@ export const GUTTER_MIN = 1900;
 export const GUTTER_TILES = 8;
 const MIN_TILES = 2;
 
-export function GutterAds({ ads, search }: { ads: CardAds; search: { tcgplayerUrl: string } }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const GUTTER_ADS_ON = false;
+
+export function GutterAds(props: { ads: CardAds; search: { tcgplayerUrl: string } }) {
+  if (!GUTTER_ADS_ON) return null;
+  return <GutterAdsOn {...props} />;
+}
+
+function GutterAdsOn({ ads, search }: { ads: CardAds; search: { tcgplayerUrl: string } }) {
   const [wide, setWide] = useState(false);
   const { market } = useMarket();
   useEffect(() => {

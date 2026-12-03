@@ -7,7 +7,15 @@ import { InlineAds, type InlineSearch } from "@/components/InlineAds";
 import type { CardAds } from "@/lib/card-ads";
 import { hasOwnBanner } from "@/lib/own-banner-paths";
 
-export function SiteBanner({ ads, search }: { ads: CardAds; search: InlineSearch }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const SITE_BANNER_ON = false;
+
+export function SiteBanner(props: { ads: CardAds; search: InlineSearch }) {
+  if (!SITE_BANNER_ON) return null;
+  return <SiteBannerOn {...props} />;
+}
+
+function SiteBannerOn({ ads, search }: { ads: CardAds; search: InlineSearch }) {
   if (hasOwnBanner(usePathname())) return null;
   return <InlineAds ads={ads} search={search} page="site" />;
 }
