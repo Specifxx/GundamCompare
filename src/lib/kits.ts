@@ -2,7 +2,8 @@
 // per server instance, like lib/data.ts. Empty when the site has no kits.
 import { SITE } from "@/site.config";
 import { CURRENCY, MARKETS, type Kit, type Market, type Offer } from "./site-types";
-import { decodeKitOffer, readKitFile, type KitFile } from "./kit-store";
+import { decodeKitOffer, kitsFile, readKitFile, type KitFile } from "./kit-store";
+import { dataRoot } from "./live-data";
 import { slugify } from "./slug";
 import { kitAsksIndex, kitIndexable } from "./indexing";
 import { searchFound } from "./search-demand";
@@ -10,11 +11,11 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Series } from "./series";
 
-let cache: { file: KitFile; bySlug: Map<string, Kit>; byJan: Map<string, Kit> } | null = null;
+let cache: { root: string; file: KitFile; bySlug: Map<string, Kit>; byJan: Map<string, Kit> } | null = null;
 function load() {
-  if (cache) return cache;
-  const file = SITE.kits ? readKitFile() : readKitFile("/nonexistent");
-  cache = { file, bySlug: new Map(file.kits.map((k) => [k.slug, k])), byJan: new Map(file.kits.map((k) => [k.jan, k])) };
+  if (cache && cache.root === dataRoot()) return cache;
+  const file = SITE.kits ? readKitFile(kitsFile()) : readKitFile("/nonexistent");
+  cache = { root: dataRoot(), file, bySlug: new Map(file.kits.map((k) => [k.slug, k])), byJan: new Map(file.kits.map((k) => [k.jan, k])) };
   return cache;
 }
 
@@ -51,12 +52,14 @@ export function kitEbayOffers(jan: string): Offer[] {
 }
 
 let lows: Record<string, Record<string, Series>> | null = null;
+let lowsRoot = "";
 /** The kit's cheapest in-stock shop price per market over time (data/store-lows/kits.json, written by the daily kit
  *  import, 2026-11-20): the kit page's price history. Shops only, never eBay, Amazon or a converted price. */
 export function kitLowsOf(jan: string): Record<string, Series> {
-  if (!lows) {
+  if (!lows || lowsRoot !== dataRoot()) {
+    lowsRoot = dataRoot();
     try {
-      lows = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "store-lows", "kits.json"), "utf8"));
+      lows = JSON.parse(fs.readFileSync(path.join(dataRoot(), "store-lows", "kits.json"), "utf8"));
     } catch {
       lows = {};
     }

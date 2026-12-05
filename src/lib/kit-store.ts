@@ -7,8 +7,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { SITE } from "@/site.config";
 import { CURRENCY, type Kit, type Market, type Offer, type StoreStatus } from "./site-types";
+import { dataRoot } from "./live-data";
 
 export const KITS_FILE = path.join(process.cwd(), "data", "public", "kits.json");
+/** The kits file the pages read: the live snapshot's copy when one is served (src/lib/live-data.ts). */
+export const kitsFile = () => path.join(dataRoot(), "public", "kits.json");
 
 export type KitOfferTuple = [string, number, number, string];
 export interface KitOffer {

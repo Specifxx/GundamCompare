@@ -38,7 +38,8 @@ module.exports = {
   },
   async headers() {
     return [
-      ...CDN_PAGES.map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: CDN_CACHE }] })),
+      // Vercel-Cache-Tag: the purge (src/lib/live-data.ts, /api/live-data) marks every price page stale by this tag when new prices are live.
+      ...CDN_PAGES.map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: CDN_CACHE }, { key: "Vercel-Cache-Tag", value: "prices" }] })),
       {
         source: "/:path*",
         headers: [

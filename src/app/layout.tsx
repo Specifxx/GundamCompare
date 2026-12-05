@@ -11,6 +11,7 @@ import "@/components/site-reviews/site-reviews.css";
 // The site's own look on top of the shared one (src/content/site.css; empty on a site that needs none).
 import "@/content/site.css";
 import { SITE } from "@/site.config";
+import { ensureLiveData } from "@/lib/live-data";
 import { BottomNav } from "@/components/BottomNav";
 import { SITE_URL } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
@@ -81,7 +82,9 @@ export const metadata: Metadata = {
 // Dark by default (lib/theme.ts); the browser bar follows the default, not a saved light choice.
 export const viewport: Viewport = { themeColor: "#070c1b", colorScheme: "dark light" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Newest published prices first (src/lib/live-data.ts): every page below renders after this await, so its readers see them.
+  await ensureLiveData();
   const history = historyOn();
   return (
     // The boot scripts stamp data-theme and data-season on this element before React hydrates; React must not report that.
