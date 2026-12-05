@@ -110,7 +110,7 @@ export function MenuSheet({ groups, pathname, onClose: close }: { groups: NavGro
         <MarketChooser bare className="px-2" />
       </div>
 
-      <a href={goHref({ url: ebaySearchUrl(SITE.ebay.query, "US"), source: "ebay", market: "US" }, undefined, "menu-ebay")} rel="sponsored nofollow noopener" target="_blank" className="btn-ad mt-4 w-full">
+      <a href={goHref({ url: ebaySearchUrl(SITE.ebay.query, "US"), source: "ebay", market: "US" }, undefined, "menu-ebay")} rel="sponsored nofollow noopener" target="_blank" className="btn-ghost mt-4 w-full">
         <span className="ad-pill">Ad</span> Search eBay
       </a>
 
