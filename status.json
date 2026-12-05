@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "site": "www.gundamcompare.com",
+ "at": "2026-12-05T08:21:10.622Z",
+ "overall": "warn",
+ "checks": [
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Live prices age",
+   "status": "ok",
+   "detail": "live prices 7h old (daily release)"
+  },
+  {
+   "name": "A card page",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Best Basket shipping",
+   "status": "ok",
+   "detail": "323 of 384 stores measured, 7h old"
+  },
+  {
+   "name": "Daily price import",
+   "status": "ok",
+   "detail": "7.4h old"
+  },
+  {
+   "name": "Store imports",
+   "status": "warn",
+   "detail": "prestigegames: https://prestigegames.ca/collections/gundam/products.json?limit=250&page=1&country=CA: HTTP 401 ; boostrclub: 0 matched; 1uprm: https://1uprm.com/collections/bandai-gundam-card-game/products.json?limit=250&page=1&country=ES: HTTP 403 <html lang=\"en\"><head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"robots\" content=\"noindex,nofollow\">\n    <meta name=\"viewport\" content=\"width=device; defconduezero: 0 matched; deichcards: 0 matched; isengard: 0 matched; kazuma: 0 matched; lakecards: 0 matched; ninpostore: 0 matched; poneglyphcards: 0 matched; ronintcg: 0 matched; tcgotakuyaes: 0 matched; sgames: 0 matched; tcgviert: 0 matched; collectorclash: 0 matched; goblingaming: https://www.goblingaming.co.uk/collections/gundam-tcg/products.json?limit=250&page=1&country=GB: HTTP 403 Visit not allowed; charmcitycollectibles: 0 matched; creatorpultgames: 0 matched; dinoscardsandcollectibles: 0 matched; escollectible: 0 matched; gamersngeeks: 0 matched; guubuu: 0 matched; hastygoblingames: 0 matched; mindgamesandmagic: 0 matched; minmaxgames: 0 matched; phillytcg: 0 matched; stevensongames: 0 matched; swordsandspoons: 0 matched; zenithgg: 0 matched"
+  },
+  {
+   "name": "eBay budget",
+   "status": "ok",
+   "detail": "700/1150 calls on 2026-12-05, 577 eligible"
+  },
+  {
+   "name": "Family feed",
+   "status": "ok",
+   "detail": "31 items, 7.2h old; 9 sister feeds (rift, op, dex, mtg, lorcana, ygo, cyberpunk, bandai, sealed)"
+  },
+  {
+   "name": "Amazon ASIN finder",
+   "status": "ok",
+   "detail": "AU: ok, 567 ASINs, 7h ago; CA: ok, 0 ASINs, 7h ago; EU: ok, 0 ASINs, 7h ago; UK: ok, 0 ASINs, 7h ago; US: ok, 709 ASINs, 7h ago"
+  },
+  {
+   "name": "Fetch TCG row",
+   "status": "warn",
+   "detail": "none of 4 common cards shows a Fetch TCG row: FETCH_TCG_API_KEY missing in Vercel, the feed not read at the last build, or no stock at Fetch"
+  },
+  {
+   "name": "Model kit import",
+   "status": "ok",
+   "detail": "2503 kits from 46 stores, 7.3h old"
+  },
+  {
+   "name": "Model kit eBay rows",
+   "status": "ok",
+   "detail": "299 of 2503 kits show an eBay row (1357 searched)"
+  },
+  {
+   "name": "Kit delivery quotes",
+   "status": "ok",
+   "detail": "34 of 44 Shopify kit shops quoted, newest 6 days old"
+  }
+ ]
+}
