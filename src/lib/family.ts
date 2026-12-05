@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE } from "@/site.config";
+import { dataRoot } from "./live-data";
 import { deals, priceOf } from "./data";
 import { preorderSetList, sealedInSet } from "./hubs";
 import { isPreorder, preorderPath } from "./preorders";
@@ -30,11 +31,13 @@ import type { Market } from "./site-types";
 export const FAMILY_DIR = path.join(process.cwd(), "data", "public", "family");
 
 let cluster: FamilyFeed[] | null = null;
-/** The cluster's feeds as the last data job copied them, re-validated (an old file ages out by itself). */
+let clusterRoot = "";
+/** The cluster's feeds as the last data job copied them, re-validated (an old file ages out by itself). Re-read when a newer live snapshot is served. */
 export function familyFeeds(now = Date.now()): FamilyFeed[] {
-  if (cluster) return cluster;
+  if (cluster && clusterRoot === dataRoot()) return cluster;
+  clusterRoot = dataRoot();
   try {
-    cluster = validCluster(JSON.parse(fs.readFileSync(path.join(FAMILY_DIR, CLUSTER_FILE), "utf8")), SITE.family.id, now);
+    cluster = validCluster(JSON.parse(fs.readFileSync(path.join(dataRoot(), "public", "family", CLUSTER_FILE), "utf8")), SITE.family.id, now);
   } catch {
     cluster = [];
   }

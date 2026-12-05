@@ -110,6 +110,13 @@ jobs:
             sleep $((2 ** i)); git pull --rebase origin main
           done
           exit 1
+      # Prices go live without a release (src/lib/live-data.ts, owner 2026-12-03): the snapshot goes to the live-data branch and the
+      # live site reloads it and purges its price pages. A no-op on a failed import: the step only runs after the data commit.
+      - name: Publish live prices
+        if: success()
+        env:
+          SITE_URL: https://gundamcompare.com
+        run: bash scripts/publish-live-data.sh
       - name: IndexNow
         if: success()
         env:

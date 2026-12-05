@@ -9,9 +9,11 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Market, Offer, PriceEntry, Product, TcgPrice } from "./site-types";
 import { decodeOffer, encodeOffer, type OfferTuple } from "./offer-codec";
+import { dataRoot } from "./live-data";
 
-export const PRICES_DIR = path.join(process.cwd(), "data", "public", "prices");
-export const SUMMARY_FILE = path.join(process.cwd(), "data", "public", "summary.json");
+// Read at call time, so a newer live snapshot (src/lib/live-data.ts) is followed without a restart.
+export const pricesDir = () => path.join(dataRoot(), "public", "prices");
+export const summaryFile = () => path.join(dataRoot(), "public", "summary.json");
 
 interface StoredEntry {
   t: Record<string, TcgPrice>;
@@ -64,8 +66,8 @@ export function summarize(e: PriceEntry): SummaryEntry {
 }
 
 export function writePrices(byId: Record<string, PriceEntry>, products: Product[]) {
-  fs.rmSync(PRICES_DIR, { recursive: true, force: true });
-  fs.mkdirSync(PRICES_DIR, { recursive: true });
+  fs.rmSync(pricesDir(), { recursive: true, force: true });
+  fs.mkdirSync(pricesDir(), { recursive: true });
   const bySet = new Map<number, Record<string, StoredEntry>>();
   const summary: Record<string, SummaryEntry> = {};
   for (const p of products) {
@@ -80,13 +82,13 @@ export function writePrices(byId: Record<string, PriceEntry>, products: Product[
     };
     summary[p.id] = summarize(e);
   }
-  for (const [setId, entries] of bySet) fs.writeFileSync(path.join(PRICES_DIR, `${setId}.json`), JSON.stringify(entries) + "\n");
-  fs.writeFileSync(SUMMARY_FILE, JSON.stringify(summary) + "\n");
+  for (const [setId, entries] of bySet) fs.writeFileSync(path.join(pricesDir(), `${setId}.json`), JSON.stringify(entries) + "\n");
+  fs.writeFileSync(summaryFile(), JSON.stringify(summary) + "\n");
 }
 
 export function readSetPrices(setId: number): Record<string, PriceEntry> {
   try {
-    const raw = JSON.parse(fs.readFileSync(path.join(PRICES_DIR, `${setId}.json`), "utf8")) as Record<string, StoredEntry>;
+    const raw = JSON.parse(fs.readFileSync(path.join(pricesDir(), `${setId}.json`), "utf8")) as Record<string, StoredEntry>;
     return Object.fromEntries(Object.entries(raw).map(([id, e]) => [id, decodeEntry(e)]));
   } catch {
     return {};
@@ -96,7 +98,7 @@ export function readSetPrices(setId: number): Record<string, PriceEntry> {
 export function readAllPrices(): Record<string, PriceEntry> {
   const out: Record<string, PriceEntry> = {};
   try {
-    for (const f of fs.readdirSync(PRICES_DIR)) if (f.endsWith(".json")) Object.assign(out, readSetPrices(Number(f.replace(".json", ""))));
+    for (const f of fs.readdirSync(pricesDir())) if (f.endsWith(".json")) Object.assign(out, readSetPrices(Number(f.replace(".json", ""))));
   } catch {}
   return out;
 }
@@ -107,13 +109,13 @@ export function rebuildSummary(): number {
   const all = readAllPrices();
   const summary: Record<string, SummaryEntry> = {};
   for (const [id, e] of Object.entries(all)) summary[id] = summarize(e);
-  fs.writeFileSync(SUMMARY_FILE, JSON.stringify(summary) + "\n");
+  fs.writeFileSync(summaryFile(), JSON.stringify(summary) + "\n");
   return Object.keys(summary).length;
 }
 
 export function readSummary(): Record<string, SummaryEntry> {
   try {
-    return JSON.parse(fs.readFileSync(SUMMARY_FILE, "utf8"));
+    return JSON.parse(fs.readFileSync(summaryFile(), "utf8"));
   } catch {
     return {};
   }

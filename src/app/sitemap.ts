@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { meta, priceOf, products, refCents, setById, sets, storeCountOf } from "@/lib/data";
 import { cardAsksIndex } from "@/lib/indexing";
 import { searchFound } from "@/lib/search-demand";
+import { ensureLiveData } from "@/lib/live-data";
 import { posts } from "@/lib/posts";
 import { attrFacets, preorderSetList, rarityHubs, sealedHubs } from "@/lib/hubs";
 import { preorderPath } from "@/lib/preorders";
@@ -24,7 +25,8 @@ export const revalidate = 86400;
 // re-dating to look fresh that Google's guidance calls search-engine-first (search-engine-first audit, 2026-11-19).
 const PROSE_PAGES = new Set(["/about", "/methodology", "/list-your-store", "/how-we-pick-stores", "/creators", "/embed", "/tools/selling-fees"]);
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await ensureLiveData();
   const at = meta()?.updatedAt ? new Date(meta()!.updatedAt) : new Date();
   const fixed = ["", "/cards", "/sets", "/sealed", "/movers", "/hot-100", "/price-report", "/black-friday", "/cyber-monday", ...withoutOffSeasonSales(["/boxing-day", "/january-sales"], new Date().toISOString().slice(0, 10)), "/embed", "/tools", "/daily", "/tools/deal-finder", "/tools/is-this-a-good-price", "/tools/rising", "/tools/demand", "/tools/best-basket", "/tools/trade", "/tools/selling-fees", "/preorders", "/blog", "/about", "/methodology", "/stores", "/how-we-pick-stores", "/list-your-store", ...(creatorsOn() ? ["/creators"] : [])];
   return [

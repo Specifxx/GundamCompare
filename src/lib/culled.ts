@@ -4,13 +4,16 @@
 // gets its page back at the same URL (slugs never depend on the floor).
 import fs from "node:fs";
 import path from "node:path";
+import { dataRoot } from "./live-data";
 
 let map: Record<string, string> | null = null;
+let mapRoot = "";
 
 export function culledSetSlug(slug: string): string | null {
-  if (!map) {
+  if (!map || mapRoot !== dataRoot()) {
+    mapRoot = dataRoot();
     try {
-      map = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "public", "culled.json"), "utf8")) as Record<string, string>;
+      map = JSON.parse(fs.readFileSync(path.join(dataRoot(), "public", "culled.json"), "utf8")) as Record<string, string>;
     } catch {
       map = {};
     }
