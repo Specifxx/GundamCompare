@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-05T01:06:15.284Z",
+ "generatedAt": "2026-12-05T22:02:55.954Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -13,15 +13,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Cagalli Yula Athha (Championship Participation Pack 01)",
+   "url": "https://www.gundamcompare.com/card/cagalli-yula-athha-championship-participation-pack-01",
+   "cents": 10000,
+   "currency": "USD",
+   "store": "Papa Joey's Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/654583_200w.jpg",
+   "refCents": 16022,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Starter Deck 01: Heroic Beginnings",
    "url": "https://www.gundamcompare.com/card/starter-deck-01-heroic-beginnings",
    "cents": 3000,
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619080_200w.jpg",
-   "refCents": 4754,
+   "refCents": 4674,
    "refLabel": "TCGplayer market price",
-   "savingPct": 37
+   "savingPct": 36
   },
   {
    "kind": "deal",
@@ -47,9 +61,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5357,
+   "refCents": 5245,
    "refLabel": "TCGplayer market price",
-   "savingPct": 25
+   "savingPct": 24
   },
   {
    "kind": "deal",
@@ -61,23 +75,9 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5527,
+   "refCents": 5490,
    "refLabel": "TCGplayer market price",
-   "savingPct": 19
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Gundam (LR+)",
-   "url": "https://www.gundamcompare.com/card/gundam-lr",
-   "cents": 10192,
-   "currency": "USD",
-   "store": "PunkOuter Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/641452_200w.jpg",
-   "refCents": 11860,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 14
+   "savingPct": 18
   },
   {
    "kind": "deal",
@@ -89,7 +89,7 @@
    "currency": "USD",
    "store": "Wayward City Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 14021,
+   "refCents": 14009,
    "refLabel": "TCGplayer market price",
    "savingPct": 14
   },
@@ -122,12 +122,40 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
+   "title": "HG 1/144 Gundam Sandrock Custom",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-sandrock-custom-88415",
+   "cents": 2099,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01sr2-gundam-sandrock-custom-gp.jpg?v=1741725469",
+   "refCents": 3499,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
    "title": "HG 1/144 Immortal Justice Gundam",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-immortal-justice-gundam",
    "cents": 2519,
    "currency": "AUD",
    "store": "HobbyTech Toys",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-immortal-justice-gundam-gp.jpg?v=1737728203",
+   "refCents": 4199,
+   "refLabel": "median store price",
+   "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
+   "title": "HG 1/144 Rising Freedom Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-rising-freedom-gundam",
+   "cents": 2519,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-rising-freedom-gundam-gp2_1.jpg?v=1737728182",
    "refCents": 4199,
    "refLabel": "median store price",
    "savingPct": 40
@@ -150,43 +178,15 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
-   "title": "HG 1/144 Rising Freedom Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-rising-freedom-gundam",
-   "cents": 2519,
+   "title": "HG 1/144 Gundam Jiyan Altron",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-jiyan-altron",
+   "cents": 2099,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-rising-freedom-gundam-gp2_1.jpg?v=1737728182",
-   "refCents": 4124,
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgbd-gundam-jiyan-altron-gpr.jpg?v=1737672502",
+   "refCents": 3450,
    "refLabel": "median store price",
    "savingPct": 39
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 V Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-v-gundam",
-   "cents": 1499,
-   "currency": "AUD",
-   "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-lm312v04-victory-gundam-00.jpg?v=1737662341",
-   "refCents": 2399,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 Gundam NT-1",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-nt-1",
-   "cents": 1979,
-   "currency": "AUD",
-   "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78nt-1-gundam-nt-1-alex-gp.jpg?v=1745270454",
-   "refCents": 3200,
-   "refLabel": "median store price",
-   "savingPct": 38
   },
   {
    "kind": "deal",
