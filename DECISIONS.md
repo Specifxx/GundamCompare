@@ -3291,3 +3291,5 @@ order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 
 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows.
 
 The eBay, TCGplayer and Amazon rows keep their place above the stores and wear the store rows' button classes (`btn-primary` for the cheapest, `btn-soft` otherwise). A paid row is never tinted, and the blue TCGplayer and "Ad" buttons are gone from the table. The "Sponsored" labels on the strips near the table are now "Ad".
+
+2026-12-05, owner (Bill), round 3: the leftover paid buttons match the store rows. The card buy bar, eBay and TCGplayer nudges, the eBay callout, the sealed quick-buy and the gutter and inline ads use the store button classes with only the small Ad tag. Paid links no longer take eBay blue or the loud green. Arm CSS and "Sponsored" aria labels are unchanged.

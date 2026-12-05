@@ -14,7 +14,6 @@ import { useEffect, useState } from "react";
 import { ebaySearchUrl, goHref } from "@/lib/affiliate";
 import { ago, money } from "@/lib/format";
 import { PAID_ALTERNATIVE_BAND, priceRows, totalCents } from "@/lib/price-rows";
-import { isPaidRow } from "@/lib/best-price";
 import type { AmazonCell } from "@/lib/amazon-live";
 import { MARKET_LABEL, type Market, type Offer } from "@/lib/site-types";
 import { useMarket } from "./ClientPrefs";
@@ -28,9 +27,9 @@ function postage(o: Offer) {
 }
 
 function buyClass(o: Offer) {
-  if (o.source === "ebay") return "btn bg-[#0064d2] px-4 py-2 text-white hover:bg-[#0053ad]";
-  // A cheapest store that pays nothing gets the plain button, not the loud green (lib/best-price.ts, owner 2026-11-18).
-  return isPaidRow(o) ? "btn-buy px-4 py-2" : "btn-soft px-4 py-2";
+  // Paid links (eBay, TCGplayer, Amazon) wear the store rows' button, never eBay's blue or the loud green (owner, 2026-12-05).
+  if (o.source === "ebay") return "btn-ghost px-4 py-2";
+  return "btn-soft px-4 py-2";
 }
 
 const AMAZON_MAX_AGE_MS = 24 * 3600_000;
