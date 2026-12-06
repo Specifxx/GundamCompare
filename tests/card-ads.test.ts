@@ -93,8 +93,11 @@ test("Amazon's row only for products Amazon carries (owner, 2026-11-12)", async 
   for (const t of ["Case", "Prerelease", "Insert", "Other", "Starter Deck Display", null]) assert.equal(amazonCarries({ id: 987654321, sealedType: t }), false, String(t));
 });
 
-test("the gutter column (owner, 2026-11-25): TCGplayer only, right of the page from 1900px, browser-only, never narrowing the page", async () => {
-  const { GUTTER_MIN, pastBanner } = await import("@/components/GutterAds");
+test("the side rails (owner, 2026-12-06): TCGplayer only, two either side from 1900px, browser-only, never narrowing the page", async () => {
+  const { GUTTER_MIN, GUTTER_ADS_ON, pastBanner, splitSides, PER_SIDE } = await import("@/components/GutterAds");
+  assert.equal(GUTTER_ADS_ON, true);
+  assert.equal(PER_SIDE, 2);
+  assert.deepEqual(splitSides([1, 2, 3, 4, 5]), { left: [1, 2], right: [3, 4] });
   assert.equal(GUTTER_MIN, 1900);
   assert.ok(GUTTER_MIN - 16 - 240 >= 1392 + 2 * (96 + 28), "a column of about 100px fits from GUTTER_MIN, beside the sidebar and a scrollbar");
   const read = (f: string) => readFileSync(f, "utf8");
@@ -103,12 +106,17 @@ test("the gutter column (owner, 2026-11-25): TCGplayer only, right of the page f
   assert.doesNotMatch(g, /data-adfree/, "members see the gutter ads too");
   assert.match(g, /rel="sponsored nofollow noopener"/);
   assert.match(g, /"gutter-tcg"/);
-  assert.match(g, /className="ad-pill">Ad</);
+  assert.match(g, /className="gutter-ad-label">Ad</, "the Ad label is tiny print");
+  assert.match(g, /`gutter-ads gutter-ads-\$\{side\}`/, "one rail per side");
+  assert.match(g, /<Rail side="left"/);
+  assert.match(g, /<Rail side="right"/);
+  assert.doesNotMatch(g, /gutter-card|ad-pill|rounded-xl|card-surface/, "no card, border or background");
   assert.doesNotMatch(g, /source: "(ebay|amazon)"/, "TCGplayer only on a light-ad site");
   const css = read("src/app/globals.css");
   assert.match(css, /\.gutter-ads \{[^}]*--g: calc\(\(100% - 1392px\) \/ 2\)/, "measured beside the page content (1392px)");
-  assert.match(css, /--gw: min\(180px, calc\(var\(--g\) - 28px\)\)/, "and kept 14px clear of it");
-  assert.match(css, /\.gutter-card \{[^}]*position: sticky/);
+  assert.match(css, /--gw: min\(160px, calc\(var\(--g\) - 28px\)\)/, "and kept 14px clear of it");
+  assert.match(css, /\.gutter-ads-left \{ left: calc\(\(var\(--g\) - var\(--gw\)\) \/ 2\); \}/, "left rail");
+  assert.match(css, /\.gutter-ad-label \{[^}]*font-size: 8px/, "extremely small fine print");
   const layout = read("src/app/layout.tsx");
   assert.match(layout, /<main id="main" className="relative min-w-0 flex-1">/, "inside main, so it ends where the content ends");
   assert.match(layout, /<GutterAds /, "on every page");
