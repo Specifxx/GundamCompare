@@ -20,7 +20,7 @@ export const GUTTER_MIN = 1900;
 /** Up to this many tiles before the sides are split, popular first. */
 export const GUTTER_TILES = 8;
 /** Tiles per side. */
-export const PER_SIDE = 2;
+export const PER_SIDE = 3;
 
 /** ON since 2026-12-06 (owner Bill: the two-and-two side rails on the empty wide-screen sides). Off again only by the owner's word. */
 export const GUTTER_ADS_ON = true;
