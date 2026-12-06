@@ -3293,3 +3293,9 @@ order-by date. The TCGplayer sale card (pop-up) is unchanged. This replaces the 
 The eBay, TCGplayer and Amazon rows keep their place above the stores and wear the store rows' button classes (`btn-primary` for the cheapest, `btn-soft` otherwise). A paid row is never tinted, and the blue TCGplayer and "Ad" buttons are gone from the table. The "Sponsored" labels on the strips near the table are now "Ad".
 
 2026-12-05, owner (Bill), round 3: the leftover paid buttons match the store rows. The card buy bar, eBay and TCGplayer nudges, the eBay callout, the sealed quick-buy and the gutter and inline ads use the store button classes with only the small Ad tag. Paid links no longer take eBay blue or the loud green. Arm CSS and "Sponsored" aria labels are unchanged.
+
+## 2026-12-06, owner (Bill): side rails, two TCGplayer tiles either side of wide pages
+
+The gutter column is replaced by two rails: two TCGplayer tiles on the left and two on the right of a wide window, from the same CDN-held picks as before (no new request, no eBay, no Amazon). Blended into the page (no card, no border, no background), the "Ad" label in 8px print, absolutely placed so nothing moves (CLS 0), browser only (no server markup change), never on phones or in the app. `GUTTER_ADS_ON` is back on (owner, 2026-12-06), overriding the 2026-12-03 switch-off.
+
+The gate stays where the page leaves room: 1900px here (1392px content), not the 1440px asked for, because at 1440px the rails would have to overlap the content.
