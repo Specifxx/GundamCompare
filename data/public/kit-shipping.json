@@ -1,11 +1,11 @@
 {
  "401games": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1095,
-  "freeFrom": 17146,
-  "paidAt": 15530,
-  "maxTested": 17146
+  "freeFrom": 19045,
+  "paidAt": 17250,
+  "maxTested": 19045
  },
  "bananagames": {
   "at": "2026-11-29",
@@ -32,15 +32,15 @@
   "maxTested": 26832
  },
  "dragoongaming": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 600,
-  "freeFrom": 6400,
-  "paidAt": 5400,
-  "maxTested": 6400
+  "freeFrom": 5500,
+  "paidAt": 4100,
+  "maxTested": 5500
  },
  "gaijingadgets": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 389,
   "freeFrom": 10498,
@@ -80,23 +80,23 @@
   "maxTested": 30800
  },
  "goodgames": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 950,
-  "freeFrom": 9356,
-  "paidAt": 7967,
-  "maxTested": 9356
+  "freeFrom": 7500,
+  "paidAt": 6950,
+  "maxTested": 12000
  },
  "gundamplacestore": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 1099,
   "freeFrom": null,
-  "paidAt": 30477,
-  "maxTested": 30477
+  "paidAt": 31480,
+  "maxTested": 31480
  },
  "gundamplanet": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 800,
   "freeFrom": 15255,
@@ -104,15 +104,15 @@
   "maxTested": 27120
  },
  "hearnshobbies": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 1399,
-  "freeFrom": 15917,
-  "paidAt": 15499,
-  "maxTested": 17734
+  "freeFrom": 15791,
+  "paidAt": 15391,
+  "maxTested": 17590
  },
  "hobbyco": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 990,
   "freeFrom": 13000,
@@ -128,23 +128,23 @@
   "maxTested": 12000
  },
  "hobbytechtoys": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 1495,
-  "freeFrom": 25725,
-  "paidAt": 25241,
-  "maxTested": 25725
+  "freeFrom": 26085,
+  "paidAt": 25601,
+  "maxTested": 28064
  },
  "japanfigure": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
-  "fee": 2217,
+  "fee": 2095,
   "freeFrom": null,
-  "paidAt": 30020,
-  "maxTested": 30020
+  "paidAt": 31340,
+  "maxTested": 31340
  },
  "lvlupgaming": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 300,
   "freeFrom": 9180,
@@ -152,7 +152,7 @@
   "maxTested": 9180
  },
  "megaculture": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 2000,
   "freeFrom": null,
@@ -160,7 +160,7 @@
   "maxTested": 31600
  },
  "metrohobbiesau": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Sydney",
   "fee": 1299,
   "freeFrom": 15990,
@@ -176,12 +176,12 @@
   "maxTested": 31287
  },
  "pandahobby": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 0,
-  "freeFrom": 1610,
+  "freeFrom": 1576,
   "paidAt": 0,
-  "maxTested": 1610
+  "maxTested": 1576
  },
  "principalityofg": {
   "at": "2026-11-29",
@@ -200,23 +200,23 @@
   "maxTested": 21900
  },
  "redsuncollectables": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 290,
-  "freeFrom": 7043,
-  "paidAt": 4738,
-  "maxTested": 7043
+  "freeFrom": 6447,
+  "paidAt": 4338,
+  "maxTested": 6447
  },
  "retrofixgames": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
-  "fee": 1126,
+  "fee": 1078,
   "freeFrom": null,
-  "paidAt": 13000,
-  "maxTested": 13000
+  "paidAt": 7600,
+  "maxTested": 7600
  },
  "torchlightgh": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "Toronto",
   "fee": 1500,
   "freeFrom": 17492,
@@ -224,7 +224,7 @@
   "maxTested": 17492
  },
  "toyarena": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "New York",
   "fee": 1299,
   "freeFrom": null,
@@ -232,7 +232,7 @@
   "maxTested": 30384
  },
  "travellingman": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 299,
   "freeFrom": 4998,
@@ -248,7 +248,7 @@
   "maxTested": 30544
  },
  "uniongundam": {
-  "at": "2026-11-29",
+  "at": "2026-12-06",
   "to": "London",
   "fee": 600,
   "freeFrom": 7500,
