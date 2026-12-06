@@ -93,11 +93,11 @@ test("Amazon's row only for products Amazon carries (owner, 2026-11-12)", async 
   for (const t of ["Case", "Prerelease", "Insert", "Other", "Starter Deck Display", null]) assert.equal(amazonCarries({ id: 987654321, sealedType: t }), false, String(t));
 });
 
-test("the side rails (owner, 2026-12-06): TCGplayer only, two either side from 1900px, browser-only, never narrowing the page", async () => {
+test("the side rails (owner, 2026-12-06): TCGplayer only, three either side from 1900px, browser-only, never narrowing the page", async () => {
   const { GUTTER_MIN, GUTTER_ADS_ON, pastBanner, splitSides, PER_SIDE } = await import("@/components/GutterAds");
   assert.equal(GUTTER_ADS_ON, true);
-  assert.equal(PER_SIDE, 2);
-  assert.deepEqual(splitSides([1, 2, 3, 4, 5]), { left: [1, 2], right: [3, 4] });
+  assert.equal(PER_SIDE, 3);
+  assert.deepEqual(splitSides([1, 2, 3, 4, 5, 6, 7]), { left: [1, 2, 3], right: [4, 5, 6] });
   assert.equal(GUTTER_MIN, 1900);
   assert.ok(GUTTER_MIN - 16 - 240 >= 1392 + 2 * (96 + 28), "a column of about 100px fits from GUTTER_MIN, beside the sidebar and a scrollbar");
   const read = (f: string) => readFileSync(f, "utf8");
