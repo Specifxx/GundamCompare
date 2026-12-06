@@ -48,9 +48,10 @@ test("eBay item links lose their old tracking; /go tags them again", () => {
   assert.equal(cleanEbayUrl("https://www.ebay.com/sch/i.html?_nkw=x"), "https://www.ebay.com/sch/i.html?_nkw=x");
 });
 
-test("the ads are ONE native horizontal block per page (owner, 2026-11-13); the quick view keeps its small pair; no rails, no strips", () => {
+test("the ads are ONE native horizontal block per page (owner, 2026-11-13); the quick view shows eBay tiles only (RiftCompare layout, 2026-12-06); no rails, no strips", () => {
   const read = (f: string) => readFileSync(f, "utf8");
-  assert.match(read("src/components/QuickView.tsx"), /<CompactCardAds /);
+  assert.match(read("src/components/QuickView.tsx"), /Ad · live listings on eBay/);
+  assert.doesNotMatch(read("src/components/QuickView.tsx"), /CompactCardAds/);
   assert.match(read("src/app/layout.tsx"), /<DockAds ads=\{cardAds\(/);
   assert.doesNotMatch(read("src/app/layout.tsx"), /SideAds/);
   for (const [f, page] of [["src/app/page.tsx", "home"], ["src/app/card/[slug]/page.tsx", "card"], ["src/app/sets/[slug]/page.tsx", "set"], ["src/app/sealed/page.tsx", "sealed"], ["src/app/sealed/[type]/page.tsx", "sealed-type"], ["src/app/kit/[slug]/page.tsx", "kit"], ["src/app/kits/page.tsx", "kits"], ["src/app/kits/grade/[grade]/page.tsx", "kit-grade"], ["src/app/kits/scale/[scale]/page.tsx", "kit-scale"]] as const) {
