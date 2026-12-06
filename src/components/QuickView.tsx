@@ -187,7 +187,7 @@ export function QuickView() {
             <>
               <PriceTable offers={data.offers} fx={data.fx} productId={data.id} page="quickview" maxRows={10} amazon={data.amazon} tableId={null} fetchTcg={data.fetchTcg ?? null} image={data.img} cartTitle={data.name} checkedAt={data.checkedAt ?? null} />
               {/* The small eBay + TCGplayer pair sits below the prices (mobile test BUG-02: the cheapest store leads). Never Amazon here. */}
-              {data.ads && data.adSearch && <div className="mt-4"><CompactCardAds ads={data.ads} page="quickview" limit={8} {...data.adSearch} /></div>}
+              {data.ads && data.adSearch && <div className="mt-4"><CompactCardAds ads={data.ads} page="quickview" limit={4} {...data.adSearch} /></div>}
             </>
           ) : (
             <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every price.</p>
