@@ -17,7 +17,7 @@ export const post: Post = {
 <h2>Stardust Trails booster box price</h2>
 <p>Today a booster box is {{price:710652}} at TCGplayer market and a case {{price:710653}}. Before release, store pre-orders ran from about $150 to $190 a box, and several first allocations sold out. Every store's price today, cheapest first:</p>
 {{sealed:24804}}
-<p>Live store-by-store prices: <a href="/card/stardust-trails-booster-box">Stardust Trails booster box</a> · <a href="/sets">every set's prices</a>.</p>
+<p>Live store-by-store prices: <a href="/card/stardust-trails-booster-box">Stardust Trails booster box</a> · <a href="/sets">every set's prices</a>. Choosing between this box and the last one? See <a href="/blog/stardust-trails-vs-freedom-ascension-booster-box">Stardust Trails or Freedom Ascension</a>; the next set is on <a href="/blog/blazing-fist-gd07-pre-order-prices">Blazing Fist pre-order prices</a>.</p>
 
 <h2>The most valuable GD06 cards</h2>
 <p>The set's dearest singles at TCGplayer market today, refreshed every morning:</p>
