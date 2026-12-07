@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-06T00:10:59.959Z",
+ "generatedAt": "2026-12-07T00:22:06.590Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619080_200w.jpg",
-   "refCents": 4674,
+   "refCents": 4606,
    "refLabel": "TCGplayer market price",
-   "savingPct": 36
+   "savingPct": 35
   },
   {
    "kind": "deal",
@@ -61,9 +61,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5245,
+   "refCents": 5215,
    "refLabel": "TCGplayer market price",
-   "savingPct": 24
+   "savingPct": 23
   },
   {
    "kind": "deal",
@@ -75,9 +75,9 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5490,
+   "refCents": 5403,
    "refLabel": "TCGplayer market price",
-   "savingPct": 18
+   "savingPct": 17
   },
   {
    "kind": "deal",
@@ -89,7 +89,7 @@
    "currency": "USD",
    "store": "Wayward City Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 14009,
+   "refCents": 13941,
    "refLabel": "TCGplayer market price",
    "savingPct": 14
   },
@@ -374,20 +374,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "SD Gundam Barbatos EX Standard",
-   "url": "https://www.gundamcompare.com/kit/sd-gundam-barbatos-ex-standard",
-   "cents": 550,
-   "currency": "GBP",
-   "store": "Red Sun Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/sd-gundam-ex-standard-gundam-barbatos-base.jpg?v=1770754471",
-   "refCents": 695,
-   "refLabel": "median store price",
-   "savingPct": 21
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
    "title": "SD Gundam RX-78-2 EX Std",
    "url": "https://www.gundamcompare.com/kit/sd-gundam-rx-78-2-ex-std",
    "cents": 550,
@@ -437,6 +423,20 @@
    "store": "GundamLAB",
    "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/153_5863_o_1hckgk9vf3cb14v2mgh1m091utm23_37c6a1c9-2479-49b8-b744-641a900e72c4.jpg?v=1762280928",
    "refCents": 4495,
+   "refLabel": "median store price",
+   "savingPct": 15
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "MG 1/100 Gundam Virtue",
+   "url": "https://www.gundamcompare.com/kit/mg-1-100-gundam-virtue",
+   "cents": 7650,
+   "currency": "GBP",
+   "store": "Dragoon Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-gn-005-gundam-virtue-gp.jpg?v=1737693547",
+   "refCents": 9000,
    "refLabel": "median store price",
    "savingPct": 15
   }
