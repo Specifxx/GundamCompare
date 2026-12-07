@@ -1371,7 +1371,7 @@ a.card:hover {
   body > header::before { animation: lit-run 14s ease-in-out infinite alternate; }
   .pp-edge::before { animation: hud-spin 10s linear infinite; }
   .pp-frame::after { animation: pp-lock 3.6s ease-in-out infinite alternate; }
-  .group:hover .pc-plate::after { transform: translateX(120%); transition: transform 0.8s ease-out; }
+  /* The hover sheen was removed (owner, 2026-12-06: "you hover over a card, it shines … I probably don't like that"). */
   a.card.group { transition-property: color, background-color, border-color, box-shadow, transform; transition-duration: 0.2s; }
   a.card.group:hover { transform: translateY(-4px); }
 }

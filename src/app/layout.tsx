@@ -21,7 +21,6 @@ import { Footer } from "@/components/Footer";
 import { PreorderStrip } from "@/components/PreorderStrip";
 import { HolidayStrip, holidayStripOn } from "@/components/HolidayStrip";
 import { ImageRescue } from "@/components/ImageRescue";
-import { holidayNav } from "@/lib/holiday-nav";
 import { PrefsProvider } from "@/components/ClientPrefs";
 import { QuickView } from "@/components/QuickView";
 import { RateCard } from "@/components/site-reviews/RateCard";
@@ -29,11 +28,7 @@ import { BuyClickTracker } from "@/components/BuyClickTracker";
 import { ReturnNudge } from "@/components/ReturnNudge";
 import { LeaveNudge } from "@/components/LeaveNudge";
 import { ShareArrival } from "@/components/ShareArrival";
-import { SideNav } from "@/components/SideNav";
 import { DockAds } from "@/components/DockAds";
-import { navGroups } from "@/lib/nav";
-import { shopNav } from "@/lib/shop-nav";
-import { historyOn } from "@/lib/data";
 import { adSearch, cardAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
@@ -85,7 +80,6 @@ export const viewport: Viewport = { themeColor: "#070c1b", colorScheme: "dark li
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Newest published prices first (src/lib/live-data.ts): every page below renders after this await, so its readers see them.
   await ensureLiveData();
-  const history = historyOn();
   return (
     // The boot scripts stamp data-theme and data-season on this element before React hydrates; React must not report that.
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "on" : undefined} suppressHydrationWarning>
@@ -106,9 +100,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Header />
           {/* One promo line at most (owner, 2026-11-23 UX review, P0 6): the sale line while it runs, else the pre-order line. */}
           {holidayStripOn() ? <HolidayStrip /> : <PreorderStrip />}
-          {/* The engine's shell: from xl the sidebar sits in the flow beside <main>, both inside the 1480px shell. */}
+          {/* The engine's shell. No left sidebar (owner, 2026-12-06: "top navigation only"): the header's menus carry every section. */}
           <div className="mx-auto flex w-full max-w-shell flex-1">
-            <SideNav groups={navGroups({ history, sale: holidayNav(), shop: shopNav().groups })} />
             <main id="main" className="relative min-w-0 flex-1">
               <div className="page py-6">
                 {SITE.priceAlerts && <SinceLastVisit />}

@@ -3299,3 +3299,18 @@ The eBay, TCGplayer and Amazon rows keep their place above the stores and wear t
 The gutter column is replaced by two rails: two TCGplayer tiles on the left and two on the right of a wide window, from the same CDN-held picks as before (no new request, no eBay, no Amazon). Blended into the page (no card, no border, no background), the "Ad" label in 8px print, absolutely placed so nothing moves (CLS 0), browser only (no server markup change), never on phones or in the app. `GUTTER_ADS_ON` is back on (owner, 2026-12-06), overriding the 2026-12-03 switch-off.
 
 The gate stays where the page leaves room: 1900px here (1392px content), not the 1440px asked for, because at 1440px the rails would have to overlap the content.
+
+## 2026-12-07: No left sidebar, one plain home hero, no hover sheen
+
+Owner (2026-12-06, and the 7 Dec ask to bring every non-flagship site to RiftCompare's and DexCompare's simplicity): "very
+simple, one big hero … top navigation only (no sidebar), no hover shine, nothing clunky".
+
+- The left sidebar (`SideNav.tsx`) is no longer mounted (`layout.tsx`). The header's menus carried the same places already; they
+  now start at `xl` (1280px) rather than `2xl`, so a laptop that lost the sidebar keeps the sections in the top bar. To keep
+  Sign in on the row, the Premium pill steps aside between 1280 and 1700px (it is in the menu and on the account page).
+- The home hero is one plain column: headline, the sentence, the search, Penny, the region row and six plain ways in (All cards,
+  Sealed, Gunpla kits, Deals, Sets, Pre-orders: what the sidebar led to). The targeting reticle, the sparks, the trending chips
+  and the two featured boxes are no longer mounted; the products start straight under the hero. URLs, title, description, h1
+  and the h2 outline are unchanged.
+- The light that crossed a product tile on hover is gone; the small lift stays.
+- `tests/shell.test.ts` and `tests/lively-look.test.ts` pin it.

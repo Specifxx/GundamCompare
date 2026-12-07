@@ -3,8 +3,6 @@ import { SITE } from "@/site.config";
 import { SearchBox } from "@/components/SearchBox";
 import { MarketChooser } from "@/components/ClientPrefs";
 import { CreatorsBubble } from "@/components/creators/CreatorsBubble";
-import { HeroSparks } from "@/components/HeroSparks";
-import { HeroArt } from "@/components/home/HeroArt";
 import { ChristmasGifts } from "@/components/ChristmasGifts";
 import { TileGrid } from "@/components/ProductTile";
 import { byValue, deals, latestReleasedSet, meta, products } from "@/lib/data";
@@ -29,7 +27,6 @@ import { GameTiles } from "@/components/GameTiles";
 import { InlineAds } from "@/components/InlineAds";
 import { Section } from "@/components/Section";
 import { adSearch, cardAds } from "@/lib/card-ads";
-import { HeroCards } from "@/components/home/HeroCards";
 import { rankBy, rankKits, rankProducts } from "@/lib/home-demand";
 import { MascotGuide } from "@/components/MascotGuide";
 
@@ -51,6 +48,16 @@ export function generateMetadata(): Metadata {
 
 export const revalidate = 21600;
 
+// The hero's ways in: the site's main sections, as plain links (the left sidebar is gone, owner 2026-12-06).
+const WAYS = [
+  { href: "/cards", label: "All cards" },
+  { href: "/sealed", label: "Sealed" },
+  { href: "/kits", label: "Gunpla kits" },
+  { href: "/tools/deal-finder", label: "Deals" },
+  { href: "/sets", label: "Sets" },
+  { href: "/preorders", label: "Pre-orders" },
+];
+
 // The page, in RiftCompare's order (owner, 2026-11-03: "the way they structure
 // it, today's top deals, chase cards, what people say, and then the blog
 // posts"): a centred hero with the search, the region pills and trending
@@ -68,16 +75,9 @@ export default function Home() {
   // inserts), ordered by what visitors opened and bought (lib/home-rank.ts, data/demand.json). It replaces the newest set's chase
   // cards, which stay on that set's page.
   const popularItems = rankProducts(byValue(products().filter((p) => p.kind === "card" || (p.kind === "sealed" && p.sealedType !== "Insert")))).slice(0, 12);
-  // Trending chips: the most valuable chase-rarity cards (SITE.chaseRarities), so a
-  // tokens-and-markers catalogue never fills the row with "Energy Marker" (BandaiCompare).
-  const cards = products().filter((p) => p.kind === "card");
-  const chaseOnly = cards.filter((p) => p.rarity && SITE.chaseRarities.includes(p.rarity));
-  const trending = rankProducts(byValue(chaseOnly.length >= 6 ? chaseOnly : cards.filter((p) => p.rarity))).slice(0, 6);
   // Most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): demand × value over three times as many deals.
   const topDeals = rankBy(deals(18), (d) => d.p).slice(0, 6);
   const shelf = featuredSealed(6);
-  // The hero's two featured products: the sealed shelf's first two with a photo (the newest released sets' boxes).
-  const heroPicks = shelf.filter((p) => p.image).slice(0, 2);
   const sealedLinks = sealedHubs();
   // The sealed shelf: one tabbed, swipeable row (components/SealedHero.tsx) on every site.
   const hero = sealedHero();
@@ -103,17 +103,14 @@ export default function Home() {
           action, the living background behind it (HeroSparks) and the creators bubble in its corner. The words, the h1 and the
           links are the ones the old hero carried. */}
       <section className="hero-band relative -mx-4 -mt-6 overflow-x-clip border-b border-line px-4 pb-10 pt-8 sm:-mx-6 sm:px-8 sm:pb-14 sm:pt-12">
-        <HeroSparks />
-        <HeroArt />
         {/* Phone hero, 2026-11-19 (owner: "way too much going on in the mobile version of the home page"): the headline, the
             words and the link to every card. The header already has the search and the market, so the creators bubble, the
-            market row, trending chips, counts and the two hero boxes show from sm up; the sealed shelf follows straight
+            market row, the ways in and the counts show from sm up; the sealed shelf follows straight
             after. Same HTML at every width. */}
         <div className="hidden sm:contents"><CreatorsBubble /></div>
-        {/* Two columns from lg (owner, 2026-11-08: KaeYoung and ScentCompare's hero, "feature some products on the hero"): the words,
-            search, region row and trending chips on the left, two featured boxes on the right (under the words on a phone). The
-            words, the h1 and the links are the ones the centred hero carried. */}
-        <div className="mx-auto grid w-full max-w-[1440px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,480px)] lg:items-center lg:gap-10">
+        {/* One plain column (owner, 2026-12-06: "very simple, one big hero"): the words, the search, the region row and the ways in.
+            No hero art, sparks, trending chips or featured boxes; the products start straight under it. */}
+        <div className="mx-auto w-full max-w-[1440px]">
           <div className="min-w-0">
             <ChristmasGifts />
             <p className="home-more eyebrow">{SITE.gameShort} price comparison</p>
@@ -132,20 +129,12 @@ export default function Home() {
             <p className="eyebrow mt-6">Shopping from</p>
             <MarketChooser className="mt-2" bare />
             </div>
-            {trending.length > 0 && (
-              <div className="mt-5 hidden w-full max-w-2xl sm:block">
-                <p className="eyebrow">Trending</p>
-                <ul className="hud-chips mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {trending.map((p) => (
-                    <li key={p.id}>
-                      <Link href={`/card/${p.slug}`} className="chip w-full justify-center truncate">
-                        <span className="truncate">{shortName(p.name)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            {/* The ways in (owner, 2026-12-06: the home as simple as RiftCompare's): the sections the left sidebar used to carry. */}
+            <ul className="mt-6 hidden w-full max-w-3xl grid-cols-3 gap-2 sm:grid lg:grid-cols-6">
+              {WAYS.filter((w) => w.href !== "/kits" || (SITE.kits && kitsOn())).map((w) => (
+                <li key={w.href}><Link href={w.href} className="way chip w-full justify-center">{w.label}</Link></li>
+              ))}
+            </ul>
             <p className="mt-5 hidden flex-wrap items-center gap-2 text-sm sm:flex">
               {m ? (
                 <>
@@ -166,12 +155,6 @@ export default function Home() {
               <Link href="/cards" className="link font-semibold">All {m?.counts.cards.toLocaleString() ?? ""} cards in the database →</Link>
             </p>
           </div>
-          {heroPicks.length > 0 && (
-            <div className="hidden min-w-0 sm:block">
-              <p className="eyebrow mb-3">Newest sealed · TCGplayer market</p>
-              <HeroCards items={heroPicks} />
-            </div>
-          )}
         </div>
       </section>
 

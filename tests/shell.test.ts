@@ -12,11 +12,10 @@ import type { CardAds } from "@/lib/card-ads";
 test("the shell is the engine's: header, sidebar beside main, no fixed rail variable", () => {
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   assert.match(layout, /max-w-shell/);
-  assert.match(layout, /<SideNav /);
+  assert.doesNotMatch(layout, /<SideNav /, "no left sidebar (owner, 2026-12-06): top navigation only");
   assert.match(layout, /<main id="main" className="relative min-w-0 flex-1">/);
   assert.match(layout, /<DockAds /);
   assert.doesNotMatch(layout, /sidenav-w|fonts\.googleapis/);
-  assert.match(readFileSync("src/components/SideNav.tsx", "utf8"), /hidden w-60 shrink-0 xl:block/);
   assert.match(readFileSync("src/components/Header.tsx", "utf8"), /h-\[var\(--hdr\)\]/);
   assert.match(readFileSync("src/components/MobileMenu.tsx", "utf8"), /<dialog/);
   const css = readFileSync("src/app/globals.css", "utf8");
@@ -24,7 +23,8 @@ test("the shell is the engine's: header, sidebar beside main, no fixed rail vari
   assert.match(css, /:root:not\(\[data-theme="light"\]\)/);
   // The full-width shell (owner, 2026-11-08): full width from 1280px, flush against the 160px rails from 1864px.
   assert.doesNotMatch(css, /margin-left: 160px/, "no side rails (owner, 2026-11-13): the shell keeps the whole width");
-  assert.match(readFileSync("src/app/page.tsx", "utf8"), /<HeroCards items=\{heroPicks\} \/>/);
+  // One plain hero (owner, 2026-12-06): no art, sparks, trending chips or featured boxes.
+  assert.doesNotMatch(readFileSync("src/app/page.tsx", "utf8"), /<HeroCards|<HeroArt|<HeroSparks|Trending/);
 });
 
 test("the current section is marked by whole path segments", () => {
@@ -69,7 +69,7 @@ test("every rail link points at a page of the site, and prices come first", () =
 
 test("the homepage order: hero, most popular (2026-11-20), sealed, deals, the ad block (mid-page, 2026-11-25), reviews, guides, FAQ", () => {
   const src = readFileSync("src/app/page.tsx", "utf8");
-  const order = ["<HeroSparks />", "<CreatorsBubble />", "title={`Most popular", "<SealedHero", "Today's top deals", "<InlineAds ", "<SiteReviews />", 'title="Guides"', "Frequently asked questions"];
+  const order = ["<CreatorsBubble />", "title={`Most popular", "<SealedHero", "Today's top deals", "<InlineAds ", "<SiteReviews />", 'title="Guides"', "Frequently asked questions"];
   let at = -1;
   for (const o of order) {
     const i = src.indexOf(o, at + 1);
