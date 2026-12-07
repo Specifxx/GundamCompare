@@ -3314,3 +3314,9 @@ simple, one big hero … top navigation only (no sidebar), no hover shine, nothi
   and the h2 outline are unchanged.
 - The light that crossed a product tile on hover is gone; the small lift stays.
 - `tests/shell.test.ts` and `tests/lively-look.test.ts` pin it.
+
+## 2026-12-07: Two blog posts on what buyers are clicking (owner: more guides on every site)
+
+`/blog/blazing-fist-gd07-pre-order-prices` and `/blog/stardust-trails-vs-freedom-ascension-booster-box`, picked from the 7-day buy
+clicks in `data/demand.json` (the Stardust Trails and Freedom Ascension boxes lead) and the next release in the catalogue. Every
+figure is a price token; the Blazing Fist post claims only the name, code and TCGplayer's listed date, no card list or chase cards.
