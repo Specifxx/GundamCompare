@@ -1,3 +1,4 @@
+import { SiteSponsorAds } from "@/components/advertise/SiteSponsorAds";
 import { NavBoost } from "@/components/NavBoost";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -112,6 +113,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {/* The gutter column (owner, 2026-11-25): TCGplayer tiles right of the page on very wide windows, browser-only. */}
               <GutterAds ads={cardAds({ limit: 14 })} search={adSearch()} />
             </main>
+            {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
+            <SiteSponsorAds />
           </div>
           <Footer />
           <QuickView />
