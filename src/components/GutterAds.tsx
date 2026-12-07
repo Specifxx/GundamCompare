@@ -87,7 +87,8 @@ export function pastBanner<T>(tiles: T[]): T[] {
   return (rest.length >= GUTTER_TILES / 2 ? rest : tiles).slice(0, GUTTER_TILES);
 }
 
-/** Left then right, PER_SIDE each; a side with too few tiles keeps what it has. Pure, for the tests. */
+/** Left then right, sharing the tiles evenly (the left takes the extra one) up to PER_SIDE each, so a short pool never leaves one side empty. Pure, for the tests. */
 export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
-  return { left: tiles.slice(0, PER_SIDE), right: tiles.slice(PER_SIDE, PER_SIDE * 2) };
+  const left = Math.min(PER_SIDE, Math.ceil(tiles.length / 2));
+  return { left: tiles.slice(0, left), right: tiles.slice(left, left + PER_SIDE) };
 }
