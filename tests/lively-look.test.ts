@@ -20,7 +20,7 @@ test("the hero's art: one aria-hidden block under 1.5 KB, plain geometry, no lin
   assert.ok(html.length < 1500, `the art is ${html.length} bytes of markup`);
   assert.doesNotMatch(html, /<a\b|<img|href=|<text|<image|url\(/, "decoration only");
   const page = readFileSync("src/app/page.tsx", "utf8");
-  assert.match(page, /<HeroSparks \/>\s*<HeroArt \/>/, "the art is inside the hero band, under the words");
+  assert.doesNotMatch(page, /<HeroArt \/>/, "the home hero is plain (owner, 2026-12-06): the art is no longer mounted");
 });
 
 test("the look's CSS: no image, and no animation outside prefers-reduced-motion: no-preference", () => {
