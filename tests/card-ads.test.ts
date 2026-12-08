@@ -122,5 +122,6 @@ test("the side rails (owner, 2026-12-06): TCGplayer only, three either side from
   assert.match(layout, /<main id="main" className="relative min-w-0 flex-1">/, "inside main, so it ends where the content ends");
   assert.match(layout, /<GutterAds /, "on every page");
   assert.doesNotMatch(layout, /AdRouteGate/, "no page is ad-free");
-  assert.match(layout, /<GutterAds ads=\{sealedRailAds\(/, "sealed products, most popular first (owner, 2026-12-08)");
+  assert.match(layout, /const railTiles = sealedRailAds\(/, "sealed products, most popular first (owner, 2026-12-08)");
+  assert.match(layout, /<GutterAds ads=\{railTiles\}/, "the rails and the phone TCGplayer strip read the same list (2026-12-08)");
 });

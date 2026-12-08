@@ -32,6 +32,7 @@ import { ShareArrival } from "@/components/ShareArrival";
 import { DockAds } from "@/components/DockAds";
 import { adSearch, cardAds, sealedRailAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
+import { PhoneTcgProvider } from "@/components/PhoneTcgAds";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { SinceLastVisit } from "@/components/SinceLastVisit";
 import { SiteBanner } from "@/components/SiteBanner";
@@ -81,6 +82,8 @@ export const viewport: Viewport = { themeColor: "#070c1b", colorScheme: "dark li
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Newest published prices first (src/lib/live-data.ts): every page below renders after this await, so its readers see them.
   await ensureLiveData();
+  // The side rails' sealed tiles, most popular first: the rails and the phone TCGplayer strip (PhoneTcgAds) read the same list.
+  const railTiles = sealedRailAds(14);
   return (
     // The boot scripts stamp data-theme and data-season on this element before React hydrates; React must not report that.
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "on" : undefined} suppressHydrationWarning>
@@ -104,14 +107,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* The engine's shell. No left sidebar (owner, 2026-12-06: "top navigation only"): the header's menus carry every section. */}
           <div className="mx-auto flex w-full max-w-shell flex-1">
             <main id="main" className="relative min-w-0 flex-1">
-              <div className="page py-6">
-                {SITE.priceAlerts && <SinceLastVisit />}
-                {children}
-                {/* Pages that draw no banner of their own get this one (lib/own-banner-paths.ts); the same for every visitor. */}
-                <SiteBanner ads={cardAds({ limit: 10 })} search={adSearch()} />
-              </div>
+              <PhoneTcgProvider tiles={railTiles.tcgplayer}>
+                <div className="page py-6">
+                  {SITE.priceAlerts && <SinceLastVisit />}
+                  {children}
+                  {/* Pages that draw no banner of their own get this one (lib/own-banner-paths.ts); the same for every visitor. */}
+                  <SiteBanner ads={cardAds({ limit: 10 })} search={adSearch()} />
+                </div>
+              </PhoneTcgProvider>
               {/* The gutter column (owner, 2026-11-25): TCGplayer tiles right of the page on very wide windows, browser-only. */}
-              <GutterAds ads={sealedRailAds(14)} search={adSearch()} />
+              <GutterAds ads={railTiles} search={adSearch()} />
             </main>
             {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
             <SiteSponsorAds />
