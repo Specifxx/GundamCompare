@@ -30,7 +30,7 @@ import { ReturnNudge } from "@/components/ReturnNudge";
 import { LeaveNudge } from "@/components/LeaveNudge";
 import { ShareArrival } from "@/components/ShareArrival";
 import { DockAds } from "@/components/DockAds";
-import { adSearch, cardAds } from "@/lib/card-ads";
+import { adSearch, cardAds, sealedRailAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { SinceLastVisit } from "@/components/SinceLastVisit";
@@ -111,7 +111,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <SiteBanner ads={cardAds({ limit: 10 })} search={adSearch()} />
               </div>
               {/* The gutter column (owner, 2026-11-25): TCGplayer tiles right of the page on very wide windows, browser-only. */}
-              <GutterAds ads={cardAds({ limit: 14 })} search={adSearch()} />
+              <GutterAds ads={sealedRailAds(14)} search={adSearch()} />
             </main>
             {/* Advertisers' box (owner, 2026-12-07): approved company ads, drawn in the browser; nothing while there are none. */}
             <SiteSponsorAds />

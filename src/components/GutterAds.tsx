@@ -12,7 +12,6 @@ import { useEffect, useState } from "react";
 import type { AdTile, CardAds } from "@/lib/card-ads";
 import { goHref } from "@/lib/affiliate";
 import { money } from "@/lib/format";
-import { BANNER_MAX } from "@/lib/inline-ads";
 import { useMarket } from "./ClientPrefs";
 
 /** The narrowest window the rails are mounted at (the owner's wide-screen gate, kept from the earlier column). */
@@ -43,7 +42,7 @@ function GutterAdsOn({ ads }: { ads: CardAds }) {
   }, []);
   if (!wide) return null;
 
-  const tcg = pastBanner(ads.tcgplayer.filter((t) => t.image));
+  const tcg = ads.tcgplayer.filter((t) => t.image).slice(0, GUTTER_TILES);
   const { left, right } = splitSides(tcg);
   if (left.length < 1 || right.length < 1) return null;
   const us = market === "US";
@@ -80,15 +79,18 @@ function Rail({ side, tiles, price, href }: { side: "left" | "right"; tiles: AdT
   );
 }
 
-/** The banner pair shows the first BANNER_MAX of each side; the rails start after them when enough are left, so a page never shows
- *  the same product twice side by side. Pure, for the tests. */
-export function pastBanner<T>(tiles: T[]): T[] {
-  const rest = tiles.slice(BANNER_MAX);
-  return (rest.length >= GUTTER_TILES / 2 ? rest : tiles).slice(0, GUTTER_TILES);
-}
 
-/** Left then right, sharing the tiles evenly (the left takes the extra one) up to PER_SIDE each, so a short pool never leaves one side empty. Pure, for the tests. */
+/**
+ * Most popular first at the top of BOTH rails (owner, 2026-12-08): the tiles come ranked (lib/card-ads.ts `sealedRailAds`) and are
+ * dealt alternately, the best top left, the second top right, the third second left, and so on, up to PER_SIDE each. The banners are
+ * off, so no tile is held back for them. Pure, for the tests.
+ */
 export function splitSides<T>(tiles: T[]): { left: T[]; right: T[] } {
-  const left = Math.min(PER_SIDE, Math.ceil(tiles.length / 2));
-  return { left: tiles.slice(0, left), right: tiles.slice(left, left + PER_SIDE) };
+  const left: T[] = [];
+  const right: T[] = [];
+  tiles.forEach((t, i) => {
+    const side = i % 2 === 0 ? left : right;
+    if (side.length < PER_SIDE) side.push(t);
+  });
+  return { left, right };
 }

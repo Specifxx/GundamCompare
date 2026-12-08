@@ -95,10 +95,10 @@ test("Amazon's row only for products Amazon carries (owner, 2026-11-12)", async 
 });
 
 test("the side rails (owner, 2026-12-06): TCGplayer only, three either side from 1900px, browser-only, never narrowing the page", async () => {
-  const { GUTTER_MIN, GUTTER_ADS_ON, pastBanner, splitSides, PER_SIDE } = await import("@/components/GutterAds");
+  const { GUTTER_MIN, GUTTER_ADS_ON, splitSides, PER_SIDE } = await import("@/components/GutterAds");
   assert.equal(GUTTER_ADS_ON, true);
   assert.equal(PER_SIDE, 5);
-  assert.deepEqual(splitSides([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), { left: [1, 2, 3, 4, 5], right: [6, 7, 8, 9, 10] });
+  assert.deepEqual(splitSides([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), { left: [1, 3, 5, 7, 9], right: [2, 4, 6, 8, 10] }, "most popular at the top of both sides (owner, 2026-12-08)");
   assert.equal(GUTTER_MIN, 1900);
   assert.ok(GUTTER_MIN - 16 - 240 >= 1392 + 2 * (96 + 28), "a column of about 100px fits from GUTTER_MIN, beside the sidebar and a scrollbar");
   const read = (f: string) => readFileSync(f, "utf8");
@@ -122,6 +122,5 @@ test("the side rails (owner, 2026-12-06): TCGplayer only, three either side from
   assert.match(layout, /<main id="main" className="relative min-w-0 flex-1">/, "inside main, so it ends where the content ends");
   assert.match(layout, /<GutterAds /, "on every page");
   assert.doesNotMatch(layout, /AdRouteGate/, "no page is ad-free");
-  assert.deepEqual(pastBanner([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), [5, 6, 7, 8, 9, 10]);
-  assert.deepEqual(pastBanner([1, 2, 3, 4, 5]), [1, 2, 3, 4, 5]);
+  assert.match(layout, /<GutterAds ads=\{sealedRailAds\(/, "sealed products, most popular first (owner, 2026-12-08)");
 });
