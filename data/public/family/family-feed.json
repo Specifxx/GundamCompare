@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-08T06:14:09.130Z",
+ "generatedAt": "2026-12-09T03:54:32.959Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,9 +19,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619080_200w.jpg",
-   "refCents": 4275,
+   "refCents": 4085,
    "refLabel": "TCGplayer market price",
-   "savingPct": 30
+   "savingPct": 27
   },
   {
    "kind": "deal",
@@ -47,7 +47,7 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5153,
+   "refCents": 5108,
    "refLabel": "TCGplayer market price",
    "savingPct": 22
   },
@@ -61,7 +61,7 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5367,
+   "refCents": 5326,
    "refLabel": "TCGplayer market price",
    "savingPct": 16
   },
@@ -89,9 +89,9 @@
    "currency": "USD",
    "store": "Retrofix Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 16405,
+   "refCents": 16313,
    "refLabel": "TCGplayer market price",
-   "savingPct": 9
+   "savingPct": 8
   },
   {
    "kind": "preorder",
@@ -114,7 +114,7 @@
    "currency": "AUD",
    "store": "HobbyTech Toys",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01sr2-gundam-sandrock-custom-gp.jpg?v=1741725469",
-   "refCents": 3499,
+   "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -164,6 +164,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
+   "title": "HG 1/144 Gundam Heavyarms Custom",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-heavyarms-custom",
+   "cents": 2099,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01h2-gundam-heavyarms-custom-gp.jpg?v=1741725257",
+   "refCents": 3438,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
    "title": "HG 1/144 Gundam NT-1",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-nt-1",
    "cents": 1979,
@@ -171,20 +185,6 @@
    "store": "HobbyTech Toys",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78nt-1-gundam-nt-1-alex-gp.jpg?v=1745270454",
    "refCents": 3200,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 Gundam Heavyarms Custom",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-heavyarms-custom",
-   "cents": 2099,
-   "currency": "AUD",
-   "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01h2-gundam-heavyarms-custom-gp.jpg?v=1741725257",
-   "refCents": 3375,
    "refLabel": "median store price",
    "savingPct": 38
   },
@@ -234,6 +234,34 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
+   "title": "HG 1/144 Bocata's Gelgoog (GQ)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-bokatas-gelgoog-gq",
+   "cents": 1695,
+   "currency": "USD",
+   "store": "Galactic Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-01-gelgoog-bocata-custom-base.jpg?v=1747850172",
+   "refCents": 2599,
+   "refLabel": "median store price",
+   "savingPct": 35
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "HG 1/144 Sugai Gelgoog (GQ)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-sugai-gelgoog-gq",
+   "cents": 1695,
+   "currency": "USD",
+   "store": "Galactic Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-01-gelgoog-shiiko-sugai-custom-base.jpg?v=1747849794",
+   "refCents": 2599,
+   "refLabel": "median store price",
+   "savingPct": 35
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
    "title": "Pokemon Eevee",
    "url": "https://www.gundamcompare.com/kit/pokemon-eevee",
    "cents": 886,
@@ -243,34 +271,6 @@
    "refCents": 1299,
    "refLabel": "median store price",
    "savingPct": 32
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "SD Sangoku Soketsuden Huang Zhong Gundam Dynames",
-   "url": "https://www.gundamcompare.com/kit/sd-sangoku-soketsuden-huang-zhong-gundam-dynames",
-   "cents": 699,
-   "currency": "USD",
-   "store": "Robot4Less",
-   "image": "https://cdn.shopify.com/s/files/1/0727/8355/products/aceb97fc-0aa8-46e9-95dc-ea08ece310ec.jpg?v=1762269746",
-   "refCents": 999,
-   "refLabel": "median store price",
-   "savingPct": 30
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "RG 1/144 Shining Gundam",
-   "url": "https://www.gundamcompare.com/kit/rg-1-144-shining-gundam",
-   "cents": 2995,
-   "currency": "USD",
-   "store": "Galactic Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/rg-gf13-017nj-shining-gundam-base.jpg?v=1750793537",
-   "refCents": 4295,
-   "refLabel": "median store price",
-   "savingPct": 30
   },
   {
    "kind": "deal",
