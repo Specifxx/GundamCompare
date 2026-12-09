@@ -3369,3 +3369,14 @@ of the drop on the end of TCGplayer's Black Friday sale; this closes the phone g
   The server sends an empty box of its height, hidden from 1900px up by CSS (CLS 0, nothing for crawlers). Kit pages get none.
 - READ 22 Dec: phone-tcg clicks per 1,000 narrow visitors against the 3 Dec bar (2 clicks per 100 viewers or A$20 a week). If it
   is under the bar, `PHONE_TCG_ON = false` turns it off. `tests/phone-tcg-ads.test.ts` pins it.
+
+## 2026-12-09: Long price lists: the cheapest ten, then the tools (ported from DexCompare)
+
+Owner, 9 Dec: "some items have 100+ price rows … optimise and allow users to filter whilst keeping our eBay, Amazon and TCGplayer ones
+visible". DexCompare measured it (88% of its buy clicks on products with 50+ store rows); here 1,094 products (cards and kits)
+have 13+ offers across markets (most 125). Same rules as DexCompare's entry (`lib/row-filter.ts`, `components/RowFilter.tsx`),
+drawn in `PriceTable`: on the full page only (not the quick view's cap, not compact lists), from 13 store rows the pinned eBay,
+TCGplayer and Amazon rows stay untouched, then a tools bar (Find a store, In stock on by default, Free shipping where known, and
+"N in stock · low to high"), then the cheapest ten in-stock stores and "Show all N". The In stock chip replaces the out-of-stock fold
+on those tables. Paid and stale TCGplayer rows are never filtered; order, Best price and Ad tags unchanged. One `rows_tool` event a
+visit per tool.
