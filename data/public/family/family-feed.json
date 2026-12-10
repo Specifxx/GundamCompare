@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-09T03:54:32.959Z",
+ "generatedAt": "2026-12-10T07:46:27.368Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -13,15 +13,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "Starter Deck 01: Heroic Beginnings",
-   "url": "https://www.gundamcompare.com/card/starter-deck-01-heroic-beginnings",
-   "cents": 3000,
+   "title": "Cagalli Yula Athha (Championship Participation Pack 01)",
+   "url": "https://www.gundamcompare.com/card/cagalli-yula-athha-championship-participation-pack-01",
+   "cents": 10000,
    "currency": "USD",
-   "store": "Atlantis Games & Comics",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/619080_200w.jpg",
-   "refCents": 4085,
+   "store": "Papa Joey's Collectibles",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/654583_200w.jpg",
+   "refCents": 15622,
    "refLabel": "TCGplayer market price",
-   "savingPct": 27
+   "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Silver Bullet (R+)",
+   "url": "https://www.gundamcompare.com/card/silver-bullet-r",
+   "cents": 3800,
+   "currency": "USD",
+   "store": "Gear Gaming NWA",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/691967_200w.jpg",
+   "refCents": 5549,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 32
   },
   {
    "kind": "deal",
@@ -47,9 +61,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5108,
+   "refCents": 5089,
    "refLabel": "TCGplayer market price",
-   "savingPct": 22
+   "savingPct": 21
   },
   {
    "kind": "deal",
@@ -61,9 +75,9 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5326,
+   "refCents": 5242,
    "refLabel": "TCGplayer market price",
-   "savingPct": 16
+   "savingPct": 14
   },
   {
    "kind": "deal",
@@ -75,23 +89,9 @@
    "currency": "USD",
    "store": "Wayward City Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 13934,
+   "refCents": 13932,
    "refLabel": "TCGplayer market price",
    "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Freedom Ascension Booster Box",
-   "url": "https://www.gundamcompare.com/card/freedom-ascension-booster-box",
-   "cents": 14999,
-   "currency": "USD",
-   "store": "Retrofix Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 16313,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 8
   },
   {
    "kind": "preorder",
@@ -430,15 +430,15 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MG 1/100 Gundam Virtue",
-   "url": "https://www.gundamcompare.com/kit/mg-1-100-gundam-virtue",
-   "cents": 7650,
+   "title": "HG 1/144 Sugai Gelgoog (GQ)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-sugai-gelgoog-gq",
+   "cents": 1800,
    "currency": "GBP",
-   "store": "Dragoon Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-gn-005-gundam-virtue-gp.jpg?v=1737693547",
-   "refCents": 9000,
+   "store": "GundamLAB",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-01-gelgoog-shiiko-sugai-custom-base.jpg?v=1747849794",
+   "refCents": 2097,
    "refLabel": "median store price",
-   "savingPct": 15
+   "savingPct": 14
   }
  ]
 }
