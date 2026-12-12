@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-11T09:22:36.950Z",
+ "generatedAt": "2026-12-12T09:42:00.768Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 5015,
+   "refCents": 4861,
    "refLabel": "TCGplayer market price",
-   "savingPct": 20
+   "savingPct": 18
   },
   {
    "kind": "deal",
@@ -71,13 +71,13 @@
    "region": "US",
    "title": "Freedom Ascension Booster Box",
    "url": "https://www.gundamcompare.com/card/freedom-ascension-booster-box",
-   "cents": 14999,
+   "cents": 14499,
    "currency": "USD",
-   "store": "Retrofix Games",
+   "store": "BoomLoot",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 16359,
+   "refCents": 16321,
    "refLabel": "TCGplayer market price",
-   "savingPct": 8
+   "savingPct": 11
   },
   {
    "kind": "deal",
@@ -408,9 +408,9 @@
    "currency": "GBP",
    "store": "Red Sun Collectables",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-rx-0-unicorn-gundam-00.jpg?v=1737659864",
-   "refCents": 5972,
+   "refCents": 6095,
    "refLabel": "median store price",
-   "savingPct": 20
+   "savingPct": 21
   },
   {
    "kind": "deal",
