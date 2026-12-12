@@ -128,7 +128,9 @@ export function PhoneTopAd({ allUrl }: { allUrl?: string }) {
     return () => mq.removeEventListener("change", update);
   }, []);
   // Gunpla kit pages draw no TCGplayer ad (their own InlineAds mounts pass `kit` and show none): the cards' sealed picks don't fit there.
-  if (!PHONE_TOP_ON || !PHONE_TCG_ON || tiles.length === 0 || phone === false || /^\/kits?(\/|$)/.test(path)) return null;
+  // Never on /premium (owner, 2026-12-11: the plan, its price and the price-rise note are "at the very top so people can see it
+  // without scrolling"): on a phone this strip pushed the plan card's price and button off the first screen.
+  if (!PHONE_TOP_ON || !PHONE_TCG_ON || tiles.length === 0 || phone === false || /^\/kits?(\/|$)/.test(path) || /^\/premium(\/|$)/.test(path)) return null;
   const box = "phone-tcg-top mb-4 md:hidden";
   if (phone === null) return <div className={box} style={{ height: PHONE_TOP_H }} aria-hidden="true" />;
   const page = topPage(path);
