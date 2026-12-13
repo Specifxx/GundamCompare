@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-12T09:42:00.768Z",
+ "generatedAt": "2026-12-13T07:39:43.313Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -27,15 +27,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
+   "title": "Dual Impact Booster Box",
+   "url": "https://www.gundamcompare.com/card/dual-impact-booster-box",
+   "cents": 12000,
+   "currency": "USD",
+   "store": "Wayward City Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
+   "refCents": 14120,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 15
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
    "title": "Starter Deck 09: Destiny Ignition",
    "url": "https://www.gundamcompare.com/card/starter-deck-09-destiny-ignition",
    "cents": 3999,
    "currency": "USD",
    "store": "Atlantis Games & Comics",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
-   "refCents": 4861,
+   "refCents": 4655,
    "refLabel": "TCGplayer market price",
-   "savingPct": 18
+   "savingPct": 14
   },
   {
    "kind": "deal",
@@ -47,21 +61,7 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5214,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 14
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Dual Impact Booster Box",
-   "url": "https://www.gundamcompare.com/card/dual-impact-booster-box",
-   "cents": 12000,
-   "currency": "USD",
-   "store": "Wayward City Games",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 13920,
+   "refCents": 5203,
    "refLabel": "TCGplayer market price",
    "savingPct": 14
   },
@@ -75,7 +75,7 @@
    "currency": "USD",
    "store": "BoomLoot",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 16321,
+   "refCents": 16320,
    "refLabel": "TCGplayer market price",
    "savingPct": 11
   },
@@ -360,20 +360,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MG 1/100 XXXG-01W Wing Gundam EW Ver.",
-   "url": "https://www.gundamcompare.com/kit/mg-1-100-xxxg-01w-wing-gundam-ew-ver",
-   "cents": 2399,
-   "currency": "GBP",
-   "store": "Red Sun Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-xxxg-01w-wing-gundam-ew-ver-gp.jpg?v=1737660805",
-   "refCents": 3240,
-   "refLabel": "median store price",
-   "savingPct": 26
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
    "title": "HG 1/144 Bocata's Gelgoog (GQ)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-bokatas-gelgoog-gq",
    "cents": 1699,
@@ -439,6 +425,20 @@
    "refCents": 3600,
    "refLabel": "median store price",
    "savingPct": 17
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "HG 1/144 Sugai Gelgoog (GQ)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-sugai-gelgoog-gq",
+   "cents": 1599,
+   "currency": "GBP",
+   "store": "Dragoon Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-01-gelgoog-shiiko-sugai-custom-base.jpg?v=1747849794",
+   "refCents": 1900,
+   "refLabel": "median store price",
+   "savingPct": 16
   }
  ]
 }
