@@ -25,7 +25,14 @@ module.exports = {
     },
   },
   async redirects() {
-    return [{ source: "/deals", destination: "/tools/deal-finder", permanent: true }];
+    return [
+      // The Vercel project alias gundamcompare.vercel.app 308s to https://gundamcompare.com (2026-12-14, AEO research: Google listed mtgcompare.vercel.app beside
+      // mtgcompare.app). Only the project's own alias: deployment URLs keep serving for the deploy probes, and /api/* is left
+      // alone so a webhook or eBay POST is never sent through a redirect.
+      { source: "/", has: [{ type: "host", value: "gundamcompare.vercel.app" }], destination: "https://gundamcompare.com/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "gundamcompare.vercel.app" }], destination: "https://gundamcompare.com/:path", permanent: true },
+      { source: "/deals", destination: "/tools/deal-finder", permanent: true },
+    ];
   },
   // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another
   // site). Vercel proxies these three paths to the service; the browser's address bar never leaves this site. Only these paths.
