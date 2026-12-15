@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-14T08:00:17.504Z",
+ "generatedAt": "2026-12-15T02:52:09.153Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,9 +19,9 @@
    "currency": "USD",
    "store": "Cape Fear Collectibles",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/707603_200w.jpg",
-   "refCents": 126900,
+   "refCents": 124420,
    "refLabel": "TCGplayer market price",
-   "savingPct": 26
+   "savingPct": 24
   },
   {
    "kind": "deal",
@@ -33,7 +33,7 @@
    "currency": "USD",
    "store": "Wayward City Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 14120,
+   "refCents": 14177,
    "refLabel": "TCGplayer market price",
    "savingPct": 15
   },
@@ -47,7 +47,7 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5187,
+   "refCents": 5183,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
   },
@@ -75,9 +75,9 @@
    "currency": "USD",
    "store": "BoomLoot",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693621_200w.jpg",
-   "refCents": 16284,
+   "refCents": 15956,
    "refLabel": "TCGplayer market price",
-   "savingPct": 11
+   "savingPct": 9
   },
   {
    "kind": "deal",
@@ -103,34 +103,6 @@
    "currency": "USD",
    "store": "Gamers Guild AZ",
    "releaseDate": "2027-01-29"
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 V Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-v-gundam",
-   "cents": 1499,
-   "currency": "AUD",
-   "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-lm312v04-victory-gundam-00.jpg?v=1737662341",
-   "refCents": 2500,
-   "refLabel": "median store price",
-   "savingPct": 40
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "HG 1/144 Gundam Heavyarms Custom",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-heavyarms-custom",
-   "cents": 2099,
-   "currency": "AUD",
-   "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01h2-gundam-heavyarms-custom-gp.jpg?v=1741725257",
-   "refCents": 3500,
-   "refLabel": "median store price",
-   "savingPct": 40
   },
   {
    "kind": "deal",
@@ -178,15 +150,43 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
-   "title": "MG 1/100 Qubeley Mk-II Ple",
-   "url": "https://www.gundamcompare.com/kit/mg-amx-004-3-qubeley-mk-ii-puru-two-custom",
-   "cents": 4799,
+   "title": "HG 1/144 Force Impulse Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-force-impulse-gundam-92415",
+   "cents": 2099,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-amx-004-3-qubeley-mk-ii-puru-two-custom-00.jpg?v=1737659199",
-   "refCents": 8050,
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgce-zgmf-x56s-force-impulse-gundam-revive-00.jpg?v=1737664659",
+   "refCents": 3450,
    "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
+   "title": "HG 1/144 Gundam Heavyarms Custom",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-heavyarms-custom",
+   "cents": 2099,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01h2-gundam-heavyarms-custom-gp.jpg?v=1741725257",
+   "refCents": 3438,
+   "refLabel": "median store price",
+   "savingPct": 39
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
+   "title": "HG 1/144 V Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-v-gundam",
+   "cents": 1499,
+   "currency": "AUD",
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-lm312v04-victory-gundam-00.jpg?v=1737662341",
+   "refCents": 2400,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -220,6 +220,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
+   "title": "1/144 Best Mecha Collection RX-78-2 Gundam",
+   "url": "https://www.gundamcompare.com/kit/1-144-best-mecha-collection-rx-78-2-gundam",
+   "cents": 795,
+   "currency": "USD",
+   "store": "Galactic Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/best-mecha-collection-1-144-rx-78-2-gundam-revival-ver-gp_1.jpg?v=1737742344",
+   "refCents": 1399,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
    "title": "HG 1/144 R Aun Armor",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-aun-armor",
    "cents": 595,
@@ -229,6 +243,20 @@
    "refCents": 999,
    "refLabel": "median store price",
    "savingPct": 40
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "HG 1/144 GQuuuuuuX",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gquuuuuux",
+   "cents": 1395,
+   "currency": "USD",
+   "store": "Galactic Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-o-gquuuuuux-gp.jpg?v=1737756640",
+   "refCents": 2247,
+   "refLabel": "median store price",
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -247,30 +275,16 @@
   {
    "kind": "deal",
    "cluster": "hobby",
-   "region": "US",
-   "title": "HG 1/144 Sugai Gelgoog (GQ)",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-sugai-gelgoog-gq",
-   "cents": 1695,
-   "currency": "USD",
-   "store": "Galactic Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-01-gelgoog-shiiko-sugai-custom-base.jpg?v=1747849794",
-   "refCents": 2599,
+   "region": "CA",
+   "title": "HG 1/144 Cherudim Gundam Gnhw/R",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-cherudim-gundam-gnhw-r",
+   "cents": 2299,
+   "currency": "CAD",
+   "store": "Gundam Extra",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg00-cherudim-gundam-gnhw-r-00.jpg?v=1737660167",
+   "refCents": 3199,
    "refLabel": "median store price",
-   "savingPct": 35
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "HG 1/144 Gundam Leopard",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-hgaw-gt-9600-gundam-leopard",
-   "cents": 2073,
-   "currency": "USD",
-   "store": "Japan Figure",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgaw-gt-9600-gundam-leopard-base.jpg?v=1785789540",
-   "refCents": 3098,
-   "refLabel": "median store price",
-   "savingPct": 33
+   "savingPct": 28
   },
   {
    "kind": "deal",
@@ -345,20 +359,6 @@
   {
    "kind": "deal",
    "cluster": "hobby",
-   "region": "CA",
-   "title": "HG 1/144 Delta Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-delta-gundam",
-   "cents": 5595,
-   "currency": "CAD",
-   "store": "Banana Games & Hobby",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-msn-001-delta-gundam-base.jpg?v=1754699521",
-   "refCents": 7249,
-   "refLabel": "median store price",
-   "savingPct": 23
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
    "region": "UK",
    "title": "HG 1/144 Bocata's Gelgoog (GQ)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-bokatas-gelgoog-gq",
@@ -416,20 +416,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MG 1/100 Gundam Deathscythe EW",
-   "url": "https://www.gundamcompare.com/kit/mg-1-100-gundam-deathscythe-ew",
-   "cents": 2990,
-   "currency": "GBP",
-   "store": "Red Sun Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-xxxg-01d-gundam-deathscythe-ew-ver-00.jpg?v=1737659951",
-   "refCents": 3600,
-   "refLabel": "median store price",
-   "savingPct": 17
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
    "title": "HG 1/144 Sugai Gelgoog (GQ)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-sugai-gelgoog-gq",
    "cents": 1599,
@@ -439,6 +425,20 @@
    "refCents": 1900,
    "refLabel": "median store price",
    "savingPct": 16
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "MGSD Gundam Barbatos",
+   "url": "https://www.gundamcompare.com/kit/mgsd-gundam-barbatos",
+   "cents": 3800,
+   "currency": "GBP",
+   "store": "GundamLAB",
+   "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/153_5863_o_1hckgk9vf3cb14v2mgh1m091utm23_37c6a1c9-2479-49b8-b744-641a900e72c4.jpg?v=1762280928",
+   "refCents": 4495,
+   "refLabel": "median store price",
+   "savingPct": 15
   }
  ]
 }
