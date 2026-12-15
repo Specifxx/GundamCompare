@@ -4,7 +4,8 @@ import { Fragment } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { culledSetSlug } from "@/lib/culled";
 import { SITE } from "@/site.config";
-import { byValue, products, historyOf, meta, priceOf, productBySlug, productsInSet, refCents, setById, storeCountOf, storeLowsOf, historyThrough } from "@/lib/data";
+import { relatedPicks } from "@/lib/related-picks";
+import { byValue, summaryOf, products, historyOf, meta, priceOf, productBySlug, productsInSet, refCents, setById, storeCountOf, storeLowsOf, historyThrough } from "@/lib/data";
 import { imageAt } from "@/lib/image";
 import { money, pct } from "@/lib/format";
 import { buyerRead } from "@/lib/buyer-read";
@@ -97,7 +98,11 @@ export default function CardPage({ params }: { params: { slug: string } }) {
   const m = meta();
   const series = historyOf(p);
   const name = shortName(p.name);
-  const related = byValue(productsInSet(p.setId).filter((x) => x.id !== p.id && x.kind === p.kind)).slice(0, 6);
+  const related = relatedPicks(
+    byValue(productsInSet(p.setId).filter((x) => x.kind === p.kind)),
+    p.id,
+    (id) => summaryOf(id).inStockSources > 0,
+  );
   const inStock = e.offers.filter((o) => o.inStock);
   const usOffers = inStock.filter((o) => o.currency === "USD");
   const read = buyerRead({
