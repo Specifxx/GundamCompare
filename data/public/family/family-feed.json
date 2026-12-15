@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-15T02:52:09.153Z",
+ "generatedAt": "2026-12-15T14:04:09.459Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -57,9 +57,9 @@
    "region": "US",
    "title": "Starter Deck 09: Destiny Ignition",
    "url": "https://www.gundamcompare.com/card/starter-deck-09-destiny-ignition",
-   "cents": 3999,
+   "cents": 4000,
    "currency": "USD",
-   "store": "Atlantis Games & Comics",
+   "store": "Game Realm",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680468_200w.jpg",
    "refCents": 4479,
    "refLabel": "TCGplayer market price",
@@ -416,20 +416,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "HG 1/144 Sugai Gelgoog (GQ)",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-sugai-gelgoog-gq",
-   "cents": 1599,
-   "currency": "GBP",
-   "store": "Dragoon Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-01-gelgoog-shiiko-sugai-custom-base.jpg?v=1747849794",
-   "refCents": 1900,
-   "refLabel": "median store price",
-   "savingPct": 16
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
    "title": "MGSD Gundam Barbatos",
    "url": "https://www.gundamcompare.com/kit/mgsd-gundam-barbatos",
    "cents": 3800,
@@ -439,6 +425,20 @@
    "refCents": 4495,
    "refLabel": "median store price",
    "savingPct": 15
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "RG 1/144 Aile Strike Gundam",
+   "url": "https://www.gundamcompare.com/kit/rg-1-144-aile-strike-gundam",
+   "cents": 2400,
+   "currency": "GBP",
+   "store": "GundamLAB",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/rg-gat-x105-aile-strike-gundam-00_1.jpg?v=1737660855",
+   "refCents": 2795,
+   "refLabel": "median store price",
+   "savingPct": 14
   }
  ]
 }
