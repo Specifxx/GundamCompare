@@ -5,14 +5,14 @@
 // Out-of-stock rows fold behind a button, as on RiftCompare: they are the
 // last thing a buyer needs and used to push the live prices off the screen.
 // Row order is lib/price-rows.ts, shared with the phone buy block.
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { AmazonPrice, AMAZON_PRICE_DISCLAIMER } from "./AmazonPrice";
 import type { AmazonCell } from "@/lib/amazon-live";
 import { SITE } from "@/site.config";
 import { CURRENCY, MARKETS, MARKET_LABEL, type Market, type Offer } from "@/lib/site-types";
 import { ago, money } from "@/lib/format";
 import { Flag } from "./Flag";
-import { goHref, subId, tagged } from "@/lib/affiliate";
+import { FETCH_PINNED, goHref, subId, tagged } from "@/lib/affiliate";
 import { CartAddButton } from "./cart/CartAddButton";
 import { priceRows, totalCents } from "@/lib/price-rows";
 import { cheapestDelivered, deliveryNote, type KitShippingData } from "@/lib/kit-shipping";
@@ -199,7 +199,7 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
   const fetchNodes = market === "AU" && fetchTcg
     ? fetchTcg.rows.map((r) => {
         const cartHref = tagged(r.url, subId("AU", `${page}_cart`, productId));
-        return (
+        return { price: r.priceCents, node: (
         <tr key={`fetchtcg-${r.condition}`} data-fetch-row className="border-t border-line">
           <td className="px-3 py-2.5">
             <span className="font-medium text-ink [overflow-wrap:anywhere]">Fetch TCG</span>
@@ -219,15 +219,25 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
           <td className="px-3 py-2.5 text-right">
             <span className="inline-flex items-center justify-end gap-2">
             {!compact && <CartAddButton href={cartHref} productUrl={r.url} storeName="Fetch TCG" title={product ?? cartTitle ?? "Item"} detail={r.condition} priceCents={r.priceCents} currency="AUD" image={image} className="hidden text-muted sm:inline-flex" />}
-            <a href={goHref({ url: r.url, source: "fetchtcg", market: "AU" }, productId, `${page}_pinned`)} rel="sponsored nofollow noopener" target="_blank" className="btn-soft px-3 py-1.5 min-h-10 whitespace-nowrap">
+            <a href={goHref({ url: r.url, source: "fetchtcg", market: "AU" }, productId, FETCH_PINNED ? `${page}_pinned` : page)} rel="sponsored nofollow noopener" target="_blank" className="btn-soft px-3 py-1.5 min-h-10 whitespace-nowrap">
               View on Fetch TCG <span aria-hidden="true">↗</span>
             </a>
             </span>
           </td>
         </tr>
-        );
+        ) };
       })
     : [];
+  // Unpinned (FETCH_PINNED false): each Fetch row goes before the first store row that costs more, else after the last row shown.
+  const fetchBefore = new Map<number, ReactNode[]>();
+  if (!FETCH_PINNED) {
+    for (const f of fetchNodes) {
+      let at = shown.findIndex((o) => !pinned.includes(o) && !PAID.has(o.source) && (o.currency !== "AUD" || !o.inStock || totalCents(o) > f.price));
+      if (at < 0) at = shown.length;
+      fetchBefore.set(at, [...(fetchBefore.get(at) ?? []), f.node]);
+    }
+  }
+  const pinnedFetch = FETCH_PINNED ? fetchNodes.map((f) => f.node) : [];
   // Amazon is the row right under the last pinned row (eBay, then TCGplayer), first when there is none.
   const amazonAfter = shown.reduce((at, o, i) => (pinned.includes(o) ? i : at), -1);
   // A store's paid Store spotlight (SITE.storeSpotlight): under the full product page's table, never in it, never in the quick view and
@@ -252,13 +262,14 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
         </thead>
         <tbody>
           {amazonAfter < 0 && amazonRow}
-          {amazonAfter < 0 && fetchNodes}
+          {amazonAfter < 0 && pinnedFetch}
           {shown.map((o, i) => {
             const c = conv(o);
             const best = o === cheapest;
             const loud = best && treatment.loud;
             return (
               <Fragment key={i}>
+                {fetchBefore.get(i)}
                 {i === headCount && toolsRow}
                 <tr className={`border-t border-line ${loud && !pinned.includes(o) ? "bg-open-soft/40" : ""} ${o.inStock || o.stale ? "" : "opacity-60"} ${best && inStock.length > 1 ? PIN_OUTLINE.cheapest : o.source === "ebay" && pinned.includes(o) ? PIN_OUTLINE.ebay : ""}`}>
                   <td className="px-3 py-2.5">
@@ -306,10 +317,11 @@ export function PriceTable({ offers, fx, productId, page, compact = false, maxRo
                   </td>
                 </tr>
                 {i === amazonAfter && amazonRow}
-                {i === amazonAfter && fetchNodes}
+                {i === amazonAfter && pinnedFetch}
               </Fragment>
             );
           })}
+          {fetchBefore.get(shown.length)}
           {headCount >= shown.length && toolsRow}
         </tbody>
       </table>
