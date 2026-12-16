@@ -33,6 +33,7 @@ import { ShareArrival } from "@/components/ShareArrival";
 import { DockAds } from "@/components/DockAds";
 import { adSearch, cardAds, sealedRailAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
+import { SiteTakeover } from "@/components/SiteTakeover";
 import { PhoneTcgProvider, PhoneTopAd } from "@/components/PhoneTcgAds";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { SinceLastVisit } from "@/components/SinceLastVisit";
@@ -125,6 +126,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SiteSponsorAds />
           </div>
           <Footer />
+          {/* The takeover pop-up (owner, 2026-12-16): browser only, never Premium (SiteTakeover.tsx, lib/takeover-kit.ts). */}
+          <SiteTakeover sealed={railTiles.tcgplayer} tcgAll={adSearch().tcgplayerUrl} />
           <QuickView />
           {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
           <RateCard />

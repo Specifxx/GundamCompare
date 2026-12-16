@@ -3462,3 +3462,12 @@ row), with the small Ad tag, outside the price order and never "Best price" (it 
 other pinned rows). Its button goes through /go (buy_click, source `fetchtcg`), which adds the code and `utm_source=<domain>`,
 `utm_campaign=<sub id>` (`fetchAffiliateUrl`, lib/affiliate.ts). Fetch counts sign-ups by code, not by site, so our buy_click events
 are the per-site split. `tests/paid-rows.test.ts`, `tests/fetchtcg.test.ts`.
+
+## 2026-12-16: the takeover pop-up on Gundam Compare
+
+Owner, 16 Dec: "apply the optimal recommendation to all our other sites too", "deploy these urgently. All sites should have popups"
+(TCGplayer and eBay here), "Turn them on - the core update is not important". The shared kit (`lib/takeover-kit.ts`,
+`components/TakeoverKit.tsx`, the same files on every site; DexCompare's "h3" rules: every page, 5 s close lock, once more 45 s after
+a close, at most 12 a visit, never while typing, never Premium, never Amazon) through `components/SiteTakeover.tsx`, 16 Dec to 16 Jan
+2027. Each browser gets TCGplayer (the rails' sealed products, /go from=takeover-tcg) or eBay (the import's listings through
+`/api/popup-ebay?k=takeover`, else a search per product; /go from=takeover-ebay), 50/50, kept. Off: `SITE_TAKEOVER_ON = false`.
