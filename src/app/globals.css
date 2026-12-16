@@ -1767,3 +1767,10 @@ table .btn-primary, table .btn-tcg {
   .hero-band .min-w-0 > p.mt-5 { display: none; }
   .hero-band .min-w-0 > p:last-child { margin-top: .6rem; }
 }
+
+/* Tablets in portrait (768-1023px, UI pass 2026-12-16): the first products sat ~10px under an iPad's fold. Spacing only,
+   nothing hidden. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-tidy { row-gap: 2.5rem; }
+  .home-tidy > .hero-band { padding-top: 2rem; padding-bottom: 2rem; }
+}
