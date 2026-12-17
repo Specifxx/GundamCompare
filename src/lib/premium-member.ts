@@ -226,6 +226,23 @@ export async function openBilling(token: string): Promise<{ url: string } | { me
   return j.url ? { url: j.url } : { message: j.error || "Couldn't open billing. Try again." };
 }
 
+// A MEMBER STILL SEES THE PLANS (owner, 2026-12-17: "we should still have the prices and page home despite saying you're premium
+// so people have the option to change plans"). The plan card asks which plan the member pays, and a monthly plan moves to yearly
+// IN PLACE through the shared service (RiftCompare's api/sister-premium/plan): never a checkout, so never a second subscription.
+export type MemberPlanInfo = { plan: "monthly" | "annual" | null; canSwitchAnnual: boolean };
+export async function loadMemberPlan(token: string): Promise<MemberPlanInfo | null> {
+  const { j } = await premiumApi("plan", { token });
+  const a = j as unknown as { ok?: boolean; plan?: unknown; canSwitchAnnual?: unknown };
+  if (!a.ok) return null;
+  return { plan: a.plan === "monthly" || a.plan === "annual" ? a.plan : null, canSwitchAnnual: a.canSwitchAnnual === true };
+}
+/** Move the member's monthly plan to yearly in place: billed the year now, with credit for the rest of the month. */
+export async function switchToAnnual(token: string): Promise<{ ok: true } | { message: string }> {
+  const { j } = await premiumApi("plan", { token, action: "switch-annual" });
+  const a = j as unknown as { ok?: boolean; error?: unknown };
+  return a.ok ? { ok: true } : { message: typeof a.error === "string" ? a.error : "Couldn't change your plan. Try again." };
+}
+
 // Premium members see every ad, like everyone else (owner, 2026-12-01): there is no ad-free flag, no boot script and no
 // premium ad suppression anywhere; AdFreeSync is deleted. The [data-adfree] checks in the dock, gutter and heavy test are
 // dormant (nothing sets the flag) and stay for the page-based ad-free paths (lib/ad-free-paths.ts).
