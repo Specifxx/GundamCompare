@@ -163,18 +163,20 @@ export default function Home() {
       <GameTiles />
 
 
+      {/* BOXES FIRST (owner, 2026-12-17: "put a lot of focus on boxes and cases and try to make people click those buy links"): the
+          sealed shelf (booster boxes newest first, then each set on pre-order) now leads, straight under the hero, ahead of the most
+          popular cards. ~91% of TCGplayer commission came from sealed pages. */}
+      {hero.featured.length + hero.preorders.length > 0 && (
+        <div className="sd">
+          <SealedHero data={hero} game={SITE.gameShort} sealedHref={sealedLinks.some((h) => h.slug === "booster-box") ? "/sealed/booster-box" : "/sealed"} />
+        </div>
+      )}
+
       {/* Most popular first, straight under the hero and the game tiles (owner, 2026-11-20). */}
       {popularItems.length > 0 && (
         <Section className="sd" title={`Most popular ${SITE.gameShort} prices`} href="/cards" sub="What shoppers open and buy most right now, each with every store's price." linkLabel="All cards">
           <TileGrid items={popularItems} rail />
         </Section>
-      )}
-
-      {/* Sealed is as big a market as singles: one section the size of the chase-cards one, tabs for the boxes and each pre-order. */}
-      {hero.featured.length + hero.preorders.length > 0 && (
-        <div className="sd">
-          <SealedHero data={hero} game={SITE.gameShort} sealedHref={sealedLinks.some((h) => h.slug === "booster-box") ? "/sealed/booster-box" : "/sealed"} />
-        </div>
       )}
 
       {/* Model kits (SITE.kits): the kits most shops have in stock. */}
