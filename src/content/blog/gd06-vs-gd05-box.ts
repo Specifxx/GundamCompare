@@ -31,6 +31,7 @@ export const post: Post = {
 <li><b>You want the most packs for your money:</b> buy whichever box is cheaper in the tables above. Both are main sets with the same pack and box format.</li>
 <li><b>You are chasing one card:</b> buy the single, not the box. The top parallels are much rarer than one a box, and each card page charts its price every day.</li>
 <li><b>You are buying a gift:</b> the newer set is the safer pick, because the person is less likely to own it already. See the <a href="/blog/gundam-card-game-gift-guide">gift guide</a>.</li>
+<li><b>You want to build decks, not chase cards:</b> the Deck Build Box is cheaper; see <a href="/blog/freedom-ascension-deck-build-box-vs-booster-box">Deck Build Box vs booster box</a>.</li>
 <li><b>You can wait:</b> Blazing Fist (GD07) is listed for 29 January 2027. Its <a href="/blog/blazing-fist-gd07-pre-order-prices">pre-order prices are here</a>.</li>
 </ul>
 <p>Prices above are each store's own, in its own currency, and change every day. To check one price against every store, use the <a href="/tools/is-this-a-good-price">is this a good price? tool</a>.</p>

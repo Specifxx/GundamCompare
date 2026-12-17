@@ -40,7 +40,7 @@ export const post: Post = {
 <p>{{card:619072}} is the set that started the game, and boxes now trade at {{price:619072}}. It is a collector's gift more than a player's one. If you buy one, buy from a store or seller you trust and check the shrink wrap.</p>
 
 <h2>For a Gundam fan who doesn't play</h2>
-<p>Not everyone who loves Gundam wants a card game. Gundam Compare also compares <a href="/kits">Gunpla model kit prices</a> across hobby shops, from cheap HG kits to Master Grades.</p>
+<p>Not everyone who loves Gundam wants a card game. Gundam Compare also compares <a href="/kits">Gunpla model kit prices</a> across hobby shops, from cheap HG kits to Master Grades. Not sure which grade? <a href="/blog/gunpla-grades-explained-hg-rg-mg-pg-prices">Gunpla grades explained</a> compares them with prices.</p>
 
 <h2>Buying tips for the holidays</h2>
 <ol>
