@@ -13,5 +13,7 @@ import { SET_POSTS } from "./set-chase";
 import { post as blackFriday } from "./black-friday";
 import { post as blazingFist } from "./blazing-fist-preorder";
 import { post as gd06VsGd05 } from "./gd06-vs-gd05-box";
+import { post as grades } from "./gunpla-grades";
+import { post as deckBuild } from "./deck-build-box-vs-box";
 
-export const POSTS: Post[] = [blazingFist, gd06VsGd05, blackFriday, fakeCards, sixSetsIn, giftGuide, colours, gd06, expensive, banList, rarities, whereToBuy, boxOrSingles, ...SET_POSTS];
+export const POSTS: Post[] = [deckBuild, grades, blazingFist, gd06VsGd05, blackFriday, fakeCards, sixSetsIn, giftGuide, colours, gd06, expensive, banList, rarities, whereToBuy, boxOrSingles, ...SET_POSTS];
