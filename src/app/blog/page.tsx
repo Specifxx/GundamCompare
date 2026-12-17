@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BlogThumb } from "@/components/BlogThumb";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
@@ -34,7 +35,7 @@ export default function Blog() {
             {p.image && (
               <Link href={`/blog/${p.slug}`} className="block" tabIndex={-1} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image.src} alt={p.image.alt} width={1200} height={630} loading="lazy" decoding="async" className="aspect-[1200/630] w-full border-b border-line object-cover" />
+                <BlogThumb slug={p.slug} image={p.image} className="aspect-[1200/630] w-full border-b border-line object-cover" lazy />
               </Link>
             )}
             <div className="flex flex-1 flex-col p-5">
