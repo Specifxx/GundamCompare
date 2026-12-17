@@ -35,6 +35,8 @@ REMOTE="$(git remote get-url origin)"
   git init -q -b live-data
   git config user.name "gundamcompare-data[bot]"
   git config user.email "gundamcompare-data@users.noreply.github.com"
+  # Vercel reads vercel.json from the pushed branch: without this an orphan data branch gets a preview build that errors (owner, 2026-12-17: no previews).
+  printf '%s\n' '{"git":{"deploymentEnabled":false}}' > vercel.json
   git add -A
   git commit -q -m "Live prices $GEN" -m "The running site's price snapshot (src/lib/live-data.ts). Never merged, never deployed."
 )
