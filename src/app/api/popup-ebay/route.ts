@@ -16,10 +16,11 @@ export async function GET(req: Request) {
   // ?k=takeover (the takeover pop-up, components/SiteTakeover.tsx, 2026-12-16): eight tiles, tagged takeover-ebay.
   const takeover = new URL(req.url).searchParams.get("k") === "takeover";
   const market: Market = (MARKETS as string[]).includes(asked) ? (asked as Market) : "US";
-  const { tiles, market: ebayMarket } = ebayTilesFor(cardAds({ limit: takeover ? 12 : 10 }), market);
+  // The takeover's eBay arm is sealed only (owner, 2026-12-18: boxes and cases, never cards): the client matches these by product id.
+  const { tiles, market: ebayMarket } = ebayTilesFor(cardAds(takeover ? { kind: "sealed", limit: 30 } : { limit: 10 }), market);
   const out = tiles
     .filter((t) => t.image)
-    .slice(0, takeover ? 8 : 4)
+    .slice(0, takeover ? 30 : 4)
     .map((t) => ({
       key: String(t.id),
       href: goHref({ url: t.url, source: "ebay", market: ebayMarket }, t.id, takeover ? "takeover-ebay" : "ebay_popup"),
