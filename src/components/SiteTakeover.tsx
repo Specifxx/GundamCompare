@@ -17,6 +17,7 @@ import type { AdTile } from "@/lib/card-ads";
 import type { Market } from "@/lib/site-types";
 import type { KitStore } from "@/lib/takeover-kit";
 import { SITE } from "@/site.config";
+import { casesFirst } from "@/lib/sealed-tier";
 
 export const SITE_TAKEOVER_ON = true;
 
@@ -39,12 +40,18 @@ function loadEbay(market: Market): Promise<KitTile[]> {
 function GundamTakeover({ sealed, tcgAll }: { sealed: AdTile[]; tcgAll: string }) {
   const { market, fx } = useMarket();
   const em = ebayMarketOf(market);
-  const kits = sealed.filter((t) => t.image && t.url);
+  // Boxes, cases and collections only, cases first: never a single card (owner, 2026-12-18; lib/sealed-tier.ts).
+  const kits = casesFirst(sealed.filter((t) => t.image && t.url));
   const load = async (s: KitStore): Promise<KitTile[]> => {
     if (s === "tcgplayer") return kits.map((t) => ({ key: String(t.id), href: goHref({ url: t.url, source: "tcgplayer", market: "US" }, t.id, "takeover-tcg"), image: t.image, name: t.name, price: tcgAdPrice(t.cents, market, fx) }));
-    const got = em === market ? await loadEbay(market) : [];
-    if (got.length >= 4) return got;
-    return kits.map((t) => ({ key: String(t.id), href: goHref({ url: ebaySearchUrl(t.name, em), source: "ebay", market: em }, t.id, "takeover-ebay"), image: t.image, name: t.name, price: null }));
+    // eBay: the import's own live listing of that sealed product where it has one, else a tagged search for it.
+    const live = new Map((em === market ? await loadEbay(market) : []).map((t) => [t.key, t]));
+    return kits.map((t) => {
+      const l = live.get(String(t.id));
+      return l
+        ? { key: String(t.id), href: l.href, image: t.image, name: t.name, price: l.price }
+        : { key: String(t.id), href: goHref({ url: ebaySearchUrl(t.name, em), source: "ebay", market: em }, t.id, "takeover-ebay"), image: t.image, name: t.name, price: null };
+    });
   };
   const cfg: KitConfig = {
     on: SITE_TAKEOVER_ON,
