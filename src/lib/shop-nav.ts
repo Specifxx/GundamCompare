@@ -35,7 +35,8 @@ export function shopNav(): ShopNav {
 }
 
 function build(): ShopNav {
-  const facets = attrFacets();
+  // Sealed only (2026-12-18): no card facets, their hubs 301.
+  const facets = SITE.sealedOnly ? [] : attrFacets();
   const rarities = rarityHubs();
   const sealed = sealedHubs();
   const listed = sets().filter((s) => s.productCount > 0);

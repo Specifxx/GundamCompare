@@ -1,3 +1,4 @@
+import { SITE } from "../src/site.config";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -21,7 +22,9 @@ test("every shop link is a hub that exists, and the sidebar lists every dropdown
   for (const l of [...menu, ...s.groups.flatMap((g) => g.links)]) assert.ok(hubs.has(l.href) || /^\/sets\/[a-z0-9-]+$/.test(l.href), `${l.href} is not a hub`);
   const hrefs = rail.map((l) => l.href);
   for (const l of menu) assert.ok(hrefs.includes(l.href), `${l.href} is in a dropdown but not the sidebar`);
-  assert.ok(s.groups.some((g) => /colour/i.test(g.title)), "the game's own dimension is in the sidebar");
+  // Sealed only (2026-12-18): the card dimensions (colour) are gone with the card pages; their hubs 301.
+  if (SITE.sealedOnly) assert.ok(!s.groups.some((g) => /colour/i.test(g.title)), "no card dimension on a sealed-only site");
+  else assert.ok(s.groups.some((g) => /colour/i.test(g.title)), "the game's own dimension is in the sidebar");
   assert.ok(s.groups.some((g) => /grade/i.test(g.title)) && s.groups.some((g) => /scale/i.test(g.title)), "Gunpla grade and scale are in the sidebar");
 });
 
