@@ -34,6 +34,13 @@ export function setTitleCandidates(setName: string, cardCount: number, upcoming 
   ];
 }
 
+/** A sealed-only site's set page (SITE.sealedOnly, YGO Compare's titles): its booster boxes and sealed. */
+export function sealedSetTitleCandidates(setName: string): string[] {
+  const g = SITE.gameShort;
+  const named = setName.toLowerCase().includes(g.toLowerCase()) ? setName : `${g} ${setName}`;
+  return [`${named} Booster Box & Sealed Prices`, `${setName} Booster Box & Sealed Prices`, `${setName} Booster Box Prices`, `${setName} Prices`];
+}
+
 /**
  * "<Card> <number> Price — <game> <set>", stepping down to the card and its number. With today's reference price
  * (2026-11-10: card pages ranked 5th to 8th for "zz gundam lr+" and the like with 0 clicks in 28 days), the price

@@ -92,7 +92,8 @@ export default function CardPage({ params }: { params: { slug: string } }) {
   if (!p) {
     // A card the catalogue floor culled: its set lists what is left (lib/culled.ts).
     const set = culledSetSlug(params.slug);
-    if (set) permanentRedirect(`/sets/${set}`);
+    // "" is a card of a set with no sealed page (SITE.sealedOnly): the sealed hub.
+    if (set !== null) permanentRedirect(set ? `/sets/${set}` : "/sealed");
     notFound();
   }
   const set = setById(p.setId);

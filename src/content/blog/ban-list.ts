@@ -12,7 +12,7 @@ export const post: Post = {
 
 <h2>Timeline</h2>
 <ul>
-<li><b>1 April 2026 — the first list.</b> {{card:641483}} (ST02-016) was <b>restricted to 2 copies</b> per deck.</li>
+<li><b>1 April 2026 — the first list.</b> <b>Corsica Base</b> (ST02-016) was <b>restricted to 2 copies</b> per deck.</li>
 <li><b>24 July 2026 — the first ban.</b> {{card:643169}} (GD01-020) was <b>banned</b>, which Bandai tied to the dominance of Blue/Purple decks. The same update introduced <b>banned pairs</b>: two cards that are each legal but may not be in the same deck. Examples include Amuro Ray with Mikazuki Augus, and Guntank with M1 Astray Shrike.</li>
 <li><b>25 September 2026 — revised again</b> alongside the ST11–ST14 starter decks.</li>
 </ul>

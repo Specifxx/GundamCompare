@@ -11,6 +11,14 @@ this repo on its own. When the Dex / MTG engine's presentation changes, port it 
 hand as WargameCompare does. Game-specific facts still live in `src/site.config.ts` and
 `src/content/`.
 
+## Sealed only (owner, 2026-12-18; DECISIONS.md)
+
+- `SITE.sealedOnly`: no single-card pages. The import culls every card into `data/public/culled.json` (card slug -> set slug,
+  "" for a set with no sealed page) and `/card/<card>` 301s from it; never let a card URL 404 and never add card pages back
+  (they took 3 of 104 buy clicks in 28 days and the core update had removed their traffic). Gunpla kits are unchanged.
+- `/cards` is the search results page (noindex); the card hubs, card tools and card-table guides 301 from `next.config.js`
+  (`RETIRED`). Keep next.config redirects small (Vercel's routes-per-deployment cap).
+
 ## The port's rules (DECISIONS.md, 2026-11-04)
 
 - URLs, titles, meta descriptions, canonicals, robots, Open Graph, JSON-LD, the h1 and

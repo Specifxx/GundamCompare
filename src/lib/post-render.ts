@@ -16,6 +16,8 @@ import type { Product } from "./site-types";
 import { facetStats } from "./hubs";
 
 function table(rows: Product[], withSet: boolean): string {
+  // Nothing to list (a sealed-only site has no cards, SITE.sealedOnly): no empty table.
+  if (!rows.length) return "";
   const tr = rows
     .map((p, i) => {
       const e = summaryOf(p.id);

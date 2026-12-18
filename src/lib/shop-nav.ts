@@ -39,7 +39,8 @@ function build(): ShopNav {
   const rarities = rarityHubs();
   const sealed = sealedHubs();
   const listed = sets().filter((s) => s.productCount > 0);
-  const released = listed.filter((s) => !s.upcoming && s.productCount > 20);
+  // A sealed-only set has a handful of products (SITE.sealedOnly), never 20.
+  const released = listed.filter((s) => !s.upcoming && s.productCount > (SITE.sealedOnly ? 0 : 20));
 
   // One column per card dimension: the short lists first (colour, rarity, type), the long one (traits) last.
   const dims: { title: string; links: NavLink[]; all: NavLink }[] = facets.map((f) => ({
@@ -72,7 +73,7 @@ function build(): ShopNav {
   const groups: NavGroup[] = [
     ...kitGroups.map((g) => ({ title: `${SITE.kits!.label} ${g.title.toLowerCase()}`, links: cap(g.links.filter((l) => l.href !== "/kits"), SIDEBAR_LINKS, { href: "/kits", label: `All ${SITE.kits!.label}` }) })),
     ...dims.slice(0, 2).map((d, i) => ({ title: `Cards ${d.title.toLowerCase()}`, links: [...(i === 0 ? [{ href: "/cards", label: "All cards" }] : []), ...cap(d.links, SIDEBAR_LINKS, d.all)] })),
-    { title: "Card sets", links: cap(setLinks, SIDEBAR_LINKS, { href: "/sets", label: "Every set" }) },
+    { title: SITE.sealedOnly ? "Sets" : "Card sets", links: cap(setLinks, SIDEBAR_LINKS, { href: "/sets", label: "Every set" }) },
     ...(sealedLinks.length ? [{ title: "Sealed by type", links: cap(sealedLinks, SIDEBAR_LINKS, { href: "/sealed", label: "All sealed" }) }] : []),
   ];
   const seen = new Set<string>();

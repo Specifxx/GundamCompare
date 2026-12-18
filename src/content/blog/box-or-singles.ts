@@ -13,7 +13,7 @@ export const post: Post = {
 <p>Every box on our <a href="/sealed/booster-box">booster box price list</a> compares TCGplayer, eBay and every store we track. Use the cheapest price you could actually buy at, shipping included.</p>
 
 <h2>Check what the cards are worth</h2>
-<p>Each <a href="/sets">set price guide</a> lists every card's market price, most valuable first. Most of a box's value sits in the rarest cards — see the <a href="/cards/rarity/lr-plus-plus">LR++</a>, <a href="/cards/rarity/lr-plus">LR+</a> and <a href="/cards/rarity/legend-rare">Legend Rare</a> price lists — and you are not guaranteed to pull any particular one. Commons rarely sell for more than a few cents.</p>
+<p>Most of a box's value sits in the rarest cards (the LR++, LR+ and Legend Rare parallels our <a href="/blog/gundam-card-game-rarities-explained">rarities guide</a> explains), and you are not guaranteed to pull any particular one. Commons rarely sell for more than a few cents.</p>
 
 <h2>Compare like for like</h2>
 <ul>

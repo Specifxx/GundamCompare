@@ -4,7 +4,6 @@ import { SearchBox } from "@/components/SearchBox";
 // A friendly dead end: say what happened in one line, offer the search, and the few pages most visitors were after.
 const WAYS_IN = [
   { href: "/kits", label: "Gunpla prices" },
-  { href: "/cards", label: "Card prices" },
   { href: "/sealed", label: "Booster boxes and sealed" },
   { href: "/sets", label: "Every set" },
 ];

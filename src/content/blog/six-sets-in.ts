@@ -35,12 +35,12 @@ export const post: Post = {
 <h2>The LR++ curve: Freedom Ascension changed the ceiling</h2>
 <p>The game's value lives in the LR++ alternate-art Legend Rares, one or two per set, and in the EX resource and base tokens. The top LR++ of each set today:</p>
 <ul>
-<li>GD01: {{card:645375}} at {{price:645375}}; {{card:645376}} at {{price:645376}}.</li>
-<li>GD02: {{card:659292}} at {{price:659292}}.</li>
-<li>GD03: {{card:675689}} at {{price:675689}}.</li>
-<li>GD04: {{card:691970}} at {{price:691970}}.</li>
-<li>EB01: {{card:702815}} at {{price:702815}}.</li>
-<li>GD05: {{card:707601}} at {{price:707601}}; {{card:707600}} at {{price:707600}}.</li>
+<li>GD01: <b>Gundam (GD01-001) (LR++)</b> at {{price:645375}}; <b>Gundam Aerial Rebuild (LR++)</b> at {{price:645376}}.</li>
+<li>GD02: <b>Gundam Barbatos 1st Form (LR++)</b> at {{price:659292}}.</li>
+<li>GD03: <b>GFreD (LR++)</b> at {{price:675689}}.</li>
+<li>GD04: <b>Destiny Gundam (LR++)</b> at {{price:691970}}.</li>
+<li>EB01: <b>Phoenix Gundam (Power Unleashed) (EX) (LR++)</b> at {{price:702815}}.</li>
+<li>GD05: <b>Wing Gundam Zero (EW) (LR++)</b> at {{price:707601}}; <b>Strike Freedom Gundam (LR++)</b> at {{price:707600}}.</li>
 </ul>
 <p>For a year the ceiling was roughly US$1,000 to US$1,200 for the single best card in a set, and GD03 did not even reach US$500. Then Freedom Ascension put two LR++ cards over US$2,500 and one near US$4,000. Its total card value across 197 priced cards is about US$14,470, with 23 cards over US$50. The next most valuable main set is GD01 at about US$5,290, and GD02, GD03 and GD04 together add up to less than GD05 alone.</p>
 
@@ -50,7 +50,7 @@ export const post: Post = {
 <p>GD06 released on 30 October. Its box trades at {{price:710652}}, the cheapest of the six main sets, and its singles are still settling: the most valuable priced cards so far are the special-art <b>Argama</b> and <b>Archangel</b> at {{price:727898}} and {{price:727899}}, with the LR++ parallels of ZZ Gundam and GP01Fb not yet priced on TCGplayer as we write this. The set page lists its cards most valuable first and updates each morning, so <a href="/sets/stardust-trails">watch it there</a> rather than taking a number from the first week: every GD set so far has had its top cards fall from the launch-week price once supply arrived, then find a floor in the second month. Our expectation is that GD06's ceiling lands between GD04's and GD05's, nearer GD04, because ZZ and 0083 are beloved but older licences with a smaller pool of buyers than SEED and Wing.</p>
 
 <h2>The quiet money: tokens and starter decks</h2>
-<p>Two things the box curve hides. First, the promotional EX tokens are the game's most consistently expensive cards: the serialized {{card:713274}} is listed at {{price:713274}}, and the median promotional EX resource token is over US$40. Second, the first four starter deck displays from July 2025 are the game's best-performing sealed product, at {{price:619092}}, {{price:619112}}, {{price:619151}} and {{price:619176}}, against US$75 to US$140 for every display printed since. First print runs of a new game age well; later ones do not.</p>
+<p>Two things the box curve hides. First, the promotional EX tokens are the game's most consistently expensive cards: the serialized <b>EX Base (EXBP-028) (1st Anniversary Event) (Serialized)</b> is listed at {{price:713274}}, and the median promotional EX resource token is over US$40. Second, the first four starter deck displays from July 2025 are the game's best-performing sealed product, at {{price:619092}}, {{price:619112}}, {{price:619151}} and {{price:619176}}, against US$75 to US$140 for every display printed since. First print runs of a new game age well; later ones do not.</p>
 
 <h2>What is coming</h2>
 <p><a href="/sets/blazing-fist">Blazing Fist (GD07)</a> is set for 29 January 2027. Between now and then the market has no new main set, which in the game's first year meant the current set's chase cards climbed slowly through the gap. Three things we are watching:</p>

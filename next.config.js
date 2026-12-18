@@ -10,6 +10,25 @@
 const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=86400";
 const CDN_PAGES = ["/card/:slug", "/kit/:slug", "/sets/:slug", "/sealed/:type", "/cards/rarity/:slug", "/cards/:facet", "/cards/:facet/:slug", "/games/:slug", "/kits/grade/:grade", "/kits/scale/:scale", "/preorders/:slug"];
 
+const RETIRED = [
+  { source: "/cards/rarity/:path*", destination: "/blog/gundam-card-game-rarities-explained" },
+  { source: "/cards/:facet/:path*", destination: "/sealed" },
+  { source: "/cards/:facet", destination: "/sealed" },
+  { source: "/tools/rising", destination: "/tools" },
+  { source: "/tools/demand", destination: "/tools" },
+  { source: "/tools/trade", destination: "/tools" },
+  { source: "/tools/best-basket", destination: "/tools" },
+  { source: "/blog/freedom-ascension-most-valuable-cards", destination: "/sets/freedom-ascension" },
+  { source: "/blog/eternal-nexus-most-valuable-cards", destination: "/sets/eternal-nexus" },
+  { source: "/blog/phantom-aria-most-valuable-cards", destination: "/sets/phantom-aria" },
+  { source: "/blog/steel-requiem-most-valuable-cards", destination: "/sets/steel-requiem" },
+  { source: "/blog/dual-impact-most-valuable-cards", destination: "/sets/dual-impact" },
+  { source: "/blog/newtype-rising-most-valuable-cards", destination: "/sets/newtype-rising" },
+  { source: "/blog/most-expensive-gundam-card-game-cards", destination: "/sealed" },
+  { source: "/blog/gundam-card-game-colours-prices-compared", destination: "/sealed" },
+  { source: "/blog/gd06-stardust-trails-card-list-prices", destination: "/sets/stardust-trails" },
+];
+
 module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -35,6 +54,10 @@ module.exports = {
       // /search is the address people and browsers guess for site search (design pass 2026-12-16: it 404ed). The query
       // string rides the redirect to /cards, the WebSite SearchAction target.
       { source: "/search", destination: "/cards", permanent: true },
+      // Sealed only (2026-12-18, DECISIONS.md): the card hubs, the card tools and the guides that were card price tables
+      // 301 to the sealed pages. /cards itself stays, as the search page (noindex); every /card/<card> URL redirects from
+      // the card page (data/public/culled.json, lib/culled.ts). Small on purpose: Vercel caps routes per deployment.
+      ...RETIRED.map((r) => ({ ...r, statusCode: 301 })),
     ];
   },
   // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another

@@ -81,8 +81,10 @@ export function SearchBox({ big = false, size, placeholder }: { big?: boolean; s
         }}
         type="search"
         autoComplete="off"
-        placeholder={placeholder ?? (size === "sm" ? (SITE.kits ? `Search cards, sealed, ${SITE.kits.label}…` : "Search cards…") : SITE.kits ? `Search any card, sealed product or ${SITE.kits.label} kit…` : "Search any card or sealed product…")}
-        aria-label="Search cards"
+        placeholder={placeholder ?? (SITE.sealedOnly
+          ? (size === "sm" ? (SITE.kits ? `Search sealed, ${SITE.kits.label}…` : "Search sealed…") : SITE.kits ? `Search any booster box, deck or ${SITE.kits.label} kit…` : "Search any booster box, case or deck…")
+          : size === "sm" ? (SITE.kits ? `Search cards, sealed, ${SITE.kits.label}…` : "Search cards…") : SITE.kits ? `Search any card, sealed product or ${SITE.kits.label} kit…` : "Search any card or sealed product…")}
+        aria-label={SITE.sealedOnly ? "Search sealed products" : "Search cards"}
         role="combobox"
         aria-expanded={listed}
         aria-controls={`${id}-list`}

@@ -34,7 +34,7 @@ export const post: Post = {
 <ul>
 <li><b>You are new and want to play:</b> start with a starter deck, then add the Deck Build Box. Its 125 reprints fill out decks in any colour far more cheaply than opening packs for them.</li>
 <li><b>You already play and want the set's cards:</b> the booster box. Only packs give you Freedom Ascension's rares and parallels; the Deck Build Box's four packs are a taste, not a collection.</li>
-<li><b>You want one card:</b> neither. Buy the single; see <a href="/blog/freedom-ascension-most-valuable-cards">Freedom Ascension's most valuable cards</a> and <a href="/blog/gundam-card-game-booster-box-worth-it">is a booster box worth it?</a>.</li>
+<li><b>You want one card:</b> neither. Buy the single; see <a href="/blog/gundam-card-game-booster-box-worth-it">is a booster box worth it?</a>.</li>
 <li><b>You are deciding between sets:</b> <a href="/blog/stardust-trails-vs-freedom-ascension-booster-box">Stardust Trails vs Freedom Ascension</a> compares the two newest boxes.</li>
 </ul>
 <p>Prices are each store's own, before postage. Add delivery before you decide.</p>
