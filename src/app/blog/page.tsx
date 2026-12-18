@@ -6,15 +6,13 @@ import { canon } from "@/lib/site";
 import { posts } from "@/lib/posts";
 
 export const revalidate = 86400;
-// Page scorecard of 23 Nov (Job D, "enrich"): /blog was seen 37 times at position 16.7 with no click under "Gundam guides and
-// price analysis", a title that named no topic. It now names what the guides answer (ban list, rarities, most valuable
-// cards, where to buy) and the description counts them, from the post list itself.
-const setGuides = () => posts().filter((p) => /Most Valuable Cards|card list/i.test(p.title));
+// Page scorecard of 23 Nov (Job D, "enrich"): the title names what the guides answer. Sealed only since 2026-12-18: the
+// card-chase guides 301, so it names booster boxes, pre-orders and Gunpla grades instead.
 export function generateMetadata(): Metadata {
   const all = posts();
   return {
-    title: { absolute: `${SITE.game} Guides: Ban List, Rarities & Top Cards` },
-    description: `${all.length} ${SITE.game} guides with today's prices: the ban list, rarities, the most valuable cards of ${setGuides().length} sets, box or singles, and where to buy cheapest.`,
+    title: { absolute: `${SITE.game} Guides: Booster Boxes, Ban List & Gunpla` },
+    description: `${all.length} ${SITE.game} guides with today's prices: booster box vs box, pre-orders, box or singles, the ban list, Gunpla grades and where to buy cheapest.`,
     ...canon("/blog"),
   };
 }
@@ -25,8 +23,8 @@ export default function Blog() {
       <header>
         <h1 className="font-display text-3xl font-black">{SITE.gameShort} guides</h1>
         <p className="mt-2 text-muted">
-          {posts().length} buying guides and price explainers, with today&apos;s prices in every one: the ban list, rarities, the most
-          valuable cards of {setGuides().length} sets, booster box or singles, and where to buy.
+          {posts().length} buying guides and price explainers, with today&apos;s prices in every one: booster box vs box,
+          pre-orders, box or singles, the ban list, Gunpla grades and where to buy.
         </p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
