@@ -2,7 +2,7 @@ import { setRead } from "@/lib/buyer-read";
 import { historyThrough as _ht, priceOf as _po, refCents as _rc } from "@/lib/data";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
 import { byValue, priceOf, productsInSet, refCents, setBySlug, sets, summaryOf } from "@/lib/data";
@@ -14,7 +14,7 @@ import { shortName } from "@/lib/names";
 import { TileGrid } from "@/components/ProductTile";
 import { JsonLd } from "@/components/JsonLd";
 import { abs } from "@/lib/site";
-import { fitTitle, setTitleCandidates } from "@/lib/seo-title";
+import { fitTitle, sealedSetTitleCandidates, setTitleCandidates } from "@/lib/seo-title";
 import { postsAbout } from "@/lib/posts";
 import { imageAt } from "@/lib/image";
 import { SealedQuickBuy } from "@/components/SealedQuickBuy";
@@ -40,6 +40,18 @@ export const dynamic = "force-dynamic"; // one CDN copy per URL (next.config.js 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const s = setBySlug(params.slug);
   if (!s) return {};
+  // Sealed only (SITE.sealedOnly, 2026-12-18): the set's booster boxes, cases and decks at every store, as on YGO Compare.
+  if (SITE.sealedOnly) {
+    const n = sealedInSet(s.id).length;
+    if (!n) return {};
+    const t = fitTitle(sealedSetTitleCandidates(s.name));
+    return {
+      title: t,
+      description: `${s.name} booster box, case and sealed prices at every store we track: ${n} sealed product${n === 1 ? "" : "s"}, the cheapest in-stock price in each market, beside TCGplayer, eBay and Amazon. Updated daily.`,
+      ...canon(`/sets/${s.slug}`),
+      openGraph: { ...canon(`/sets/${s.slug}`).openGraph, title: t.absolute },
+    };
+  }
   // List intent first, prices second, as on Rift Compare's set pages ("<set> card list" is the bigger query).
   const count = productsInSet(s.id).filter((p) => p.kind === "card").length;
   const spoilers = !!s.upcoming && count > 0;
@@ -63,6 +75,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function SetPage({ params }: { params: { slug: string } }) {
   const s = setBySlug(params.slug);
   if (!s) notFound();
+  // A set with no sealed product (promo and token card groups) has no page on a sealed-only site: the sealed hub.
+  if (SITE.sealedOnly && !sealedInSet(s.id).length) permanentRedirect("/sealed");
   const all = byValue(productsInSet(s.id));
   const cards = all.filter((p) => p.kind === "card");
   const sealed = all.filter((p) => p.kind === "sealed");
@@ -110,9 +124,9 @@ export default function SetPage({ params }: { params: { slug: string } }) {
       <Breadcrumbs items={[{ name: "Sets", href: "/sets" }, { name: s.name }]} />
       <header>
         <p className="text-xs uppercase tracking-wide text-brand-400">{s.upcoming ? "Upcoming" : "Released"} {s.releasedOn}</p>
-        <h1 className="list-h1 font-display text-3xl font-black">{s.upcoming && cards.length > 0 ? <>{s.name} spoilers: every card revealed so far</> : <>{s.name} card list &amp; prices</>}</h1>
+        <h1 className="list-h1 font-display text-3xl font-black">{s.upcoming && cards.length > 0 ? <>{s.name} spoilers: every card revealed so far</> : SITE.sealedOnly ? <>{s.name} booster box &amp; sealed prices</> : <>{s.name} card list &amp; prices</>}</h1>
         <ShareButton path={`/sets/${s.slug}`} name={`${s.name} prices`} medium="set" text={`${s.name}: every price compared on ${SITE.name}`} className="mt-3" />
-        <p className="mt-2 text-muted">{cards.length} cards · one of each is worth {money(value)} at TCGplayer market · {sealed.length} sealed products.</p>
+        <p className="mt-2 text-muted">{SITE.sealedOnly ? `${sealed.length} sealed product${sealed.length === 1 ? "" : "s"}, the cheapest store first.` : `${cards.length} cards · one of each is worth ${money(value)} at TCGplayer market · ${sealed.length} sealed products.`}</p>
         {preorderSetList().some((x) => x.id === s.id) && (
           <p className="mt-2"><Link className="link font-semibold" href={preorderPath(s)}>{isPreorder(s) ? `${s.name} pre-order prices at every store →` : `${s.name} booster box prices at every store →`}</Link></p>
         )}
@@ -175,7 +189,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
       </nav>
       {others.length > 0 && (
         <section>
-          <h2 className="mb-3 font-display text-lg font-bold">Other {SITE.gameShort} card lists</h2>
+          <h2 className="mb-3 font-display text-lg font-bold">Other {SITE.gameShort} {SITE.sealedOnly ? "sets" : "card lists"}</h2>
           <div className="flex flex-wrap gap-2">{others.map((x) => <Link key={x.id} href={`/sets/${x.slug}`} className="chip">{x.name}</Link>)}</div>
         </section>
       )}

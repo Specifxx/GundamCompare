@@ -29,7 +29,7 @@ test("demand is a click or ten impressions on the card page itself", () => {
 test("a culled card's page 301s to its set, and the file ships with the site", () => {
   const page = fs.readFileSync("src/app/card/[slug]/page.tsx", "utf8");
   assert.match(page, /culledSetSlug\(params\.slug\)/);
-  assert.match(page, /permanentRedirect\(`\/sets\/\$\{set\}`\)/);
+  assert.match(page, /permanentRedirect\(set \? `\/sets\/\$\{set\}` : "\/sealed"\)/);
   assert.match(fs.readFileSync("scripts/import-all.ts", "utf8"), /"culled\.json"/);
   assert.match(fs.readFileSync("next.config.js", "utf8"), /\.\/data\/public\/\*\*\/\*/);
 });

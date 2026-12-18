@@ -20,11 +20,11 @@ export const post: Post = {
 <p>Every rarity has a parallel printing with the same card number and game text but premium foil treatment and often alternate art: <b>C+, U+, R+ and LR+</b>. Some sets add <b>C++</b> as well. On TCGplayer, and on our card pages, parallels are listed as separate cards with the rarity in brackets — for example "Psycho Gundam (LR+)".</p>
 
 <h2>LR++: the chase cards</h2>
-<p><b>LR++</b> is the top alternate-art version of a Legend Rare and the most valuable thing you can pull. As a scale: GD01-001 Gundam is about $2 as a base card, about $48 as LR+ and around $590 as LR++. Freedom Ascension's {{card:707601}} is {{price:707601}} today.</p>
+<p><b>LR++</b> is the top alternate-art version of a Legend Rare and the most valuable thing you can pull. As a scale: GD01-001 Gundam is about $2 as a base card, about $48 as LR+ and around $590 as LR++. Freedom Ascension's <b>Wing Gundam Zero (EW) (LR++)</b> is {{price:707601}} today.</p>
 
 <h2>Special rarities</h2>
 <ul>
-<li><b>SP (Special)</b> cards and SP-foil <b>EX Resource</b> tokens: some GD05 EX Resource tokens sell for hundreds of dollars — {{card:707591}} is {{price:707591}}.</li>
+<li><b>SP (Special)</b> cards and SP-foil <b>EX Resource</b> tokens: some GD05 EX Resource tokens sell for hundreds of dollars — <b>EX Resource (EXR-009) (C+) (SP)</b> is {{price:707591}}.</li>
 <li><b>Link Rare</b>, added with the first-anniversary set Freedom Ascension (GD05).</li>
 <li><b>Promos</b> from release events and organized play (the GCG-PR line), and Edition Beta cards from the pre-launch release.</li>
 </ul>

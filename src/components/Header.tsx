@@ -25,8 +25,13 @@ export function headerNavItems(all: NavGroup[], shop: ShopMenus, sale: { href: s
   const more = all.filter((g) => g.title !== "Deals & stock");
   return [
     ...(sale ? [{ href: sale.href, label: sale.label, also: [] as string[] }] : []),
-    { href: "/cards", label: "Cards", also: ["/card", "/sets"], menu: shop.cards.length ? shop.cards : undefined },
-    { href: "/sealed", label: "Sealed", also: ["/preorders"], menu: shop.sealed.length ? shop.sealed : undefined },
+    // Sealed only (SITE.sealedOnly): Sealed leads and carries the sets; there is no Cards section.
+    ...(SITE.sealedOnly
+      ? [{ href: "/sealed", label: "Sealed", also: ["/preorders", "/card", "/sets"], menu: [...shop.sealed, ...shop.cards].length ? [...shop.sealed, ...shop.cards] : undefined }]
+      : [
+          { href: "/cards", label: "Cards", also: ["/card", "/sets"], menu: shop.cards.length ? shop.cards : undefined },
+          { href: "/sealed", label: "Sealed", also: ["/preorders"], menu: shop.sealed.length ? shop.sealed : undefined },
+        ]),
     ...(SITE.kits ? [{ href: "/kits", label: SITE.kits.label, also: ["/kit"], menu: shop.kits.length ? shop.kits : undefined }] : []),
     { href: "/tools/deal-finder", label: "Deals", also: ["/black-friday", "/cyber-monday", "/boxing-day", "/january-sales", "/lunar-new-year", "/movers", "/preorders", "/stores"], menu: deals.length ? deals : undefined },
     { href: "/tools", label: "More", rest: "tools and guides", also: ["/price-report", "/forum", "/blog"], menu: more },

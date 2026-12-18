@@ -24,7 +24,7 @@ export const post: Post = {
 {{toplist:24804:8}}
 <h3>Freedom Ascension</h3>
 {{toplist:24699:8}}
-<p>Full lists: <a href="/blog/gd06-stardust-trails-card-list-prices">Stardust Trails card list and prices</a> and <a href="/blog/freedom-ascension-most-valuable-cards">Freedom Ascension's most valuable cards</a>.</p>
+<p>Every sealed product: <a href="/sets/stardust-trails">Stardust Trails</a> and <a href="/sets/freedom-ascension">Freedom Ascension</a>.</p>
 
 <h2>Which box should you buy?</h2>
 <ul>

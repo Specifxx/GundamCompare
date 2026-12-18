@@ -56,8 +56,8 @@ test("every rail link points at a page of the site, and prices come first", () =
       readFileSync(`${dir}/page.tsx`);
       ok = true;
     } catch {
-      // A hub under a dynamic segment ("/games/<slug>") is pinned by its own test.
-      ok = /^\/games\//.test(h);
+      // A hub under a dynamic segment ("/games/<slug>", "/sealed/<type>") is pinned by its own test.
+      ok = /^\/(games|sealed)\//.test(h);
     }
     assert.ok(ok, `${h} has no page`);
   }

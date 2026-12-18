@@ -37,10 +37,14 @@ export function generateMetadata(): Metadata {
   // candidate is tried with the brand before any is tried bare.
   const g = SITE.gameShort;
   const brand = ` | ${SITE.name}`;
-  const title = fitTitle([`${g} Card Prices — Compare ${n} Stores${brand}`, `${g} Card Prices — ${n} Stores${brand}`, `${g} Card Prices${brand}`, `${g} Card Prices — Compare ${n} Stores`, `${g} Card Prices`]);
+  // Sealed only (SITE.sealedOnly, 2026-12-18): the home page leads with booster boxes, as YGO Compare's did.
+  const head = SITE.sealedOnly ? `${g} Booster Box Prices` : `${g} Card Prices`;
+  const title = fitTitle([`${head} — Compare ${n} Stores${brand}`, `${head} — ${n} Stores${brand}`, `${head}${brand}`, `${head} — Compare ${n} Stores`, head]);
   return {
     title,
-    description: `Compare ${SITE.game} card and booster box prices across TCGplayer, eBay and ${n} online stores. Cheapest in-stock first, in your currency, updated daily.`,
+    description: SITE.sealedOnly
+      ? `Compare ${SITE.game} booster box, case and deck${SITE.kits ? ` and ${SITE.kits.label}` : ""} prices across TCGplayer, eBay and ${n} online stores. Cheapest in-stock first, in your currency, updated daily.`
+      : `Compare ${SITE.game} card and booster box prices across TCGplayer, eBay and ${n} online stores. Cheapest in-stock first, in your currency, updated daily.`,
     alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
     openGraph: { type: "website", siteName: SITE.name, url: "/", title: title.absolute },
   };
@@ -50,7 +54,7 @@ export const revalidate = 21600;
 
 // The hero's ways in: the site's main sections, as plain links (the left sidebar is gone, owner 2026-12-06).
 const WAYS = [
-  { href: "/cards", label: "All cards" },
+  ...(SITE.sealedOnly ? [{ href: "/sealed/booster-box", label: "Booster boxes" }] : [{ href: "/cards", label: "All cards" }]),
   { href: "/sealed", label: "Sealed" },
   { href: "/kits", label: "Gunpla kits" },
   { href: "/tools/deal-finder", label: "Deals" },
@@ -74,7 +78,7 @@ export default function Home() {
   // the first, as what shows on the homepage, and this should be across all sites"): every priced card and sealed product (no
   // inserts), ordered by what visitors opened and bought (lib/home-rank.ts, data/demand.json). It replaces the newest set's chase
   // cards, which stay on that set's page.
-  const popularItems = rankProducts(byValue(products().filter((p) => p.kind === "card" || (p.kind === "sealed" && p.sealedType !== "Insert")))).slice(0, 12);
+  const popularItems = rankProducts(byValue(products().filter((p) => (p.kind === "card" && !SITE.sealedOnly) || (p.kind === "sealed" && p.sealedType !== "Insert")))).slice(0, 12);
   // Most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): demand × value over three times as many deals.
   const topDeals = rankBy(deals(18), (d) => d.p).slice(0, 6);
   const shelf = featuredSealed(6);
@@ -84,9 +88,11 @@ export default function Home() {
   const storeCount = SITE.stores.length;
   const today = (m?.updatedAt ?? new Date().toISOString()).slice(0, 10);
   const faqs = [
-    { q: `What is ${SITE.name}?`, a: `${SITE.name} is a free ${SITE.game} price comparison site. It compares prices for every ${SITE.gameShort} card and sealed product across TCGplayer, eBay and ${storeCount} online game stores in the US, UK, Canada, Australia and Europe, and updates them every day.` },
-    { q: `Where is the cheapest place to buy ${SITE.gameShort} cards?`, a: `It changes card by card. Search a card on ${SITE.name} to see every store's price for it, cheapest in-stock first, in your own currency, with a direct link to buy.` },
-    { q: `How often are ${SITE.gameShort} prices updated?`, a: `We read TCGplayer and every store each day, and the site publishes them the same day, so every price page says when its prices were checked (in amber once they are over 12 hours old). eBay listings for cards worth $${SITE.ebay.minPriceUsd} or more are re-checked every one to four days depending on value and demand.` },
+    { q: `What is ${SITE.name}?`, a: `${SITE.name} is a free ${SITE.game} price comparison site. It compares prices for every ${SITE.gameShort} ${SITE.sealedOnly ? "booster box, case and deck" : "card and sealed product"} across TCGplayer, eBay and ${storeCount} online game stores in the US, UK, Canada, Australia and Europe, and updates them every day.` },
+    SITE.sealedOnly
+      ? { q: `Where is the cheapest place to buy a ${SITE.gameShort} booster box?`, a: `It changes box by box. Search a booster box, case or deck on ${SITE.name} to see every store's price for it, cheapest in-stock first, in your own currency, with a direct link to buy.` }
+      : { q: `Where is the cheapest place to buy ${SITE.gameShort} cards?`, a: `It changes card by card. Search a card on ${SITE.name} to see every store's price for it, cheapest in-stock first, in your own currency, with a direct link to buy.` },
+    { q: `How often are ${SITE.gameShort} prices updated?`, a: `We read TCGplayer and every store each day, and the site publishes them the same day, so every price page says when its prices were checked (in amber once they are over 12 hours old). ${SITE.sealedOnly ? "eBay listings are re-checked every one to three days, the most popular products first." : `eBay listings for cards worth $${SITE.ebay.minPriceUsd} or more are re-checked every one to four days depending on value and demand.`}` },
     { q: `Is ${SITE.name} free?`, a: `Yes, completely, and you don't need an account. ${SITE.name} is paid for by affiliate commissions: when you buy through some links, the store may pay us a small fee at no cost to you.` },
   ];
   return (
@@ -95,7 +101,7 @@ export default function Home() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` }, potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/cards?q={q}`, "query-input": "required name=q" } }} />
       {/* The products on this page, by their own URLs: the most popular, then the sealed shelf (SEO audit, 2026-11-03; 2026-11-20). */}
       {shelf.length + popularItems.length > 0 && (
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: `Most popular ${SITE.gameShort} card and sealed prices`, itemListElement: [...popularItems, ...shelf.filter((x) => !popularItems.some((y) => y.id === x.id))].map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/card/${p.slug}`, name: p.name })) }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: `Most popular ${SITE.gameShort} ${SITE.sealedOnly ? "sealed" : "card and sealed"} prices`, itemListElement: [...popularItems, ...shelf.filter((x) => !popularItems.some((y) => y.id === x.id))].map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/card/${p.slug}`, name: p.name })) }} />
       )}
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
 
@@ -115,12 +121,12 @@ export default function Home() {
             <ChristmasGifts />
             <p className="home-more eyebrow">{SITE.gameShort} price comparison</p>
             <h1 className="hero-glow mt-3 max-w-4xl font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="text-brand">{SITE.gameShort}</span> Card Prices
+              <span className="text-brand">{SITE.gameShort}</span> {SITE.sealedOnly ? "Booster Box Prices" : "Card Prices"}
             </h1>
             <p className="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg">
-              <strong className="block text-ink">Buy {SITE.gameShort} cards at the best price</strong>
+              <strong className="block text-ink">Buy {SITE.gameShort} {SITE.sealedOnly ? `booster boxes, decks${SITE.kits ? ` and ${SITE.kits.label}` : ""}` : "cards"} at the best price</strong>
               {/* The phone keeps the bold line; the sentence shows from sm up (home-tidy, globals.css; 2026-11-26). */}
-              <span className="home-more">Price check any card or sealed product and find the cheapest place to buy: live prices from TCGplayer, eBay and {storeCount} stores in the US, UK, Canada, Australia and Europe, in your own currency, updated daily.</span>
+              <span className="home-more">Price check any {SITE.sealedOnly ? "booster box, case or deck" : "card or sealed product"} and find the cheapest place to buy: live prices from TCGplayer, eBay and {storeCount} stores in the US, UK, Canada, Australia and Europe, in your own currency, updated daily.</span>
             </p>
             <div className="hero-search relative z-30 mt-6 hidden w-full max-w-2xl sm:block"><SearchBox big /></div>
             {/* Penny suggests a first search (owner, 2026-11-27: "a little mascot saying, hey, search this term here"). */}
@@ -138,7 +144,7 @@ export default function Home() {
             <p className="mt-5 hidden flex-wrap items-center gap-2 text-sm sm:flex">
               {m ? (
                 <>
-                  <span className="hero-stat"><b className="tabular">{m.counts.cards.toLocaleString()}</b> cards</span>
+                  {!SITE.sealedOnly && <span className="hero-stat"><b className="tabular">{m.counts.cards.toLocaleString()}</b> cards</span>}
                   <span className="hero-stat"><b className="tabular">{m.counts.sealed}</b> sealed products</span>
                   <span className="hero-stat"><b className="tabular">{storeCount}</b> stores</span>
                   <span className="hero-stat">prices updated <LiveAgo iso={m.updatedAt} initial={ago(m.updatedAt)} /></span>
@@ -152,7 +158,7 @@ export default function Home() {
                 in 7 days, more than the home page's 77, and the home named no set). A way in, never a product. */}
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm sm:mt-3">
               {latest && <Link href={`/sets/${latest.slug}`} className="link font-semibold">{latest.name} prices →</Link>}
-              <Link href="/cards" className="link font-semibold">All {m?.counts.cards.toLocaleString() ?? ""} cards in the database →</Link>
+              {SITE.sealedOnly ? <Link href="/sealed" className="link font-semibold">All {m?.counts.sealed ?? ""} sealed products →</Link> : <Link href="/cards" className="link font-semibold">All {m?.counts.cards.toLocaleString() ?? ""} cards in the database →</Link>}
             </p>
           </div>
         </div>
@@ -174,7 +180,7 @@ export default function Home() {
 
       {/* Most popular first, straight under the hero and the game tiles (owner, 2026-11-20). */}
       {popularItems.length > 0 && (
-        <Section className="sd" title={`Most popular ${SITE.gameShort} prices`} href="/cards" sub="What shoppers open and buy most right now, each with every store's price." linkLabel="All cards">
+        <Section className="sd" title={`Most popular ${SITE.gameShort} prices`} href={SITE.sealedOnly ? "/sealed" : "/cards"} sub="What shoppers open and buy most right now, each with every store's price." linkLabel={SITE.sealedOnly ? "All sealed" : "All cards"}>
           <TileGrid items={popularItems} rail />
         </Section>
       )}

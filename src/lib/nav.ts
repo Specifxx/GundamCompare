@@ -36,9 +36,10 @@ export function navGroups(o: NavOptions = {}): NavGroup[] {
   const prices: NavLink[] = [
     ...(o.sale ? [o.sale] : []),
     ...(SITE.lines ?? []).map((l) => ({ href: `/games/${l.slug}`, label: l.short })),
-    { href: "/cards", label: "Card prices" },
-    { href: "/sets", label: "Set price guides" },
-    { href: "/sealed", label: "Sealed products" },
+    // Sealed only (SITE.sealedOnly, 2026-12-18): no card list; the product types and sets lead, as on YGO Compare.
+    ...(SITE.sealedOnly
+      ? [{ href: "/sealed", label: "Sealed products" }, { href: "/sealed/booster-box", label: "Booster boxes" }, { href: "/sets", label: "Sets" }]
+      : [{ href: "/cards", label: "Card prices" }, { href: "/sets", label: "Set price guides" }, { href: "/sealed", label: "Sealed products" }]),
     ...(SITE.kits ? [{ href: "/kits", label: `${SITE.kits.label} kits` }] : []),
     { href: "/preorders", label: "Pre-orders" },
     { href: "/tools/deal-finder", label: "Today's deals" },
@@ -54,7 +55,7 @@ export function navGroups(o: NavOptions = {}): NavGroup[] {
   ];
   if (o.shop) {
     // The game's own dimensions come first (owner, 2026-11-09), so the flat list keeps only what they do not cover.
-    const covered = new Set(["/cards", "/sets", "/sealed", "/kits"]);
+    const covered = new Set(["/cards", "/sets", "/sealed", "/sealed/booster-box", "/kits"]);
     const rest = prices.filter((l) => !covered.has(l.href));
     return [...o.shop, { title: "Deals & stock", links: rest.filter(ready) }, { title: "Free tools", links: tools.filter(ready) }, { title: "Guides & news", links: guides.filter(ready) }];
   }
@@ -70,7 +71,7 @@ export function phoneNav(o: NavOptions = {}): NavLink[] {
   const ready = readyFor(o);
   return [
     ...(SITE.lines ?? []).map((l) => ({ href: `/games/${l.slug}`, label: l.short })),
-    { href: "/cards", label: "Cards" },
+    ...(SITE.sealedOnly ? [] : [{ href: "/cards", label: "Cards" }]),
     { href: "/sets", label: "Sets" },
     { href: "/sealed", label: "Sealed" },
     ...(SITE.kits ? [{ href: "/kits", label: SITE.kits.label }] : []),

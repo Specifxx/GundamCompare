@@ -14,7 +14,7 @@ export const post: Post = {
 <h2>Which cards get faked</h2>
 <p>The expensive ones. This is today's top ten by TCGplayer market price, rebuilt every morning. A listing for any of these at a fraction of the Market figure is a fake until the card proves otherwise.</p>
 {{topall:10}}
-<p>The longer list is on <a href="/blog/most-expensive-gundam-card-game-cards">the most expensive Gundam Card Game cards</a>; counterfeiters also target the LR+ and LR++ parallels, which our <a href="/blog/gundam-card-game-rarities-explained">rarities guide</a> explains.</p>
+<p>Counterfeiters also target the LR+ and LR++ parallels, which our <a href="/blog/gundam-card-game-rarities-explained">rarities guide</a> explains.</p>
 
 <h2>1. The card number and rarity must exist</h2>
 <p>Every card carries a number in the form <b>GD01-001</b> (set code, then the card's number in the set) with its rarity beside it. The number tells you the exact printing, and this site lists every printing with its rarity. Search the card's name, open the result with the matching number, and compare: if the number is not in that set, or the rarity on the card was never printed with that number (an "LR" of a card that only exists as R, say), the card is not real. Counterfeit sets are full of parallels that were never printed.</p>

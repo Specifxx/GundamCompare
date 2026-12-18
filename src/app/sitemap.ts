@@ -28,7 +28,9 @@ const PROSE_PAGES = new Set(["/about", "/methodology", "/list-your-store", "/adv
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await ensureLiveData();
   const at = meta()?.updatedAt ? new Date(meta()!.updatedAt) : new Date();
-  const fixed = ["", "/cards", "/sets", "/sealed", "/movers", "/hot-100", "/price-report", "/black-friday", "/cyber-monday", ...withoutOffSeasonSales(["/boxing-day", "/january-sales"], new Date().toISOString().slice(0, 10)), "/embed", "/tools", "/daily", "/tools/deal-finder", "/tools/is-this-a-good-price", "/tools/rising", "/tools/demand", "/tools/best-basket", "/tools/trade", "/tools/selling-fees", "/preorders", "/blog", "/about", "/methodology", "/stores", "/how-we-pick-stores", "/list-your-store", "/advertise", ...(creatorsOn() ? ["/creators"] : [])];
+  // Sealed only (SITE.sealedOnly, 2026-12-18): no /cards (the search page, noindex), no card hubs, no card tools.
+  const RETIRED = SITE.sealedOnly ? new Set(["/cards", "/tools/rising", "/tools/demand", "/tools/best-basket", "/tools/trade"]) : new Set<string>();
+  const fixed = ["", "/cards", "/sets", "/sealed", "/movers", "/hot-100", "/price-report", "/black-friday", "/cyber-monday", ...withoutOffSeasonSales(["/boxing-day", "/january-sales"], new Date().toISOString().slice(0, 10)), "/embed", "/tools", "/daily", "/tools/deal-finder", "/tools/is-this-a-good-price", "/tools/rising", "/tools/demand", "/tools/best-basket", "/tools/trade", "/tools/selling-fees", "/preorders", "/blog", "/about", "/methodology", "/stores", "/how-we-pick-stores", "/list-your-store", "/advertise", ...(creatorsOn() ? ["/creators"] : [])].filter((p) => !RETIRED.has(p));
   return [
     ...fixed.map((p) => ({ url: `${SITE_URL}${p}`, ...(PROSE_PAGES.has(p) ? {} : { lastModified: at }), changeFrequency: "daily" as const, priority: p === "" ? 1 : 0.8 })),
     ...preorderSetList().map((s) => ({ url: `${SITE_URL}${preorderPath(s)}`, lastModified: at, changeFrequency: "daily" as const, priority: 0.8 })),

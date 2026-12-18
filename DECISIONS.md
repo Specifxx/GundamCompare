@@ -3493,3 +3493,31 @@ checkout would refuse never gets a checkout button: their plan reads "Your curre
 (an in-place Stripe update through the same route, never a second subscription), anything else opens billing. A pass holder,
 whom checkout accepts, keeps the ordinary buttons and the price-rise note; nobody already paying sees that note. Passes a member
 cannot buy show as prices only. `tests/premium-member-plans.test.ts`; RiftCompare DECISIONS.md, 2026-12-17.
+
+## 2026-12-18 — Sealed only, the Dex / MTG Compare way (owner: "switch lorcana compare, gundam compare to the dex/mtg engine")
+
+**Owner, 18 Dec:** "can we also switch lorcana compare, gundam compare to the dex/mtg engine pls - and see how it performs".
+This site has had the Dex / MTG Compare engine's look since 2026-11-04; what it still did differently from DexCompare and MTG
+Compare was single cards. It stops, as YGO Compare did on 2026-11-06 (YGO's DECISIONS.md) and BandaiCompare on 2026-11-08.
+
+**Why.** In the 28 days to 17 Dec (`data/demand.json`, Vercel `buy_click`), 3 of about 104 buy clicks were on card pages; kits
+took 57 and sealed 44. Card pages and card hubs were most of the page views, and the November core update had already taken
+their Google traffic: thin card pages are the type it removed here. ~91% of the network's TCGplayer commission comes from
+sealed pages.
+
+**What.**
+- `SITE.sealedOnly`: the import drops every card after slugs are settled (a sealed product's slug never changes) and writes each
+  card to `data/public/culled.json`, so `/card/<card>` 301s (Next's 308) to its set, or `/sealed` (an entry of "") when the set
+  has no sealed product. No card URL 404s. Gunpla kits (`SITE.kits`) are untouched.
+- A set page is the set's booster boxes and sealed ("<set> Booster Box & Sealed Prices"); a set with no sealed product 301s to
+  `/sealed`. The home page leads with "Gundam Booster Box Prices".
+- `/cards` stays, as the search results page (the WebSite SearchAction, the sister sites' search links and the search box land
+  there), searching sealed and kits, `noindex, follow`. The card hubs (`/cards/<facet>/…`, `/cards/rarity/…`), the four card
+  tools and the nine guides that were card price tables 301 from `next.config.js` (`RETIRED`, 16 rules).
+- Nav, footer, sitemap, llms.txt, the Price Duel and the search box speak of sealed and kits only.
+- Kept as they were: Premium, the takeover pop-up, EPN campaign 5339155912 with `gundam` customids, TCGplayer through Impact,
+  Amazon, the ad rules, the daily `[deploy]` price release and live data. eBay: the card pass simply has no cards; kits keep 450.
+
+**Measure** (read 7 and 14 days after the first release with this code): buy clicks and page views from `data/demand.json`
+against the 28 days to 17 Dec (104 buy clicks: kits 57, sealed 44, cards 3), the network earnings dashboard's Gundam line, and
+Search Console clicks.

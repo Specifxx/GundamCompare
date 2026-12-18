@@ -72,6 +72,10 @@ export const SITE: SiteConfig = {
   // The low-traction cull (owner, 2026-11-07): cards under $1 leave the catalogue once their set is
   // 120 days old; any card page Search Console shows people finding stays. ~890 of ~2,200 cards.
   catalogMinCardCents: 100,
+  // Sealed first, the Dex / MTG Compare way (owner, 2026-12-18: "switch lorcana compare, gundam compare to the dex/mtg
+  // engine"): no single-card pages (3 of 104 buy clicks in the 28 days to 17 Dec were cards), boxes, cases, decks and
+  // Gunpla kits only. Every old card URL 301s to its set (DECISIONS.md 2026-12-18).
+  sealedOnly: true,
   numberStyle: "code",
   // Crawlable hubs by card attribute (/cards/<facet>/<slug>), 2026-11-01.
   cardHubs: [
