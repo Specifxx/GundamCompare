@@ -1,6 +1,7 @@
 // Guide thumbnails show real products and cards (owner, 2026-12-17: "thumbnails should feature actual products and characters"):
 // up to three TCGplayer product photos per post, hotlinked (images are TCGplayer's own, never copied). Ids are TCGplayer product ids
-// from the catalogue. A post with no entry keeps its drawn cover (public/blog).
+// from the catalogue. EVERY post needs photos (owner, 2026-12-18: "all the guides we output have an image thumbnail of an actual
+// product or card"); tests/blog-photos.test.ts fails a post without. The first photo is also the post's link preview (og:image).
 export const BLOG_PHOTOS: Record<string, number[]> = {
   "gundam-card-game-ban-list": [713274, 707601, 675727],
   "gundam-card-game-black-friday-2026": [735345, 735347, 710628],
@@ -15,6 +16,20 @@ export const BLOG_PHOTOS: Record<string, number[]> = {
   "where-to-buy-gundam-card-game-cheapest": [735345, 735347, 713274],
 };
 
+// Gunpla posts: TCGplayer lists no kits, so the kits' own store photos from data/public/kits.json (hotlinked, as the kit pages do).
+export const BLOG_KIT_PHOTOS: Record<string, string[]> = {
+  "gunpla-grades-explained-hg-rg-mg-pg-prices": [
+    "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78-2-gundam-revive-00_1.jpg?v=1737663235",
+    "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-rx-78-2-gundam-ver-3-0-00_1.jpg?v=1737662037",
+    "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/pg-rx-78-2-gundam-00.jpg?v=1737659638",
+  ],
+};
+
 export function blogPhotoUrls(slug: string): string[] {
-  return (BLOG_PHOTOS[slug] ?? []).map((id) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`);
+  return [...(BLOG_PHOTOS[slug] ?? []).map((id) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_in_1000x1000.jpg`), ...(BLOG_KIT_PHOTOS[slug] ?? [])].slice(0, 3);
+}
+
+/** The post's link preview: its first real product photo, never a drawn cover. */
+export function blogOgPhoto(slug: string): string | undefined {
+  return blogPhotoUrls(slug)[0];
 }
