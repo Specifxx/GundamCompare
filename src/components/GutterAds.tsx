@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 // The side rails (owner, 2026-12-06: "two TCGplayer cards on the left and two on the right of the page, in the empty side space,
 // blending into the background, the Ad label in extremely small fine print"). Two of the import's own TCGplayer tiles on the left and
 // two on the right of a wide window (lib/card-ads.ts: no request, no eBay call). Gundam is a light-ad site: TCGplayer only.
@@ -23,7 +24,7 @@ export const GUTTER_TILES = 10;
 export const PER_SIDE = 5;
 
 /** ON since 2026-12-06 (owner Bill: the two-and-two side rails on the empty wide-screen sides). Off again only by the owner's word. */
-export const GUTTER_ADS_ON = true;
+export const GUTTER_ADS_ON = (true) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function GutterAds(props: { ads: CardAds; search: { tcgplayerUrl: string } }) {
   if (!GUTTER_ADS_ON) return null;

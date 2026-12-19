@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 // The phone TCGplayer strip (owner, 2026-12-08: "TCGplayer earnings have dropped and I think it's because the ads aren't showing on
 // mobile phone"). The side rails (GutterAds) need GUTTER_MIN px, so phones, tablets and small laptops saw no TCGplayer ad block at
 // all once the in-page banners and the dock went off on 2026-12-03. Under GUTTER_MIN the InlineAds mount points (below the page's
@@ -21,7 +22,7 @@ import { tcgAdPrice, TCG_FX_NOTE } from "@/lib/ad-price";
 import { useMarket } from "./ClientPrefs";
 import { CORE_QUIET } from "@/lib/core-quiet";
 
-export const PHONE_TCG_ON = true;
+export const PHONE_TCG_ON = (true) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 export const PHONE_TCG_MAX = 8;
 /** = GutterAds GUTTER_MIN: the strip hands over to the rails at exactly their width (tests/phone-tcg-ads.test.ts). */
 export const PHONE_TCG_UNTIL = 1900;
@@ -104,7 +105,7 @@ export function PhoneTcgAds({ page, allUrl }: { page: string; allUrl?: string })
 //   • Not a pop-up, not fixed, no prompt, TCGplayer only. Known on the server (the layout's tiles), so the server HTML holds an empty box
 //     of its exact height, hidden from md up by CSS (CLS 0, no content: no SEO change). Never in the app (.capacitor-native).
 /** Off while the core update rolls out (lib/core-quiet.ts); phones get the below-content strip back meanwhile. */
-export const PHONE_TOP_ON = !CORE_QUIET;
+export const PHONE_TOP_ON = (!CORE_QUIET) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 /** The strip's height: padding 16 + head 20 + gap 6 + row 74. */
 export const PHONE_TOP_H = 116;
 

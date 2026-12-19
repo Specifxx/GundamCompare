@@ -1,4 +1,5 @@
 "use client";
+import { POPUPS_ON } from "@/lib/traffic-gate";
 // Gundam Compare's takeover pop-up (owner, 2026-12-16: "apply the optimal recommendation to all our other sites too", "All sites
 // should have popups"; this site has TCGplayer and eBay). The rules are lib/takeover-kit.ts, shared with the other sites. Each
 // browser gets TCGplayer or eBay, 50/50, kept.
@@ -19,7 +20,7 @@ import type { KitStore } from "@/lib/takeover-kit";
 import { SITE } from "@/site.config";
 import { casesFirst } from "@/lib/sealed-tier";
 
-export const SITE_TAKEOVER_ON = true;
+export const SITE_TAKEOVER_ON = (true) && POPUPS_ON; // traffic gate (owner, 19 Dec 2026)
 
 type EbayMarket = "US" | "UK" | "AU" | "CA";
 const ebayMarketOf = (m: Market): EbayMarket => (m === "UK" || m === "AU" || m === "CA" ? m : "US");
