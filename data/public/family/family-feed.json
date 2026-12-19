@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-18T22:07:14.172Z",
+ "generatedAt": "2026-12-19T21:25:50.249Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -33,9 +33,9 @@
    "currency": "USD",
    "store": "Double Infinity Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 13909,
+   "refCents": 13823,
    "refLabel": "TCGplayer market price",
-   "savingPct": 14
+   "savingPct": 13
   },
   {
    "kind": "preorder",
@@ -304,20 +304,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MG 1/100 Unicorn Gundam",
-   "url": "https://www.gundamcompare.com/kit/mg-1-100-unicorn-gundam",
-   "cents": 4790,
-   "currency": "GBP",
-   "store": "Red Sun Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-rx-0-unicorn-gundam-00.jpg?v=1737659864",
-   "refCents": 6295,
-   "refLabel": "median store price",
-   "savingPct": 24
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
    "title": "HG 1/144 Bocata's Gelgoog (GQ)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-bokatas-gelgoog-gq",
    "cents": 1699,
@@ -339,6 +325,20 @@
    "store": "Red Sun Collectables",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/sd-gundam-ex-standard-rx-78-2-gundam-00.jpg?v=1737663884",
    "refCents": 695,
+   "refLabel": "median store price",
+   "savingPct": 21
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "MG 1/100 Unicorn Gundam",
+   "url": "https://www.gundamcompare.com/kit/mg-1-100-unicorn-gundam",
+   "cents": 4790,
+   "currency": "GBP",
+   "store": "Red Sun Collectables",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-rx-0-unicorn-gundam-00.jpg?v=1737659864",
+   "refCents": 6095,
    "refLabel": "median store price",
    "savingPct": 21
   },
