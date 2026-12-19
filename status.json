@@ -1,0 +1,73 @@
+{
+ "v": 1,
+ "site": "www.gundamcompare.com",
+ "at": "2026-12-19T19:16:30.434Z",
+ "overall": "warn",
+ "checks": [
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Live prices age",
+   "status": "ok",
+   "detail": "live prices 21h old (daily release)"
+  },
+  {
+   "name": "A card page",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Best Basket shipping",
+   "status": "ok",
+   "detail": "323 of 392 stores measured, 21h old"
+  },
+  {
+   "name": "Daily price import",
+   "status": "ok",
+   "detail": "21.3h old"
+  },
+  {
+   "name": "Store imports",
+   "status": "warn",
+   "detail": "frenlybricks: 0 matched; eternalmagic: 0 matched; hobbykitz: 0 matched; spindown: 0 matched; elementalarcade: 0 matched; teamcardtitan: 0 matched; steelcitygames: 0 matched; 203collectibles: 0 matched; thefinalbosscollectables: 0 matched; tcg: 0 matched; generalgames: 0 matched; bentogaming: 0 matched; 3mana: 0 matched; cartessportivesrivesud: 0 matched; empiretradings: 0 matched; bananagames: 0 matched; itsgametime: 0 matched; hpwcards: 0 matched; hobbiesville: 0 matched; kingdomtitans: 0 matched; kunaigames: 0 matched; kadoone: 0 matched; hobbysag: 0 matched; negativezonecomics: 0 matched; northernwartable: 0 matched; newrealmgames: 0 matched; paradoxtcg: 0 matched; pandahobby: 0 matched; realmhoppers: 0 matched; mypops: 0 matched; npcollectibles: 0 matched; npcollectibles2: 0 matched; silvergoblin: 0 matched; thecgrealm: 0 matched; lmshandel: 0 matched; zillerstore: 0 matched; untouchables: 0 matched; boostrclub: 0 matched; defconduezero: 0 matched; deichcards: 0 matched; isengard: 0 matched; kazuma: 0 matched; lakecards: 0 matched; manamarket: 0 matched; ninpostore: 0 matched; poneglyphcards: 0 matched; ronintcg: 0 matched; sgames: 0 matched; spellnexus: 0 matched; tcgotakuyaes: 0 matched; tcgviert: 0 matched; versusgamecenter: 0 matched; pikkuplay: 0 matched; archerongames: 0 matched; gameacademia: 0 matched; shopponistore: 0 matched; collectorclash: 0 matched; goblingaming: https://www.goblingaming.co.uk/collections/gundam-tcg/products.json?limit=250&page=1&country=GB: HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><me; hodgestradingcards: https://hodgestradingcards.com/collections/gundam-card-game-starter-decks/products.json?limit=250&page=1&country=GB: HTTP 401 ; stylecreep: 0 matched; comicsandbeyond: 0 matched; allaccesscardshop: 0 matched; kaiofcards: 0 matched; ultrararecards: 0 matched; 1uprm: https://1uprm.com/collections/bandai-gundam-card-game/products.json?limit=250&page=1&country=ES: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON; cardboardanddie: 0 matched; bardsandcards: 0 matched; cardfathertcg: 0 matched; fabricatorsforge: 0 matched; darkstonecomics: 0 matched; gatorscardden: 0 matched; grognardgames: 0 matched; pcatoys: 0 matched; punkouter: 0 matched; sweetsandgeeks: 0 matched; thelostzonellc: 0 matched; retrogamingofdenver: 0 matched; triadgroup: 0 matched; tier1games: 0 matched; superanimestore: 0 matched; vegas: 0 matched; cashcardsunlimited: 0 matched; charmcitycollectibles: 0 matched; creatorpultgames: 0 matched; dinoscardsandcollectibles: 0 matched; dkscards: 0 matched; escollectible: 0 matched; gamersngeeks: 0 matched; gglehi: 0 matched; guubuu: 0 matched; hastygoblingames: 0 matched; mindgamesandmagic: 0 matched; minmaxgames: 0 matched; phillytcg: 0 matched; progressccg: 0 matched; spacecoast: 0 matched; stevensongames: 0 matched; pullbighits: 0 matched; swordsandspoons: 0 matched; zenithgg: 0 matched"
+  },
+  {
+   "name": "eBay budget",
+   "status": "ok",
+   "detail": "399/1150 calls on 2026-12-18, 138 eligible"
+  },
+  {
+   "name": "Family feed",
+   "status": "ok",
+   "detail": "27 items, 21.2h old; 9 sister feeds (rift, op, dex, mtg, lorcana, ygo, cyberpunk, bandai, sealed)"
+  },
+  {
+   "name": "Amazon ASIN finder",
+   "status": "ok",
+   "detail": "AU: ok, 555 ASINs, 21h ago; CA: ok, 0 ASINs, 21h ago; EU: ok, 0 ASINs, 21h ago; UK: ok, 0 ASINs, 21h ago; US: ok, 684 ASINs, 21h ago"
+  },
+  {
+   "name": "Fetch TCG row",
+   "status": "warn",
+   "detail": "none of 0 common cards shows a Fetch TCG row: FETCH_TCG_API_KEY missing in Vercel, the feed not read at the last build, or no stock at Fetch"
+  },
+  {
+   "name": "Model kit import",
+   "status": "ok",
+   "detail": "2493 kits from 46 stores, 21.2h old"
+  },
+  {
+   "name": "Model kit eBay rows",
+   "status": "ok",
+   "detail": "308 of 2493 kits show an eBay row (1345 searched)"
+  },
+  {
+   "name": "Kit delivery quotes",
+   "status": "ok",
+   "detail": "39 of 44 Shopify kit shops quoted, newest 7 days old"
+  }
+ ]
+}
