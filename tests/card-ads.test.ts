@@ -96,7 +96,7 @@ test("Amazon's row only for products Amazon carries (owner, 2026-11-12)", async 
 
 test("the side rails (owner, 2026-12-06): TCGplayer only, three either side from 1900px, browser-only, never narrowing the page", async () => {
   const { GUTTER_MIN, GUTTER_ADS_ON, splitSides, PER_SIDE } = await import("@/components/GutterAds");
-  assert.equal(GUTTER_ADS_ON, true);
+  assert.equal(GUTTER_ADS_ON, (await import("../src/lib/traffic-gate")).ADS_ON);
   assert.equal(PER_SIDE, 5);
   assert.deepEqual(splitSides([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]), { left: [1, 3, 5, 7, 9], right: [2, 4, 6, 8, 10] }, "most popular at the top of both sides (owner, 2026-12-08)");
   assert.equal(GUTTER_MIN, 1900);

@@ -1,4 +1,5 @@
 "use client";
+import { ADS_ON } from "@/lib/traffic-gate";
 // The ONE ad block of a page (owner, 2026-11-13: "one bigger, subtler horizontal ad … inside the page content … native", in place of
 // the side rails and the old strips): a full-column-width card of up to six larger tiles, eBay and TCGplayer taking turns (eBay
 // first), scrolling sideways where the column is narrow. The tiles are the import's own eBay results and TCGplayer prices
@@ -32,7 +33,7 @@ export interface InlineSearch {
 }
 
 /** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const INLINE_ADS_ON = false;
+export const INLINE_ADS_ON = (false) && ADS_ON; // traffic gate (owner, 19 Dec 2026)
 
 export function InlineAds(props: { ads?: CardAds; search?: InlineSearch; kit?: KitAdTile[]; page: string }) {
   // Off on every width since 2026-12-03; under the rails' width the phone TCGplayer strip takes its place (owner, 2026-12-08).
