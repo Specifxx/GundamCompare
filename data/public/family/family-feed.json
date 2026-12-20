@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-19T21:25:50.249Z",
+ "generatedAt": "2026-12-20T21:44:31.653Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -33,7 +33,7 @@
    "currency": "USD",
    "store": "Double Infinity Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 13823,
+   "refCents": 13747,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
   },
