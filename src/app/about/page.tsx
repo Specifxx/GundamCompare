@@ -9,15 +9,15 @@ export const metadata: Metadata = { title: `About ${SITE.name}`, description: `W
 export default function About() {
   return (
     <StaticPage title={`About ${SITE.name}`}>
-      <p>{SITE.name} is a free price comparison site for {SITE.game}. Every day it collects the price of every {SITE.gameShort} card and sealed product from TCGplayer, eBay and {SITE.stores.length} online game stores in the US, UK, Canada, Australia and Europe, and puts them side by side, cheapest first.</p>
+      <p>{SITE.name} is a free price comparison site for {SITE.game}. Every day it collects the price of every {SITE.gameShort} booster box, case, starter deck and pack, and of Gunpla model kits, from TCGplayer, eBay and {SITE.stores.length} online game stores in the US, UK, Canada, Australia and Europe, and puts them side by side, cheapest first.</p>
       <h2>Who runs it</h2>
       <p>
         {SITE.name} is run by its two co-founders, Bill and George. It started as the tool we wanted ourselves: Gunpla shops price the same kit very differently, and checking a dozen of them before buying one HG takes longer than
         building it. Nobody else owns or funds the site, and no shop, distributor or Bandai pays to appear or to rank higher.
       </p>
       <p>
-        AI tools help us write the code and the guides. The prices are never typed in by anyone: a program reads each shop&apos;s own listing every day, matches a kit only by the barcode (JAN) printed on its box and a card only by its number and
-        name, and drops anything it can&apos;t match for certain.
+        AI tools help us write the code and the guides. The prices are never typed in by anyone: a program reads each shop&apos;s own listing every day, matches a kit only by the barcode (JAN) printed on its box and a booster box or deck only by its set code and product
+        type, and drops anything it can&apos;t match for certain.
       </p>
       <h2>What it costs to run</h2>
       <p>
