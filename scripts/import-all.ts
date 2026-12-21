@@ -29,7 +29,7 @@ import {
   useSetEditions,
   type EbayState,
 } from "@/lib/import/ebay";
-import { ebayReferenceUsd, ebayTrusted, tcgplayerOfferCents } from "@/lib/import/sanity";
+import { dropMirrorRows, ebayReferenceUsd, ebayTrusted, tcgplayerOfferCents } from "@/lib/import/sanity";
 import { appendPoint, dayNumber, pctChange, readSetHistory, writeSetHistory } from "@/lib/import/history";
 import { readSetLows, recordLows, storeLowsByMarket, writeSetLows } from "@/lib/import/store-lows";
 import { fetchJson } from "@/lib/import/http";
@@ -88,6 +88,7 @@ async function main() {
   const idx = buildIndex(products, sets, SITE.numberStyle, { rarityMustAgree: SITE.rarityMustAgree, rarityAliases: SITE.rarityAliases, setEditions: SITE.setEditions });
   useSetEditions(sets);
   const storeOffers = new Map<number, Offer[]>();
+  const storeName = new Map(SITE.stores.map((s) => [s.key, s.name] as const));
   const storeStatus: Record<string, StoreStatus> = {};
   const addOffer = (id: number, o: Offer) => {
     if (!storeOffers.has(id)) storeOffers.set(id, []);
@@ -252,7 +253,7 @@ async function main() {
   let offerCount = 0;
   for (const p of products) {
     const t = tcg[p.id] ?? {};
-    const offers: Offer[] = [...(storeOffers.get(p.id) ?? [])];
+    const offers: Offer[] = dropMirrorRows(storeOffers.get(p.id) ?? [], (k) => storeName.get(k));
     const ref = refUsd.get(p.id);
     const ebayRef = ebayReferenceUsd(ref, offers.filter((o) => o.inStock).map((o) => o.cents / (fx[o.currency] ?? 1)));
     for (const [market, e] of Object.entries(ebayState[p.id] ?? {}) as [Market, { at: string; offer: Offer | null }][]) {
