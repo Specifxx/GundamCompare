@@ -1,3 +1,5 @@
+import type { Offer } from "@/lib/site-types";
+
 // Price sanity for the rows the import builds itself (TCGplayer and eBay).
 // Store rows are checked as they match (scripts/import-all.ts, step 1); these
 // two were trusted as they came, and showed a US$1.00 TCGplayer "low" on a
@@ -26,4 +28,27 @@ export function ebayReferenceUsd(ref: number | null | undefined, storeUsd: numbe
  *  four times it (the store rule): outside that it is another product. */
 export function ebayTrusted(usd: number, reference: number | null): boolean {
   return reference != null && usd >= reference * 0.25 && usd <= reference * 4;
+}
+
+/**
+ * One shop on two domains (Gamers Guild AZ is both gamersguildaz.com and gamersguildusa.com, the same listing and
+ * variant on each) is one shop: counted twice, it doubled its weight in the in-stock count and the median, and the
+ * Stardust Trails box showed it twice (Reddit feedback check, 2026-12-21). Rows of stores with the same name in the
+ * same market and the same product link keep only the first (the in-stock or cheaper one when they differ).
+ */
+export function dropMirrorRows(offers: Offer[], nameOf: (source: string) => string | undefined): Offer[] {
+  const best = new Map<string, Offer>();
+  const keep: Offer[] = [];
+  for (const o of offers) {
+    const name = nameOf(o.source);
+    if (!name) {
+      keep.push(o);
+      continue;
+    }
+    const k = `${o.market}|${name.toLowerCase()}|${o.url.replace(/^https?:\/\/[^/]+\//, "")}`;
+    const prev = best.get(k);
+    if (!prev) best.set(k, o);
+    else if (Number(o.inStock) > Number(prev.inStock) || (o.inStock === prev.inStock && o.cents < prev.cents)) best.set(k, o);
+  }
+  return [...keep, ...best.values()];
 }
