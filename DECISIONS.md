@@ -3763,3 +3763,10 @@ as before. `tests/ai-reader.test.ts`.
   likeliest wrong listing. What the day is and how the page is made moved to "How to read this" at its end.
 - Titles, headings, descriptions and links are unchanged (Google's freeze to 25 December). `tests/answer-lines.test.ts`. Read about 5
   January: `ai-reads.json` (TCGEmpire, branch `ai-reads`) counts the opens a day.
+
+## 2026-12-22: Guide photos that exist
+
+Five guides (Black Friday, the Blazing Fist pre-orders, the gift guide, six sets in, where to buy) pointed at the Blazing Fist box. TCGplayer
+has no picture of it yet, so its address answers 403: `/blog`, the home page's guides and four link previews showed a broken picture. The
+catalogue already knows (`image: null`). They now show the boxes, decks and the card they write about; the Blazing Fist guide shows the
+two sets it compares with, until TCGplayer has the box (735345). `tests/blog-photos.test.ts` fails on a product without a picture.

@@ -2,18 +2,20 @@
 // up to three TCGplayer product photos per post, hotlinked (images are TCGplayer's own, never copied). Ids are TCGplayer product ids
 // from the catalogue. EVERY post needs photos (owner, 2026-12-18: "all the guides we output have an image thumbnail of an actual
 // product or card"); tests/blog-photos.test.ts fails a post without. The first photo is also the post's link preview (og:image).
+// Pick a product the catalogue has a picture for: TCGplayer lists many pre-orders without one, and its address then answers 403 (22 Dec
+// 2026: five posts showed the missing Blazing Fist box). That guide shows the two sets it compares; put 735345 first once it has a picture.
 export const BLOG_PHOTOS: Record<string, number[]> = {
   "gundam-card-game-ban-list": [713274, 707601, 675727],
-  "gundam-card-game-black-friday-2026": [735345, 735347, 710628],
-  "blazing-fist-gd07-pre-order-prices": [735345, 735347, 735340],
+  "gundam-card-game-black-friday-2026": [710652, 693621, 710628],
+  "blazing-fist-gd07-pre-order-prices": [710652, 693621],
   "gundam-card-game-booster-box-worth-it": [710652, 713274, 707601],
   "freedom-ascension-deck-build-box-vs-booster-box": [693625, 693621],
   "how-to-spot-fake-gundam-card-game-cards": [713274, 707601, 675727],
   "stardust-trails-vs-freedom-ascension-booster-box": [710652, 693621],
-  "gundam-card-game-gift-guide": [710628, 710631, 735345],
+  "gundam-card-game-gift-guide": [710628, 710652, 679506],
   "gundam-card-game-rarities-explained": [713274, 707601, 675727],
-  "gundam-card-game-market-six-sets-in": [735345, 735347, 710652],
-  "where-to-buy-gundam-card-game-cheapest": [735345, 735347, 713274],
+  "gundam-card-game-market-six-sets-in": [710652, 707601, 693621],
+  "where-to-buy-gundam-card-game-cheapest": [710652, 693621, 713274],
 };
 
 // Gunpla posts: TCGplayer lists no kits, so the kits' own store photos from data/public/kits.json (hotlinked, as the kit pages do).
