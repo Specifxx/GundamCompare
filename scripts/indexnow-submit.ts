@@ -1,35 +1,106 @@
-// Pings IndexNow (Bing, Yandex, Seznam…) with the pages that change daily:
-// the hubs, the newest sets and every product in a set from the last 45 days
-// (new cards are the pages most worth getting crawled), plus the guides.
-// At most 1,000 URLs a day. Bing Webmaster Tools also reads the sitemap.
+// Tells IndexNow which pages changed, and only those. Bing takes it, and Copilot, Yahoo and most of DuckDuckGo answer from Bing's index;
+// Google does not. It runs once the day's release is live (scripts/wait-release.sh): a page pinged sooner is read as it was or, when it is
+// new, as a 404. Every page of the sitemap, and every kit page these engines may list though Google may not (lib/robots-meta.ts), is sent
+// once, and again when
+//   - a set, pre-order or type page's first line (lib/answer-lines.ts, lib/type-list.ts) names another price or shop, or is worded anew.
+//     Its day is left out: a line that only grew a day older is no change;
+//   - it is the home page or a list of the day's prices (DAILY), once a day; or a guide, when it is edited;
+//   - a product's cheapest in-stock US store price moved 5% or more (a kit's: in the first market that has it), or the sentence on every
+//     product or kit page is worded anew.
+// At most 1,000 URLs a run: lists, sets and guides first, then products and kits, dearest first. What does not fit stays due. What was sent is
+// data/state/indexnow.json (public: prices and fingerprints only), committed by refresh-prices.yml.
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import type { Catalog } from "@/lib/site-types";
-import { SITE_URL } from "@/lib/site";
+import sitemap from "@/app/sitemap";
+import { kitAnswer, setAnswer } from "@/lib/answer-lines";
+import { partsText } from "@/lib/answer-parts";
+import { meta, products, sets, summaryOf } from "@/lib/data";
+import { sealedHubs, setAnswerInput } from "@/lib/hubs";
+import { gradeHubs, kitBestByMarket, kitListing, kits, scaleHubs } from "@/lib/kits";
 import { posts } from "@/lib/posts";
+import { preorderPath, todayIso } from "@/lib/preorders";
+import { SITE_URL } from "@/lib/site";
+import type { Offer } from "@/lib/site-types";
+import { cheapestUsStore, typeAnswer, typeRows } from "@/lib/type-list";
 
-// The sale pages change with every import and are what people search for in season (2026-11-07, Black Friday push).
-const SEASON_HUBS = ["/black-friday", "/cyber-monday", "/boxing-day", "/january-sales", "/lunar-new-year"];
+export const MOVE_PCT = 5;
+export const MAX_URLS = 1000;
+/** What a page was when it was sent: its price in cents, a fingerprint of its words, or null when it has neither to compare. */
+export type Sent = number | string | null;
+export interface Page { url: string; is: Sent }
+/** `words`: the sentence every product page carries, and every kit page's, as they stood when those pages were sent. */
+export interface IndexNowState { sent: Record<string, Sent>; words?: string; at: string }
+
+export const fingerprint = (text: string): string => createHash("sha1").update(text).digest("hex").slice(0, 8);
+
+/** Pure: is this page news to an engine that was last told of it as `was` (undefined: never)? */
+export function changed(was: Sent | undefined, is: Sent): boolean {
+  if (was === undefined) return true;
+  if (is === null) return false;
+  if (typeof was === "number" && typeof is === "number") return Math.abs(is - was) / was >= MOVE_PCT / 100;
+  return was !== is;
+}
+
+/** Pure: the changed pages to send this run: those with words of their own first, then products, dearest first. */
+export function pick(pages: readonly Page[], sent: Record<string, Sent>): string[] {
+  const weight = (is: Sent) => (typeof is === "string" ? Number.MAX_SAFE_INTEGER : is ?? 0);
+  return pages.filter((p) => changed(sent[p.url], p.is)).sort((a, b) => weight(b.is) - weight(a.is)).slice(0, MAX_URLS).map((p) => p.url);
+}
+
+/** The sentence every product page carries, as its source writes it, and every kit page's, written for one made-up kit: when either reads
+ *  differently, all of them do. */
+export function productWords(): string {
+  const src = fs.readFileSync(path.join(process.cwd(), "src/app/card/[slug]/page.tsx"), "utf8");
+  const offer = { source: "shop", market: "US", currency: "USD", cents: 100, inStock: true } as Offer;
+  const kit = partsText(kitAnswer({ name: "Kit", offers: [offer], day: null, storeName: () => "Shop" }, "US"));
+  return fingerprint(src.match(/<p data-answer=""[\s\S]*?<\/p>/)![0] + kit);
+}
+
+/** The home page and the lists that show each day's prices. A sale page out of season is not in the sitemap, so not sent. */
+const DAILY = ["/", "/sealed", "/sets", "/preorders", "/kits", "/movers", "/hot-100", "/price-report", "/tools/deal-finder", "/black-friday", "/cyber-monday", "/boxing-day", "/january-sales", "/lunar-new-year"];
+
+/** Every page these engines may list, with what to compare it by. */
+export async function pages(): Promise<Page[]> {
+  const today = meta()?.updatedAt?.slice(0, 10) ?? todayIso();
+  const is = new Map<string, Sent>();
+  for (const p of products()) is.set(`/card/${p.slug}`, cheapestUsStore(summaryOf(p.id).best)?.cents ?? null);
+  for (const p of DAILY) is.set(p, today);
+  for (const p of posts()) is.set(`/blog/${p.slug}`, fingerprint(JSON.stringify(p)));
+  for (const h of sealedHubs()) is.set(`/sealed/${h.slug}`, fingerprint(typeAnswer(h, typeRows(h.items, todayIso()), null)));
+  for (const s of sets()) {
+    const words = fingerprint(partsText(setAnswer({ ...setAnswerInput(s), day: null }, "US")));
+    is.set(`/sets/${s.slug}`, words).set(preorderPath(s), words);
+  }
+  for (const k of kits()) is.set(`/kit/${k.slug}`, kitBestByMarket(k.jan)[0]?.cents ?? null);
+  // A grade's or a scale's page is its list of kits: sent again when one joins or leaves.
+  for (const [at, hubs] of [["grade", gradeHubs()], ["scale", scaleHubs()]] as const) for (const h of hubs) is.set(`/kits/${at}/${h.slug}`, fingerprint(h.items.map((k) => k.slug).sort().join()));
+  const open = [...(await sitemap()).map((e) => e.url), ...kits().filter((k) => kitListing(k) !== "nobody").map((k) => `${SITE_URL}/kit/${k.slug}`)];
+  return [...new Set(open)].map((url) => ({ url, is: is.get(new URL(url).pathname) ?? null }));
+}
 
 async function main() {
   const key = process.env.INDEXNOW_KEY;
   if (!key) return console.log("[indexnow] INDEXNOW_KEY not set — skipped");
-  const site = SITE_URL;
-  const cat = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/public/catalog.json"), "utf8")) as Catalog;
-  const now = Date.now();
-  const fresh = new Set(
-    cat.sets.filter((s) => s.upcoming || (s.releasedOn && now - new Date(s.releasedOn).getTime() < 45 * 86_400_000)).map((s) => s.id),
-  );
-  const hubs = ["", "/cards", "/sets", "/sealed", "/movers", "/preorders", "/tools/deal-finder", "/tools/rising", "/blog", ...SEASON_HUBS].map((p) => `${site}${p}`);
-  const recent = cat.sets.filter((s) => s.productCount > 0).slice(0, 6).map((s) => `${site}/sets/${s.slug}`);
-  const guides = posts().map((p) => `${site}/blog/${p.slug}`);
-  const newCards = cat.products.filter((p) => fresh.has(p.setId)).map((p) => `${site}/card/${p.slug}`);
-  const urls = [...new Set([...hubs, ...recent, ...guides, ...newCards])].slice(0, 1000);
+  const file = path.join(process.cwd(), "data/state/indexnow.json");
+  let state: IndexNowState = { sent: {}, at: "" };
+  try { state = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
+  const words = productWords();
+  if (state.words !== words) for (const url of Object.keys(state.sent)) if (/^\/(card|kit)\//.test(new URL(url).pathname)) delete state.sent[url];
+  const all = await pages();
+  const urls = pick(all, state.sent);
+  if (!urls.length) return console.log("[indexnow] no page changed, nothing sent");
   const res = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ host: new URL(site).host, key, keyLocation: `${site}/indexnow-key.txt`, urlList: urls }),
+    body: JSON.stringify({ host: new URL(SITE_URL).host, key, keyLocation: `${SITE_URL}/indexnow-key.txt`, urlList: urls }),
   });
   console.log(`[indexnow] ${res.status} for ${urls.length} URLs`);
+  if (res.status >= 200 && res.status < 300) {
+    const byUrl = new Map(all.map((p) => [p.url, p.is]));
+    for (const u of urls) state.sent[u] = byUrl.get(u) ?? null;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify({ sent: state.sent, words, at: new Date().toISOString() } satisfies IndexNowState));
+  }
 }
-main();
+if (process.argv[1]?.endsWith("indexnow-submit.ts")) main();

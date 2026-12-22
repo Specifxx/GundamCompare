@@ -6,6 +6,7 @@ import { decodeKitOffer, kitsFile, readKitFile, type KitFile } from "./kit-store
 import { dataRoot } from "./live-data";
 import { slugify } from "./slug";
 import { kitAsksIndex, kitIndexable } from "./indexing";
+import type { Listing } from "./robots-meta";
 import { searchFound } from "./search-demand";
 import fs from "node:fs";
 import path from "node:path";
@@ -71,6 +72,10 @@ export function kitLowsOf(jan: string): Record<string, Series> {
  *  included, or an eBay row. */
 export const kitIsIndexable = (k: Pick<Kit, "jan" | "slug">) =>
   kitAsksIndex(kitIndexable(kitOffers(k.jan), kitEbayOffers(k.jan).length), kitInStockStores(k.jan), searchFound(`/kit/${k.slug}`));
+
+/** Which engines a kit's page asks to list it (lib/robots-meta.ts): Google only by the rule above, the others whenever a shop prices it. */
+export const kitListing = (k: Pick<Kit, "jan" | "slug">): Listing =>
+  kitIsIndexable(k) ? "everyone" : kitIndexable(kitOffers(k.jan), kitEbayOffers(k.jan).length) ? "not-google" : "nobody";
 
 /** The cheapest in-stock offer in one market. */
 export function kitBest(jan: string, market: Market): Offer | null {
