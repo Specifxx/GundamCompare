@@ -30,7 +30,8 @@ import {
   useSetEditions,
   type EbayState,
 } from "@/lib/import/ebay";
-import { dropMirrorRows, ebayReferenceUsd, ebayTrusted, tcgplayerOfferCents } from "@/lib/import/sanity";
+import { displayUnits, dropMirrorRows, ebayReferenceUsd, ebayTrusted, pricedAsOneUnit, tcgplayerOfferCents } from "@/lib/import/sanity";
+import { cardNames, strayListing } from "@/lib/import/stray";
 import { appendPoint, dayNumber, pctChange, readSetHistory, writeSetHistory } from "@/lib/import/history";
 import { readSetLows, recordLows, storeLowsByMarket, writeSetLows } from "@/lib/import/store-lows";
 import { fetchJson } from "@/lib/import/http";
@@ -73,7 +74,7 @@ async function main() {
 
   // 1. Catalogue + TCGplayer
   console.log(`[tcgcsv] category ${SITE.tcgcsvCategoryId}`);
-  const { sets, products, tcg, culled } = await loadTcgcsv(now, SITE.catalogMinCardCents ? readDemandSlugs() : new Set());
+  const { sets, products, tcg, culled, cardNames: names } = await loadTcgcsv(now, SITE.catalogMinCardCents ? readDemandSlugs() : new Set());
   console.log(`[tcgcsv] ${sets.length} sets, ${products.length} products`);
   // Before release TCGplayer carries placeholder listings ($9,999 boxes) with
   // no market price. For upcoming sets, only a real market price counts.
@@ -88,6 +89,8 @@ async function main() {
   // 2. Stores
   const idx = buildIndex(products, sets, SITE.numberStyle, { rarityMustAgree: SITE.rarityMustAgree, rarityAliases: SITE.rarityAliases, setEditions: SITE.setEditions });
   useSetEditions(sets);
+  const cards = cardNames(names, SITE.game, sets.map((s) => s.name));
+  const units = displayUnits(products);
   const storeOffers = new Map<number, Offer[]>();
   const storeName = new Map(SITE.stores.map((s) => [s.key, s.name] as const));
   const storeStatus: Record<string, StoreStatus> = {};
@@ -106,6 +109,7 @@ async function main() {
           throw new Error(`store charges ${cur}, but is configured for ${store.market} (${CURRENCY[store.market]}) — fix its market in src/content/stores.ts`);
         const items = await fetchStore(store);
         let matched = 0;
+        let strays = 0;
         // Several listings can match one product (NM / foil / pre-order rows):
         // keep the cheapest in-stock one per printing.
         const best = new Map<string, Offer>();
@@ -115,6 +119,11 @@ async function main() {
           const sealed = looksSealed(it.title, it.productType, SITE.numberStyle);
           const m = sealed ? matchSealed(it.title, idx) : matchCard(it.title, idx, `${it.productType} | ${it.tags.join(" | ")}`);
           if (!m) continue;
+          // The product's name on something else: one of its cards, its sleeves, one pack on the box's page (stray.ts).
+          if (m.product.kind === "sealed" && strayListing(it.title, it.variantTitle, m.product.name, cards)) {
+            strays++;
+            continue;
+          }
           matched++;
           // Price sanity: a store price under a quarter or over four times the
           // TCGplayer reference is far likelier a bad match (or a damaged /
@@ -122,6 +131,12 @@ async function main() {
           const ref = referenceCents(tcg[m.product.id]);
           const usd = it.cents / (fx[CURRENCY[store.market]] ?? 1);
           if (ref != null && ref >= 300 && (usd < ref * 0.25 || usd > ref * 4)) continue;
+          // A "Starter Deck Display" at the price of one deck is one deck.
+          const decks = units.get(m.product.id);
+          if (decks && pricedAsOneUnit(usd, ref, decks.map((id) => referenceCents(tcg[id])))) {
+            strays++;
+            continue;
+          }
           const offer: Offer = {
             source: store.key,
             market: store.market,
@@ -140,7 +155,7 @@ async function main() {
         }
         for (const [k, o] of best) addOffer(Number(k.split("|")[0]), o);
         storeStatus[store.key] = { ok: true, products: items.length, matched, at: now.toISOString() };
-        console.log(`[store] ${store.key}: ${items.length} listings, ${matched} matched, ${best.size} offers`);
+        console.log(`[store] ${store.key}: ${items.length} listings, ${matched} matched, ${best.size} offers${strays ? `, ${strays} left out (another item under a product's name)` : ""}`);
       } catch (e) {
         const msg = (e as Error).message.slice(0, 300);
         console.warn(`[store] ${store.key} FAILED: ${msg}`);

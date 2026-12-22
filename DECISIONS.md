@@ -3838,3 +3838,19 @@ The rule is TCG Prices' and YGO Compare's (#398), `lib/stock-words.ts`: stores t
 - "Is it worth it?" counted a shop whose pre-orders have closed as taking them (Blazing Fist's booster box said "14 stores are taking pre-orders"; 8 are). A closed pre-order is sold out (`openness`, `lib/buyer-read.ts`).
 - Which price is lowest, the rows' order and the alerts are unchanged. `tests/stock-words.test.ts`,
   `tests/seo-title.test.ts`, `tests/buyer-read.test.ts`.
+
+## 2026-12-22: A single card is not the starter deck it comes in
+
+"Zowort (C+)-Starter Deck 01: Heroic Beginnings-C+-Holofoil" (US$10) was the cheapest Starter Deck 01, a deck that costs US$40. The matcher reads the words a title shares with a product and
+only marks down the rest, and since the site went sealed only (18 December) the catalogue it matches against holds no cards, so nothing said "that is a card". Read from every
+store's real titles: 221 of 2,991 sealed matches were single cards, from twelve stores, and **25 of 186 lowest prices were wrong** (Starter Deck 01 US$10 → US$40, 02 US$21 → US$40, 09 US$20 → US$36).
+
+- **A title that opens with a card's name is that card** (`lib/import/stray.ts`). The import reads the whole TCGplayer catalogue before the cards leave it, so it knows every card's name, the
+  ones with no page too (`cardNames` from `loadTcgcsv`). A name of one word has to be the first word that isn't the game's ("G Generation Eternal: Eternal Nexus" is no "Eternal"); names made
+  only of the game's words, or equal to a set's name, say nothing.
+- **Other things sold under a product's name**, each found in a real title: a deck "brick only, no promo", a pack in a live break, a spot in one, a price guide, a deposit, an event ticket,
+  sleeves, "in store only" and "pick-up only" listings, dented or B-grade copies, a box with an acrylic case.
+- **One pack on the box's page** ("Booster Box · Paquet de 12 cartes", C$9.95) is refused by its option. The price band caught it only where TCGplayer has a market price, which an unreleased set hasn't.
+- **One deck is not the display**: a title that names no display, or a display at the price of one of its decks (`displayUnits`, `pricedAsOneUnit`, YGO Compare's rule).
+- It can only refuse, never match. All 2,991 titles were run through it and every refusal that isn't by a card's name was read. The import's log says how many each store lost.
+- The same file runs on Lorcana Compare and Cyberpunk Compare: change it in all three. `tests/stray.test.ts`.
