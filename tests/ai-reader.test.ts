@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { GET, HEAD } from "../src/app/go/route";
 import { isAiReader } from "../src/lib/ai-reader";
 import { products } from "../src/lib/data";
+import { kits } from "../src/lib/kits";
 
 const READERS = [
   "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
@@ -47,6 +48,17 @@ test("a reader that opens a buy link lands on our product page, uncached and noi
   }
   const head = await HEAD(new Request(link(`&p=${product.id}`), { method: "HEAD", headers: ua(READERS[0]) }));
   assert.equal(head.headers.get("location"), `https://example.test/card/${product.slug}`);
+});
+
+test("a model kit's buy link carries its barcode: a reader lands on the kit's own page, a person at the shop", async () => {
+  const kit = kits()[0];
+  const url = link(`&p=${Number(kit.jan)}`);
+  const reader = await GET(new Request(url, { headers: ua(READERS[0]) }));
+  assert.equal(reader.headers.get("location"), `https://example.test/kit/${kit.slug}`);
+  const person = await GET(new Request(url, { headers: ua(PEOPLE[0]) }));
+  assert.equal(new URL(person.headers.get("location")!).hostname, "www.ebay.com");
+  // The link's `p` is a number, so every barcode must survive being one.
+  for (const k of kits()) assert.equal(String(Number(k.jan)), k.jan);
 });
 
 test("a buy link that names no product, or one we no longer list, sends a reader to the home page", async () => {
