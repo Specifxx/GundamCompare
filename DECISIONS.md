@@ -3658,3 +3658,18 @@ blocked there), so this checks our own data for the box (TCGplayer 710652), impo
   language or region (Japanese boxes), a case, a pack or another set; a price under a quarter or over four times TCGplayer's;
   the shop charges another currency than the market's; the shop was not read for 72 hours (its stock is then unknown); eBay
   and marketplace prices are one seller's listing, shown in their own rows and never counted as a shop.
+
+## 2026-12-22: An AI assistant that opens a buy link lands on our product page
+
+Owner: "we need ai agents to come to our websites first before going directly to the merchant". In the 24 hours to 02:00 UTC on 22 Dec
+ChatGPT's page reader opened 13 of this site's `/go` buy links (721 on DexCompare, 131 on TCG Prices). Each one handed it the shop's page, and a reader that ends on the shop's page names
+and links the shop, not us.
+
+- `lib/ai-reader.ts` tells two kinds apart. A READER fetches a page to write an answer or build an index (ChatGPT-User, OAI-SearchBot,
+  GPTBot, Claude-User, PerplexityBot…): `/go` sends it to the product page the button sits on. An AGENT drives a browser for one person
+  (Google-Agent, Claude-Agent; ChatGPT's own browser looks like Chrome): it is that person, so it goes to the shop with our tag, and
+  `looksLikeBot` no longer strips the tag from the two that name themselves.
+- Nothing is hidden and nothing is cloaked: the reader gets the page people see, with every store, price and link on it. `/go` is
+  disallowed in robots.txt and noindex, so no search result changes. A person's click is unchanged.
+- MTG Compare links straight to its stores and is left as the comparison. Read about 5 January: ChatGPT visitors for each page it
+  opened (before: DexCompare 2.9%, MTG Compare 2.9%, TCG Prices 3.7%). `tests/ai-reader.test.ts`.
