@@ -3770,3 +3770,8 @@ Five guides (Black Friday, the Blazing Fist pre-orders, the gift guide, six sets
 has no picture of it yet, so its address answers 403: `/blog`, the home page's guides and four link previews showed a broken picture. The
 catalogue already knows (`image: null`). They now show the boxes, decks and the card they write about; the Blazing Fist guide shows the
 two sets it compares with, until TCGplayer has the box (735345). `tests/blog-photos.test.ts` fails on a product without a picture.
+
+## 2026-12-22: Second release of the day, on the owner's yes
+
+A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
