@@ -67,6 +67,10 @@ export const SITE: SiteConfig = {
     // app; eBay's daily count resets at midnight Pacific, so each eBay day
     // holds one run of each site.
     runHourUtc: 18,
+    // The Gundam Assemble model set comes with the same deck under the same number ("ST03A").
+    titles: { kinds: ["Assemble"] },
+    // Bandai sells the same boxes and decks in Japanese under the English names and codes.
+    englishOnly: true,
   },
 
   // Card numbers look like "GD02-048" (unique across sets; parallels share it).
