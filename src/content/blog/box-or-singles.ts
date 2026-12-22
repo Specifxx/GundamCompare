@@ -17,7 +17,7 @@ export const post: Post = {
 
 <h2>Compare like for like</h2>
 <ul>
-<li><b>For a deck:</b> price the list in the <a href="/tools/best-basket">best basket</a> tool. That total is what the deck really costs.</li>
+<li><b>For a deck:</b> add up TCGplayer's market price for each card on the list, plus delivery. That total is what the deck really costs.</li>
 <li><b>For value:</b> a box only pays off if the cards you would actually sell cover its price after fees. The <a href="/tools/selling-fees">selling fee calculator</a> shows what you keep.</li>
 </ul>
 

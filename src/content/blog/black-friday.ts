@@ -30,7 +30,7 @@ export const post: Post = {
 <h2>How to tell a real Black Friday deal</h2>
 <ol>
 <li><b>Compare with today's price, not the "was" price or the MSRP.</b> Many Gundam Card Game products already sell under their list price at the cheapest store. A "Black Friday price" that matches what the cheapest store charges every week is not a deal.</li>
-<li><b>Count the shipping.</b> A box a few dollars cheaper at a store with $15 shipping costs more than a dearer one with free shipping over a threshold. Our <a href="/tools/best-basket">best basket</a> tool prices a whole order, shipping included.</li>
+<li><b>Count the shipping.</b> A box a few dollars cheaper at a store with $15 shipping costs more than a dearer one with free shipping over a threshold. Your <a href="/cart">shortlist</a> groups the prices you save by store, so you can see what fits in one order.</li>
 <li><b>Check it is in stock.</b> A low price on a pre-order or a backorder is a promise, not a box. Our tables only count in-stock listings.</li>
 <li><b>Be careful with prices far under everyone else.</b> A sealed product at half the price of every other store is more often a mistake, a different product or a resealed box than a sale. Buy sealed product from a store you trust, and check the wrap.</li>
 <li><b>Codes rarely stack on sealed.</b> Stores often leave booster boxes out of site-wide percentage codes. Read the terms before you count the discount.</li>

@@ -25,7 +25,7 @@ export const post: Post = {
 <h2>Tips</h2>
 <ol>
 <li>Compare shipping, not just the sticker price: one order from one store often beats the cheapest price on every card.</li>
-<li>Use the <a href="/tools/best-basket">best basket</a> tool to price a whole deck list across stores.</li>
+<li>Buying several boxes or decks? Save the prices to your <a href="/cart">shortlist</a>: it groups them by store, so you pay delivery once.</li>
 <li>Watch new sets: singles usually fall in the weeks after release as boxes are opened.</li>
 </ol>
 `,

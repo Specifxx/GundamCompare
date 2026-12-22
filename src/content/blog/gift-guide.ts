@@ -34,7 +34,7 @@ export const post: Post = {
 <li>{{card:662114}}: {{price:662114}}</li>
 <li>{{card:650748}}: {{price:650748}}</li>
 </ul>
-<p>Box prices move week to week, and a store's price can sit well under TCGplayer's market. The <a href="/sealed/booster-box">booster box price list</a> shows every box with the cheapest store, and the <a href="/tools/best-basket">best basket</a> tool prices several items in one order, shipping included.</p>
+<p>Box prices move week to week, and a store's price can sit well under TCGplayer's market. The <a href="/sealed/booster-box">booster box price list</a> shows every box with the cheapest store, and your <a href="/cart">shortlist</a> groups the prices you save by store, so you can put several items in one order and pay delivery once.</p>
 
 <h2>A splurge: the first set, still sealed</h2>
 <p>{{card:619072}} is the set that started the game, and boxes now trade at {{price:619072}}. It is a collector's gift more than a player's one. If you buy one, buy from a store or seller you trust and check the shrink wrap.</p>
