@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-20T21:44:31.653Z",
+ "generatedAt": "2026-12-22T00:43:04.523Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -15,13 +15,13 @@
    "region": "US",
    "title": "Starter Deck 03: Zeon's Rush",
    "url": "https://www.gundamcompare.com/card/starter-deck-03-zeons-rush",
-   "cents": 4499,
+   "cents": 3200,
    "currency": "USD",
-   "store": "Impact Gaming Center",
+   "store": "Card Boyz",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5207,
+   "refCents": 5211,
    "refLabel": "TCGplayer market price",
-   "savingPct": 14
+   "savingPct": 39
   },
   {
    "kind": "deal",
@@ -36,6 +36,34 @@
    "refCents": 13747,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Stardust Trails Booster Box",
+   "url": "https://www.gundamcompare.com/card/stardust-trails-booster-box",
+   "cents": 6999,
+   "currency": "USD",
+   "store": "wolcow gaming",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/710652_200w.jpg",
+   "refCents": 7944,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 12
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "US",
+   "title": "Newtype Rising Booster Box",
+   "url": "https://www.gundamcompare.com/card/newtype-rising-booster-box",
+   "cents": 26999,
+   "currency": "USD",
+   "store": "Zulus Games",
+   "image": "https://tcgplayer-cdn.tcgplayer.com/product/619072_200w.jpg",
+   "refCents": 30072,
+   "refLabel": "TCGplayer market price",
+   "savingPct": 10
   },
   {
    "kind": "preorder",
@@ -57,7 +85,7 @@
    "cents": 2099,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01sr2-gundam-sandrock-custom-gp.jpg?v=1741725469",
+   "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/aa5ad1a6-0bc3-4205-b3aa-b49267d3c1dc.webp?v=1762287240",
    "refCents": 3500,
    "refLabel": "median store price",
    "savingPct": 40
@@ -113,7 +141,7 @@
    "cents": 2099,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgac-xxxg-01h2-gundam-heavyarms-custom-gp.jpg?v=1741725257",
+   "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/1d22cf40-64e5-4078-b21d-0d8b55e4b8a2.webp?v=1762287242",
    "refCents": 3438,
    "refLabel": "median store price",
    "savingPct": 39
@@ -122,13 +150,13 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
-   "title": "HG 1/144 V Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-v-gundam",
-   "cents": 1499,
+   "title": "HG 1/144 Gundam NT-1",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-nt-1",
+   "cents": 1979,
    "currency": "AUD",
    "store": "HobbyTech Toys",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-lm312v04-victory-gundam-00.jpg?v=1737662341",
-   "refCents": 2400,
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78nt-1-gundam-nt-1-alex-gp.jpg?v=1745270454",
+   "refCents": 3200,
    "refLabel": "median store price",
    "savingPct": 38
   },
@@ -138,27 +166,13 @@
    "region": "US",
    "title": "HG 1/144 Alyzeus",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-alyzeus",
-   "cents": 6995,
+   "cents": 7293,
    "currency": "USD",
    "store": "Japan Figure",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-tx-ff104-alyzeus-base.jpg?v=1776699493",
    "refCents": 13973,
    "refLabel": "median store price",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "HG 1/144 Messer Type-M01 (Gawman Use)",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-messer-type-m01-gawman-use",
-   "cents": 2461,
-   "currency": "USD",
-   "store": "Japan Figure",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-me02r-m01-messer-type-m01-gawman-use-base.jpg?v=1779736258",
-   "refCents": 4499,
-   "refLabel": "median store price",
-   "savingPct": 45
+   "savingPct": 48
   },
   {
    "kind": "deal",
@@ -171,6 +185,20 @@
    "store": "Galactic Toys",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/best-mecha-collection-1-144-rx-78-2-gundam-revival-ver-gp_1.jpg?v=1737742344",
    "refCents": 1399,
+   "refLabel": "median store price",
+   "savingPct": 43
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "HG 1/144 Messer Type-M01 (Gawman Use)",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-messer-type-m01-gawman-use",
+   "cents": 2551,
+   "currency": "USD",
+   "store": "Japan Figure",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-me02r-m01-messer-type-m01-gawman-use-base.jpg?v=1779736258",
+   "refCents": 4499,
    "refLabel": "median store price",
    "savingPct": 43
   },
