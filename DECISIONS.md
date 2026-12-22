@@ -3779,3 +3779,13 @@ two sets it compares with, until TCGplayer has the box (735345). `tests/blog-pho
 
 A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
+
+## 2026-12-22: A shop that posts nothing is never the cheapest
+
+DexCompare's and MTG Compare's imports open a page of every shop they read and publish the ones whose own words say no online orders, or
+in-store pickup only (`data/public/closed-shops.json`). Such a shop's feed still says "in stock", and nobody can have the box posted. This
+import now reads both lists (`lib/import/closed-shops.ts`) and writes those shops' rows as sold out, before the eBay step. By host,
+because a shop's key differs between sites. A mention older than 72 hours is forgotten, and a list that does not answer closes nobody.
+Four of our shops are on them today (Twin Moons, Common Ground Games, Game Realm, Gamer's Gauntlet): 30 in-stock rows on 20 products, the
+cheapest on none of them yet. The other card sites got the same rule today. Kits are not read from these shops. Undo: the
+`sellOutClosedShops` line in `scripts/import-all.ts`. `tests/closed-shops.test.ts`.
