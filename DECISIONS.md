@@ -3875,3 +3875,12 @@ The chart's "Low" still remembered what the entries above took out: a US$10 sing
 - **Nothing is filled in.** Every new price is one a shop showed that day; where no other shop had the product in stock the line has a gap. Nine charts had never held a right price (seven
   tournament packs were only ever priced by a single card, in eight markets) and show TCGplayer's line alone.
 - `data/` belongs to the import and is never edited by hand. This was a script, run once, merged while no import was going. The next import carries on from the corrected record. To take it back, revert the pull request.
+
+## 2026-12-22: The daily list of closed shops is read too
+
+The import read only DexCompare's and MTG Compare's own lists of shops nobody can order from, so a shop neither of them reads was still believed here: Kimochi Kardz (pick-up only) had Europe's cheapest Iron Bloom starter deck.
+
+- RiftCompare's daily job opens the home page and the shipping policy of every shop on every card site and publishes the ones that say it (`TCGEmpire` `scripts/closed-shops.ts`, branch `closed-shops`). `loadClosedShops`
+  (`lib/import/closed-shops.ts`) now reads that list as well. Kimochi Kardz, Bulwark Games and Atomili Collectables are sold out here from the next import: 15 sealed rows. Bulwark still posts model kits, and kits are not touched.
+- Same rules as before: only the shop's own words count, an entry over 72 hours old is forgotten, a list that cannot be read closes nobody. A shop that posts sealed product all the same is not on it for us (`posts`).
+- `tests/closed-shops.test.ts`. Undo: the last `try` block in `loadClosedShops`.
