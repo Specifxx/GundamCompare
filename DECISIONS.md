@@ -3864,3 +3864,14 @@ Reddit, Discord, X and WhatsApp show these with a link to the home page, the Gun
 - Fixed files, not drawn on request (owner, 2026-10-14). `docs/share-image/` in the tcgcompare repo draws it for all seven sites on this engine; its README says how to draw it again when these boxes are no longer the newest.
 - No price on them. The store count is rounded well down: 250 stores have a product in stock today and it says "over 200".
 - `tests/home-picture.test.ts`: the declared size, and under the 600 KB WhatsApp shows.
+
+## 2026-12-22: The price charts forget the prices that were never this product's
+
+The chart's "Low" still remembered what the entries above took out: a US$10 single card as Starter Deck 01's low, a deck "brick only", a shop that posts no orders. With the right price back, a US$52 deck would have read
+"Low $10 ▲ 400%".
+
+- **Every day since 14 November was worked out again from that day's own saved prices** (`data/public/prices` in git), without the listings today's rules refuse and without the thirteen shops that post nothing, whose
+  past prices TCG Prices, DexCompare and MTG Compare dropped the same day. 693 product-days in 35 charts, each one read. A day changed only where the record still said the wrong price.
+- **Nothing is filled in.** Every new price is one a shop showed that day; where no other shop had the product in stock the line has a gap. Nine charts had never held a right price (seven
+  tournament packs were only ever priced by a single card, in eight markets) and show TCGplayer's line alone.
+- `data/` belongs to the import and is never edited by hand. This was a script, run once, merged while no import was going. The next import carries on from the corrected record. To take it back, revert the pull request.
