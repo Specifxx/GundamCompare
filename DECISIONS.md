@@ -3892,3 +3892,28 @@ hand over nothing while `ADS_ON` is false and exactly the old tiles once the gat
 fetch their tiles in the browser and need nothing.
 
 - `tests/traffic-gate.test.ts`. Undo: let the three functions return the tiles whatever `ADS_ON` says.
+
+## 2026-12-23: An eBay title is read whole
+
+The eBay row opens every price table, so its listing has to be this sealed product, whole and undamaged. TCG Prices wrote these
+rules on 22 December; here they are read against this site's own catalogue. Every saved row they doubt was read by eye.
+
+- **30 of 193 saved rows were not the product.** 24 were a part of it: starter decks sold as "Brick Only" or "No Promo" (the
+  deck without its bonus pack), a Deck Build Box as "Only Cards". Two booster boxes were "Unsealed", one Zeon's Rush was the Gundam
+  Assemble model set, one Clan Unity the bonus pack, one winner pack another month's.
+- **What is refused** (`lib/import/ebay-title.ts`, the same file on the four single-game card sites): a part of the product, an opened, damaged or
+  demo copy, a warning to read on, several copies, another year, volume, edition or finish, and a title that names another product or
+  another set of the catalogue better than this one. A title that never names the game has to be the product's name and nothing else.
+  The rules can only refuse. Counting how many of a name's words a title says is gone where the catalogue's names are loaded: it let
+  other products through and turned right listings away.
+- `SITE.ebay.titles.kinds`: "Assemble", the model set that comes with the same deck under the same number (ST03A).
+- **The price is held to the shops** (`ebayBand`, `lib/import/sanity.ts`): where five or more shops have the product in stock, an eBay
+  price under three quarters of the cheapest of them and of TCGplayer's market, or over 1.75 times their median and 1.5 times
+  TCGplayer's market (and US$8 of postage), is passed over for the next listing. None of today's 163 good rows is outside it.
+- **Same number of eBay calls.** One call now reads the 50 cheapest listings instead of 25, and skips those eBay itself files as used,
+  opened or graded. It asks only for listings their seller filed as English (`SITE.ebay.englishOnly`): Bandai
+  sells the same boxes and decks in Japanese under the English names and codes, and a title rarely says which.
+- A saved row that fails leaves at the next import without a call, and the row is then the tagged eBay search again.
+- After changing a rule run `npx tsx scripts/ebay-title-audit.ts --pairs` and read what it prints by eye.
+- `tests/ebay-title.test.ts` (real titles), `tests/sanity.test.ts`. Undo: `listingMatches` without the `refusedTitle` line and without the
+  line under it, `searchLowest` without its band.
