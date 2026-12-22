@@ -132,7 +132,7 @@ export const SITE: SiteConfig = {
     janPrefixes: ["4573102", "4549660", "4543112", "4580886"],
     itemCodeJanPrefix: "4573102",
     searchPrefix: "gunpla",
-    shareImage: { url: "/og/gunpla.jpg", alt: "Gundam Compare: compare Gunpla prices across 29 hobby shops in the US, UK, Canada and Australia, matched by barcode" },
+    shareImage: { url: "/og/gunpla.jpg", alt: "Gundam Compare: Gunpla prices across hobby shops in the US, UK, Canada and Australia, with five kits from HG to PG" },
     stores: KIT_STORES,
   },
 };

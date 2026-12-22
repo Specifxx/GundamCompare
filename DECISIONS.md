@@ -3854,3 +3854,13 @@ store's real titles: 221 of 2,991 sealed matches were single cards, from twelve 
 - **One deck is not the display**: a title that names no display, or a display at the price of one of its decks (`displayUnits`, `pricedAsOneUnit`, YGO Compare's rule).
 - It can only refuse, never match. All 2,991 titles were run through it and every refusal that isn't by a card's name was read. The import's log says how many each store lost.
 - The same file runs on Lorcana Compare and Cyberpunk Compare: change it in all three. `tests/stray.test.ts`.
+
+## 2026-12-23: The home page's and the Gunpla pages' link pictures show real products
+
+Reddit, Discord, X and WhatsApp show these with a link to the home page, the Gunpla pages and every page that has no picture of its own.
+
+- The home page's still showed two single-card pages, which the site no longer has. It now shows two booster boxes, a starter deck and two model kits on a white shelf (owner, 2026-12-18: a real product photo, never a text cover).
+- The Gunpla one showed a typed price table ("1,900 kits", "29 hobby shops", three prices for one kit) that had gone out of date: there are 2,490 kits and 46 shops with stock today. It now shows five kits, HG to PG, and no count.
+- Fixed files, not drawn on request (owner, 2026-10-14). `docs/share-image/` in the tcgcompare repo draws it for all seven sites on this engine; its README says how to draw it again when these boxes are no longer the newest.
+- No price on them. The store count is rounded well down: 250 stores have a product in stock today and it says "over 200".
+- `tests/home-picture.test.ts`: the declared size, and under the 600 KB WhatsApp shows.
