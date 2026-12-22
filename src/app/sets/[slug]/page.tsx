@@ -21,7 +21,7 @@ import { postsAbout } from "@/lib/posts";
 import { imageAt } from "@/lib/image";
 import { SealedQuickBuy } from "@/components/SealedQuickBuy";
 import { InlineAds } from "@/components/InlineAds";
-import { adSearch, cardAds } from "@/lib/card-ads";
+import { adSearch, pageAds } from "@/lib/card-ads";
 import { ShareButton } from "@/components/ShareButton";
 import { setReadout } from "@/lib/set-readout";
 
@@ -203,7 +203,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
         </section>
       )}
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds ads={cardAds({ setId: s.id, fill: true, limit: 10 })} search={adSearch(s.name, s)} page="set" />
+      <InlineAds ads={pageAds({ setId: s.id, fill: true, limit: 10 })} search={adSearch(s.name, s)} page="set" />
     </div>
   );
 }

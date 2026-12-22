@@ -33,7 +33,7 @@ import { TileGrid } from "@/components/ProductTile";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/AdSlot";
 import { InlineAds } from "@/components/InlineAds";
-import { adSearch, cardAds } from "@/lib/card-ads";
+import { adSearch, pageAds } from "@/lib/card-ads";
 import { amazonSearchUrls } from "@/lib/affiliate";
 import { amazonCarries, amazonCells } from "@/lib/amazon-live";
 import { fetchRowsFor } from "@/lib/fetchtcg";
@@ -331,7 +331,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
           <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: geoFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
         </section>
       )}
-      <InlineAds ads={cardAds({ setId: p.setId, kind: p.kind, exclude: p.id, fill: true, limit: 10 })} search={adSearch(set?.name, set)} page="card" />
+      <InlineAds ads={pageAds({ setId: p.setId, kind: p.kind, exclude: p.id, fill: true, limit: 10 })} search={adSearch(set?.name, set)} page="card" />
     </article>
   );
 }

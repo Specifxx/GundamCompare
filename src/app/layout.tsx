@@ -33,7 +33,7 @@ import { ReturnNudge } from "@/components/ReturnNudge";
 import { LeaveNudge } from "@/components/LeaveNudge";
 import { ShareArrival } from "@/components/ShareArrival";
 import { DockAds } from "@/components/DockAds";
-import { adSearch, cardAds, sealedRailAds } from "@/lib/card-ads";
+import { adSearch, pageAds, pageRailAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
 import { SiteTakeover } from "@/components/SiteTakeover";
 import { PhoneTcgProvider, PhoneTopAd } from "@/components/PhoneTcgAds";
@@ -89,7 +89,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Newest published prices first (src/lib/live-data.ts): every page below renders after this await, so its readers see them.
   await ensureLiveData();
   // The side rails' sealed tiles, most popular first: the rails and the phone TCGplayer strip (PhoneTcgAds) read the same list.
-  const railTiles = sealedRailAds(14);
+  const railTiles = pageRailAds(14);
   return (
     // The boot scripts stamp data-theme and data-season on this element before React hydrates; React must not report that.
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "on" : undefined} suppressHydrationWarning>
@@ -123,7 +123,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {SITE.priceAlerts && <SinceLastVisit />}
                   {children}
                   {/* Pages that draw no banner of their own get this one (lib/own-banner-paths.ts); the same for every visitor. */}
-                  <SiteBanner ads={cardAds({ limit: 10 })} search={adSearch()} />
+                  <SiteBanner ads={pageAds({ limit: 10 })} search={adSearch()} />
                 </div>
               </PhoneTcgProvider>
               {/* The gutter column (owner, 2026-11-25): TCGplayer tiles right of the page on very wide windows, browser-only. */}
@@ -139,7 +139,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}
           <RateCard />
           {/* The phone dock (the side rails are gone, owner 2026-11-13): eBay and TCGplayer tiles along the foot of a narrow screen, after a scroll. */}
-          <DockAds ads={cardAds({ limit: 6 })} />
+          <DockAds ads={pageAds({ limit: 6 })} />
           {/* The phone bottom nav (BottomNav.tsx, owner 2026-11-18): SITE.bottomNav "optin" (?bn=1 only), "on" or "off" (the rollback). */}
           {(SITE.bottomNav ?? "off") !== "off" && <BottomNav mode={SITE.bottomNav ?? "off"} />}
         </PrefsProvider>

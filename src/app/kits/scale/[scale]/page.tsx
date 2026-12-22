@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
 import { canon, KITS_SHARE_IMAGE } from "@/lib/site";
-import { gradeHubs, kitAdTiles, kitBestByMarket, scaleHubBySlug, scaleHubs } from "@/lib/kits";
+import { gradeHubs, kitBestByMarket, pageKitTiles, scaleHubBySlug, scaleHubs } from "@/lib/kits";
 import { InlineAds } from "@/components/InlineAds";
 import { KitGrid } from "@/components/KitTile";
 import { KitPrice } from "@/components/KitPrice";
@@ -61,7 +61,7 @@ export default function ScalePage({ params }: { params: { scale: string } }) {
         </section>
       )}
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds kit={kitAdTiles(h.items, 12)} page="kit-scale" />
+      <InlineAds kit={pageKitTiles(h.items, 12)} page="kit-scale" />
     </div>
   );
 }

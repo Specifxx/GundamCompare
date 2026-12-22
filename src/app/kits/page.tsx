@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
 import { canon, KITS_SHARE_IMAGE } from "@/lib/site";
-import { gradeHubs, kitAdTiles, kits, kitsOn, kitsUpdatedAt, newKits, popular, scaleHubs } from "@/lib/kits";
+import { gradeHubs, kits, kitsOn, kitsUpdatedAt, newKits, pageKitTiles, popular, scaleHubs } from "@/lib/kits";
 import { KitGrid } from "@/components/KitTile";
 import { InlineAds } from "@/components/InlineAds";
 import { KitSearch } from "@/components/KitSearch";
@@ -92,7 +92,7 @@ export default function Kits() {
         </p>
       </section>
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds kit={kitAdTiles(popular(all), 12)} page="kits" />
+      <InlineAds kit={pageKitTiles(popular(all), 12)} page="kits" />
     </div>
   );
 }

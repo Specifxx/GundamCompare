@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
-import { gradeSlug, GRADE_LABEL, kitAdTiles, kitBest, kitBySlug, kitEbayOffers, kitImage, kitListing, kitLowsOf, kitOffers, kits, kitsUpdatedAt, popular, scaleHubOf } from "@/lib/kits";
+import { gradeSlug, GRADE_LABEL, kitBest, kitBySlug, kitEbayOffers, kitImage, kitListing, kitLowsOf, kitOffers, kits, kitsUpdatedAt, pageKitTiles, popular, scaleHubOf } from "@/lib/kits";
 import { byMarket, kitAnswer } from "@/lib/answer-lines";
 import { money } from "@/lib/format";
 import { robotsFor } from "@/lib/robots-meta";
@@ -88,7 +88,7 @@ export default function KitPage({ params }: { params: { slug: string } }) {
   const sameGrade = popular(kits().filter((x) => x.grade === k.grade && x.jan !== k.jan));
   const related = sameGrade.slice(0, 6);
   // eBay ads of the kit itself first, then its grade's popular kits.
-  const adTiles = kitAdTiles([k, ...sameGrade], 10);
+  const adTiles = pageKitTiles([k, ...sameGrade], 10);
   const lows = kitLowsOf(k.jan);
   const answer = { name: k.name, offers, day: dayInWords(kitsUpdatedAt()), storeName: sourceNameServer };
   // "Where is it cheapest?" from this kit's own shop prices and history (lib/buyer-read.ts, 2026-11-23 SEO quality pass):

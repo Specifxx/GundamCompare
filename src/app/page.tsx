@@ -27,7 +27,7 @@ import { sealedHero } from "@/lib/sealed-hero";
 import { GameTiles } from "@/components/GameTiles";
 import { InlineAds } from "@/components/InlineAds";
 import { Section } from "@/components/Section";
-import { adSearch, cardAds } from "@/lib/card-ads";
+import { adSearch, pageAds } from "@/lib/card-ads";
 import { rankBy, rankKits, rankProducts } from "@/lib/home-demand";
 import { AnswerLine } from "@/components/AnswerLine";
 import { homeLine } from "@/lib/home-line";
@@ -244,7 +244,7 @@ export default function Home() {
 
       {/* The one ad block, mid-page (owner, 2026-11-25: "Why are the display ads at the very bottom of the site?"): after the
           prices, kits and deals, before the reviews, guides and questions; never under the hero or above a price. */}
-      <InlineAds ads={cardAds({ limit: 10 })} search={adSearch()} page="home" />
+      <InlineAds ads={pageAds({ limit: 10 })} search={adSearch()} page="home" />
 
       {/* The site's own star score and approved reviews (owner, 2026-11-03), loaded in the browser; nothing until there is a rating. */}
       <SiteReviews />
