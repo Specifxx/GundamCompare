@@ -3621,3 +3621,24 @@ The sealed page and its quick view add the sister sites' measured checkout quote
 (`lib/store-shipping.ts` over `data/shipping/borrowed.json`, already refreshed for Best Basket): a free-over threshold only when the
 box reaches it, ranges across addresses, under 30 days old, never on eBay, TCGplayer or Amazon, never a guess. JSON-LD, the alert feed,
 tiles and kit pages are unchanged (kit delivery stays a note, never the order). `tests/store-shipping.test.ts`.
+
+## 2026-12-21: Stardust Trails (GD06) checked against the Reddit thread; one shop on two domains is one row
+
+The r/GundamTCG post "Stardust Trails boxes are $75.95 at the cheapest US shops" drew a reader linking a cheaper comparison
+source (Reddit feedback, item 4). The comment itself could not be read from the build container (Reddit and its archives are
+blocked there), so this checks our own data for the box (TCGplayer 710652), import of 2026-12-20 21:37 UTC:
+
+- 54 US store rows. The $75.95 in the post was Gamers Guild AZ, which is now sold out; the cheapest in-stock US shops are
+  Double Infinity Gaming $74.99 and Croma TCG $77.18; TCGplayer's cheapest listing $75.00 (market $77.98).
+- **Gamers Guild AZ was counted twice**: `gamersguildaz` and `gamersguildusa` are one shop on two domains (same name, same
+  listing and variant id on both). `dropMirrorRows` (`src/lib/import/sanity.ts`) now keeps one row per shop name, market and
+  product link, the in-stock or cheaper one, so a mirror no longer doubles a shop's weight in the in-stock count and median.
+- Two in-stock rows have handles naming Freedom Ascension (GD05): Devastation Store's `freedom-ascension-booster-box-copy`
+  ($120; the shop lists its real GD05 box separately at $240, so this is a duplicated listing renamed to Stardust Trails) and
+  Dragon Eye Gaming's `freedom-ascension-booster-box-gd06` ($130). Both match by title; neither is near the low. Left in,
+  noted here for the next match review.
+- Why a cheaper price elsewhere may not appear here (the reasons the importer drops a row): the shop is not one we read
+  (`src/content/stores.ts`; suggest it with the product page's "Suggest a store" link, now prefilled); the listing is another
+  language or region (Japanese boxes), a case, a pack or another set; a price under a quarter or over four times TCGplayer's;
+  the shop charges another currency than the market's; the shop was not read for 72 hours (its stock is then unknown); eBay
+  and marketplace prices are one seller's listing, shown in their own rows and never counted as a shop.

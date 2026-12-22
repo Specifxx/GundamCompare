@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ebayReferenceUsd, ebayTrusted, tcgplayerOfferCents } from "@/lib/import/sanity";
+import { dropMirrorRows, ebayReferenceUsd, ebayTrusted, tcgplayerOfferCents } from "@/lib/import/sanity";
 
 test("a TCGplayer low under half the market shows the market price", () => {
   // Hyperia City booster box, 2026-10-27: low $1.00, market $150.67.
@@ -21,4 +21,15 @@ test("eBay rows need a reference and must sit within 0.25x-4x of it", () => {
   assert.equal(ebayTrusted(700, ref), true);
   assert.equal(ebayTrusted(700, null), false);
   assert.equal(ebayReferenceUsd(15067, [100]), 15067);
+});
+
+test("one shop on two domains is one row (Gamers Guild AZ on the Stardust Trails box, 2026-12-21)", () => {
+  const o = (source: string, cents: number, inStock = true, url = "gd06-display-box?variant=530") =>
+    ({ source, market: "US" as const, currency: "USD", cents, inStock, url, title: "x" });
+  const names: Record<string, string> = { gamersguildaz: "Gamers Guild AZ", gamersguildusa: "Gamers Guild AZ", cromatcg: "Croma TCG" };
+  const out = dropMirrorRows([o("gamersguildaz", 7595, false), o("gamersguildusa", 7595, true), o("cromatcg", 7718, true, "gd06?variant=1"), o("tcgplayer", 7500)], (k) => names[k]);
+  assert.equal(out.length, 3);
+  assert.deepEqual(out.filter((x) => x.source.startsWith("gamersguild")).map((x) => [x.source, x.inStock]), [["gamersguildusa", true]]);
+  // Different products at the same shop stay
+  assert.equal(dropMirrorRows([o("gamersguildaz", 7595), o("gamersguildusa", 15741, true, "gd05?variant=527")], (k) => names[k]).length, 2);
 });
