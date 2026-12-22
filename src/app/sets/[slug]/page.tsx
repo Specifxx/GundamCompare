@@ -6,7 +6,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
 import { byValue, priceOf, productsInSet, refCents, setBySlug, sets, summaryOf } from "@/lib/data";
-import { preorderSetList, rarityHref, sealedInSet } from "@/lib/hubs";
+import { AnswerLine } from "@/components/AnswerLine";
+import { byMarket, setAnswer } from "@/lib/answer-lines";
+import { preorderSetList, rarityHref, sealedInSet, setAnswerInput } from "@/lib/hubs";
 import { isPreorder, preorderPath } from "@/lib/preorders";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { money, pct } from "@/lib/format";
@@ -90,6 +92,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
   const others = listed.filter((x) => x.id !== s.id && x.productCount > 20).slice(0, 12);
   const guides = postsAbout([s.name, s.code]).slice(0, 4);
   const readout = readoutOf(s.name, cards);
+  const answer = setAnswerInput(s);
   // "<set> prices at a glance", from the set's own products (lib/buyer-read.ts setRead, 2026-11-23 SEO quality pass):
   // stores only (never eBay, TCGplayer or Amazon), each market's cheapest in its own currency.
   const glance = setRead({
@@ -126,7 +129,11 @@ export default function SetPage({ params }: { params: { slug: string } }) {
         <p className="text-xs uppercase tracking-wide text-brand-400">{s.upcoming ? "Upcoming" : "Released"} {s.releasedOn}</p>
         <h1 className="list-h1 font-display text-3xl font-black">{s.upcoming && cards.length > 0 ? <>{s.name} spoilers: every card revealed so far</> : SITE.sealedOnly ? <>{s.name} booster box &amp; sealed prices</> : <>{s.name} card list &amp; prices</>}</h1>
         <ShareButton path={`/sets/${s.slug}`} name={`${s.name} prices`} medium="set" text={`${s.name}: every price compared on ${SITE.name}`} className="mt-3" />
-        <p className="mt-2 text-muted">{SITE.sealedOnly ? `${sealed.length} sealed product${sealed.length === 1 ? "" : "s"}, the cheapest store first.` : `${cards.length} cards · one of each is worth ${money(value)} at TCGplayer market · ${sealed.length} sealed products.`}</p>
+        {SITE.sealedOnly ? (
+          <AnswerLine lines={byMarket((mk) => setAnswer(answer, mk))} tail={`${answer.products.length} sealed product${answer.products.length === 1 ? "" : "s"} compared.`} />
+        ) : (
+          <p className="mt-2 text-muted">{cards.length} cards · one of each is worth {money(value)} at TCGplayer market · {sealed.length} sealed products.</p>
+        )}
         {preorderSetList().some((x) => x.id === s.id) && (
           <p className="mt-2"><Link className="link font-semibold" href={preorderPath(s)}>{isPreorder(s) ? `${s.name} pre-order prices at every store →` : `${s.name} booster box prices at every store →`}</Link></p>
         )}

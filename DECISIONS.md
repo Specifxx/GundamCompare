@@ -3681,3 +3681,23 @@ and links the shop, not us.
   no search result changes. A person's click is unchanged. To undo it, delete the `isAiReader` line in `app/go/route.ts`.
 - MTG Compare links straight to its stores and is left as the comparison. Read about 5 January: ChatGPT visitors for each page it
   opened (before: DexCompare 2.9%, MTG Compare 2.9%, TCG Prices 3.7%). `tests/ai-reader.test.ts`.
+
+## 2026-12-22: The first line under a release's heading is the answer
+
+Owner: "Im starting to realise how important AEO is so we need to focus". Free ChatGPT answers mostly from OpenAI's own index, which
+keeps a page's address, its title and about 200 characters from the heading on, and opens no page in about nine answers in ten. Those
+200 characters were "4 sealed products, the cheapest store first." on a set and "Every upcoming Gundam Card Game release…" on the
+pre-orders page. Ported from Lorcana Compare's change of the same day.
+
+- `lib/answer-lines.ts` writes one sentence for `/sets/<set>`, `/preorders/<set>` and `/preorders`: the booster box and the next thing
+  people ask for, each with its price and store, the country, the day the prices were read, and our name (the titles do not carry it,
+  and an answer can only credit a name it was given). `components/AnswerLine.tsx` puts it straight after the heading, in the visitor's
+  own market; the longest of the six lines holds the height, so the switch moves nothing.
+- Only prices the page already shows: never TCGplayer, eBay or Amazon as the store, never converted, never a stale or sold-out row, and
+  a pre-order only before release. With no store in a market it says so, then where it can be had and TCGplayer's market price (Blazing
+  Fist today: no US store open, £98.99 in the UK).
+- The product page's line now opens with who checked and when, and calls a pre-order a pre-order: Blazing Fist's box and case said
+  "in-stock price" for a set that is not out until 29 January. The pre-order questions answer with the same line.
+- "Booster box" means the plain one (`boosterBox` in `lib/hubs.ts`). No Gundam set has two today; Lorcana's Collector box showed why.
+- Gunpla kit pages, titles, headings, links and robots are unchanged (Google's freeze to 25 December). Read about 5 January: ChatGPT
+  visitors for each page it opens, against 22 December. `tests/answer-lines.test.ts`.
