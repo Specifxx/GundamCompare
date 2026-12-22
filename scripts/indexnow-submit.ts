@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import sitemap from "@/app/sitemap";
-import { kitAnswer, setAnswer } from "@/lib/answer-lines";
+import { kitAnswer, productAnswer, setAnswer } from "@/lib/answer-lines";
 import { partsText } from "@/lib/answer-parts";
 import { meta, products, sets, summaryOf } from "@/lib/data";
 import { sealedHubs, setAnswerInput } from "@/lib/hubs";
@@ -48,13 +48,13 @@ export function pick(pages: readonly Page[], sent: Record<string, Sent>): string
   return pages.filter((p) => changed(sent[p.url], p.is)).sort((a, b) => weight(b.is) - weight(a.is)).slice(0, MAX_URLS).map((p) => p.url);
 }
 
-/** The sentence every product page carries, as its source writes it, and every kit page's, written for one made-up kit: when either reads
- *  differently, all of them do. */
+/** The sentence every product page carries and every kit page's, each written for one made-up product: when either reads differently, all of
+ *  them do. */
 export function productWords(): string {
-  const src = fs.readFileSync(path.join(process.cwd(), "src/app/card/[slug]/page.tsx"), "utf8");
   const offer = { source: "shop", market: "US", currency: "USD", cents: 100, inStock: true } as Offer;
-  const kit = partsText(kitAnswer({ name: "Kit", offers: [offer], day: null, storeName: () => "Shop" }, "US"));
-  return fingerprint(src.match(/<p data-answer=""[\s\S]*?<\/p>/)![0] + kit);
+  const sold = { offers: [offer], day: null, storeName: () => "Shop" };
+  const product = partsText(productAnswer({ name: "Product", upcoming: false, refCents: null, ...sold }, "US"));
+  return fingerprint(product + partsText(kitAnswer({ name: "Kit", ...sold }, "US")));
 }
 
 /** The home page and the lists that show each day's prices. A sale page out of season is not in the sitemap, so not sent. */
