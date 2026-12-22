@@ -3595,6 +3595,22 @@ and the form says so; a sourced MSRP in `LAUNCH_BOX_MSRP` turns it into a price 
 launch board (stores in stock / sold out / cheapest per product, per market, from the last run). Events `launch_alert_submit`,
 `alert_created` from=launch. tests/launch.test.ts.
 
+## 2026-12-21: the top banner ad is gone, and phones see the products sooner
+
+Owner, 21 Dec: a visitor opened the site on a phone and saw "a search bar and 21 things I could either click or toggle" before any
+product, which "made me not want to delve further"; then "The top banner ad … adds nothing … we probably should just get rid of it
+completely". The compact top ad strip of 2026-12-10 is switched off for good (`PHONE_TOP_ON = false`, the same switch pattern as the
+other ad switches; set it back only with the owner). It is not moved anywhere else: phones keep the price rows' paid links and the
+quick views. Where the home hero had extra rows on phones (the season line, Penny's "Try" chips, the market flags, the rating line and
+the sister-sites row), they now show from md (768px) up only, so a phone shows the title, the search, one row of ways in and then the
+products. The header keeps the market switcher and the search.
+
+## 2026-12-22: Nothing uninvited floats over the page any more (owner: "I want all the intrusive stuff removed")
+
+After the pop-ups (2026-12-20) and the top banner (2026-12-21), a live check of every site still found cards that open on their own
+over the page. Off here behind a hard `false`: the return and leave nudge cards (`RETURN_CARD_ON`, `LEAVE_CARD_ON`). What stays: ads inside the page (price-table rows, in-page rows and
+strips), the bottom nav, the product page's buy bar, and alerts or sign-in a visitor asks for. Turn any back on only with the owner.
+
 ## 2026-12-21: Stardust Trails (GD06) checked against the Reddit thread; one shop on two domains is one row
 
 The r/GundamTCG post "Stardust Trails boxes are $75.95 at the cheapest US shops" drew a reader linking a cheaper comparison
