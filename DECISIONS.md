@@ -3745,3 +3745,21 @@ Follow-up to "An assistant that opens a buy link lands on our product page". Che
 link did that, but a Gunpla kit's sent ChatGPT to the home page, because its `p` is the kit's barcode and only TCGplayer product ids were
 looked up. `/go` now tries the barcode too (`ourPage` in `src/app/go/route.ts`, `kitByJan` in `src/lib/kits.ts`). People go to the shop
 as before. `tests/ai-reader.test.ts`.
+
+## 2026-12-22: The home page opens with a price
+
+- We counted which pages ChatGPT opens for its users on every site (Vercel's own request counts, 24 hours to 07:00 UTC). The home
+  pages lead, about 570 times in the day, and this one said how many stores we read and never a price or a date; an assistant's index
+  keeps about 200 characters from the heading on. Same change as TCG Prices (tcgcompare #498), DexCompare (#723) and MTG Compare
+  (#610).
+- `/` and `/sealed` (`lib/home-line.ts`, `wantedAnswer`): "Cheapest Gundam Stardust Trails Booster Box in US stores, checked by Gundam
+  Compare on 22 December 2026: $69.99 at wolcow gaming." It is the booster box people open most that a store in the visitor's market
+  has in stock, and that store. Never "the cheapest box": that is often a listing filed as the wrong product. A pre-order row is not
+  in stock, a sold-out one even less: neither sets the price.
+- On `/` the bold line stays first and the line takes the long sentence's place, so a phone and a short laptop still show the bold
+  line only. It is in the HTML at every width.
+- The sale pages (`saleAnswer`) name one deal in each of the page's first three countries, for Boxing Day Australia, the UK and
+  Canada: the deal people want most, against the middle of five or more stores where there are that many. Never the widest gap, the
+  likeliest wrong listing. What the day is and how the page is made moved to "How to read this" at its end.
+- Titles, headings, descriptions and links are unchanged (Google's freeze to 25 December). `tests/answer-lines.test.ts`. Read about 5
+  January: `ai-reads.json` (TCGEmpire, branch `ai-reads`) counts the opens a day.
