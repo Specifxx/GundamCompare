@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AnswerLine } from "@/components/AnswerLine";
-import { byMarket, preordersAnswer, setAnswer, withoutSet, type AnswerProduct, type SetInput } from "@/lib/answer-lines";
+import { byMarket, kitAnswer, preordersAnswer, setAnswer, withoutSet, type AnswerProduct, type SetInput } from "@/lib/answer-lines";
 import { partsText } from "@/lib/answer-parts";
 import { withGame } from "@/lib/preorders";
 import { CURRENCY, type Market, type Offer, type Product } from "@/lib/site-types";
@@ -106,4 +106,20 @@ test("nothing but the share button stands between the heading and the line", () 
     assert.ok(src.includes("</h1>") && between.length > 0, `${page} has both`);
     assert.doesNotMatch(between.replace(/\{\/\*[\s\S]*?\*\/\}/g, ""), /<(p|h2|ul|dl|section|Link)\b/, page);
   }
+});
+
+test("a kit's line names its cheapest shop, one in hand before a pre-order, and a sold-out kit what its shops still ask", () => {
+  const kit = (offers: Offer[], market: Market = "US", day: string | null = DAY) => partsText(kitAnswer({ name: "HG 1/144 Aerial", offers, day, storeName }, market));
+  const on = `checked by ${US} on 21 December 2026`;
+  const out = { inStock: false }, pre = { preorder: true };
+  assert.equal(kit([o("a", 1999), o("a", 2099), o("b", 1799), o("ebay", 900), o("b", 100, "US", out)]), `Cheapest HG 1/144 Aerial in the US, ${on}: $17.99 at Shop B, 2 shops in stock.`);
+  assert.equal(kit([o("co", 1999)]), `Cheapest HG 1/144 Aerial in the US, ${on}: $19.99 at Wilson Trading Card Co.`);
+  assert.equal(kit([o("a", 1999), o("b", 1500, "US", pre)]), `Cheapest HG 1/144 Aerial in the US, ${on}: $19.99 at Shop A.`);
+  assert.equal(kit([o("a", 1999, "US", pre), o("b", 1500, "US", pre)]), `Cheapest HG 1/144 Aerial pre-order in the US, ${on}: $15.00 at Shop B, 2 shops taking orders.`);
+  assert.equal(kit([o("a", 1999), o("b", 1299, "UK")], "AU"), `${US} found no Australian shop with HG 1/144 Aerial in stock on 21 December 2026. In the US: US$19.99 at Shop A.`);
+  assert.equal(kit([o("b", 1299, "UK", pre)]), `${US} found no US shop with HG 1/144 Aerial in stock on 21 December 2026. On pre-order in the UK: £12.99 at Shop B.`);
+  const gone = [o("a", 2199, "US", out), o("b", 2099, "US", out), o("b", 1299, "UK", out)];
+  assert.equal(kit(gone), `HG 1/144 Aerial is sold out at every shop ${US} checked on 21 December 2026. The lowest price still listed in the US: $20.99 at Shop B.`);
+  assert.match(kit(gone, "SG"), /still listed in the US: US\$20\.99 at Shop B\.$/);
+  assert.equal(kit([], "US", null), `No shop ${US} checked today lists HG 1/144 Aerial.`);
 });

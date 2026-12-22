@@ -1,9 +1,12 @@
-// Kit pages (2026-11-14): a kit page is noindex and out of the sitemap only when nothing on it is priced. A sold-out
-// shop row with its own price, or an eBay row, keeps it indexed. URLs, titles and canonicals never change.
+// Kit pages: Google lists one, and the sitemap has it, when two shops have it in stock or search already finds it (2026-11-19). The other
+// engines (Bing, Copilot, ChatGPT's own index) list every kit with a price from anywhere, a sold-out shop row or an eBay row included
+// (2026-12-22). URLs, titles and canonicals never change.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { kitIndexable } from "@/lib/indexing";
+import { kitIsIndexable, kitListing, kitOffers, kits } from "@/lib/kits";
+import { robotsFor } from "@/lib/robots-meta";
 
 const read = (p: string) => readFileSync(p, "utf8");
 
@@ -14,9 +17,19 @@ test("a kit with no price from anywhere is thin; any shop price (sold out too) o
   assert.equal(kitIndexable([], 1), true); // an eBay row alone
 });
 
-test("the kit page sets noindex,follow from kitIsIndexable and keeps its canonical; the sitemap filters by it", () => {
+test("a kit held back from Google is held back from Google alone, and one with no price from everyone", () => {
+  const of = (l: string) => kits().filter((k) => kitListing(k) === l);
+  for (const k of kits()) assert.equal(kitListing(k) === "everyone", kitIsIndexable(k), k.slug);
+  assert.ok(of("everyone").length > 0 && of("not-google").length > 0);
+  for (const k of of("not-google")) assert.ok(kitOffers(k.jan).some((o) => o.cents > 0), k.slug);
+  assert.deepEqual(robotsFor("everyone"), {}, "no key at all: the site's own tag stays");
+  assert.deepEqual(robotsFor("not-google").robots, { index: true, follow: true, googleBot: { index: false, follow: true } });
+  assert.deepEqual(robotsFor("nobody").robots, { index: false, follow: true });
+});
+
+test("the kit page takes its robots tag from kitListing and keeps its canonical; the sitemap stays Google's list", () => {
   const page = read("src/app/kit/[slug]/page.tsx");
-  assert.match(page, /kitIsIndexable\(k\) \? \{\} : \{ robots: \{ index: false, follow: true \} \}/);
+  assert.match(page, /\.\.\.robotsFor\(kitListing\(k\)\)/);
   assert.match(page, /canonical: `\/kit\/\$\{k\.slug\}`/);
   assert.doesNotMatch(page, /redirect\(|permanentRedirect\(/);
   // A Product with no offers is a Search Console error: drawn only when an in-stock US shop backs it.

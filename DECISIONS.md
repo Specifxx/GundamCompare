@@ -3701,3 +3701,35 @@ pre-orders page. Ported from Lorcana Compare's change of the same day.
 - "Booster box" means the plain one (`boosterBox` in `lib/hubs.ts`). No Gundam set has two today; Lorcana's Collector box showed why.
 - Gunpla kit pages, titles, headings, links and robots are unchanged (Google's freeze to 25 December). Read about 5 January: ChatGPT
   visitors for each page it opens, against 22 December. `tests/answer-lines.test.ts`.
+
+## 2026-12-22: Gunpla kit pages answer in their first line, and only Google is told to leave the thin ones out
+
+Same day, same reason as the entries above (owner: "Im starting to realise how important AEO is so we need to focus"). The kit pages are
+most of this site: 2,490 of them.
+
+- **First line.** Under the heading stood "4 in-stock listings in United States, Canada." or "Sold out at every shop we track today.", which
+  is all that free ChatGPT, answering from about 200 characters after the heading, could know of a kit. Now `kitAnswer`
+  (`lib/answer-lines.ts`) says the kit, the country, who checked and when, the cheapest shop and how many have it. One in hand comes before
+  a pre-order. With no shop here it says where it can be had; sold out everywhere, the lowest price its shops still list. Never eBay,
+  never converted; drawn in the visitor's own market.
+- **Robots.** Since 19 November a kit asks to be listed only when two shops have it in stock or search already finds it, a rule for Google's
+  core update that `noindex` applied to every engine. 1,449 kit pages were hidden from Bing, Copilot and ChatGPT's own index for it, each
+  with two or more shops' prices. `kitListing` (`lib/kits.ts`, `lib/robots-meta.ts`) now says noindex to Googlebot by name and leaves
+  them open to the rest, as TCG Prices and DexCompare do since today. The sitemap stays Google's list (1,041 kits), and Google's answer
+  is unchanged. To undo it, make `kitListing` return "nobody" for them.
+- Titles, headings, addresses and links are unchanged. `tests/kit-indexing.test.ts`, `tests/answer-lines.test.ts`.
+
+## 2026-12-22: Bing hears about a page when it is live, and again when it says something new
+
+- Copilot, Yahoo and most of DuckDuckGo answer from Bing's index, and IndexNow is how a site tells Bing that a page changed (owner, 22
+  December: "what about yahoo and bing"). Google does not take it. Same change as TCG Prices (tcgcompare #494), which has the reasons.
+- What was wrong here. About the same 36 addresses went every day, changed or not, `/cards` (a noindex search page) and `/tools/rising` (a
+  redirect) among them, while 19 of the 25 set pages, the pre-order page, the seven `/sealed/<type>` pages, most products and every one of
+  the kit pages were never sent. It also ran before the day's release, so new words were not on the page yet.
+- Now (`scripts/indexnow-submit.ts`) the list is the sitemap and the kits held back from Google alone: 2,715 pages, so the first round
+  takes three days. Set, pre-order and type pages go again when their first line names another price or shop or is worded anew (its day
+  left out), guides when edited, the home page and the lists of the day's prices once a day, products and kits when their cheapest shop
+  price moves 5%, and all of them once when the sentence they carry is worded anew.
+- `scripts/wait-release.sh` holds the ping until Vercel says this run's own commit is live (at most 25 minutes). Not live: nothing is sent
+  or recorded, and the pages stay due. What was sent is `data/state/indexnow.json`. The ops check "Bing ping" is amber after three days
+  without an accepted ping. `tests/indexnow.test.ts`.

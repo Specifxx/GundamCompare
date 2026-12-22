@@ -126,3 +126,35 @@ export function preordersAnswer(releases: readonly SetInput[], market: Market): 
 export function byMarket(line: (market: Market) => Part[]): MarketLines {
   return Object.fromEntries(MARKETS.map((m) => [m, line(m)] as const).filter(([, parts]) => parts.length > 0));
 }
+
+export interface KitInput {
+  name: string;
+  offers: readonly Offer[];
+  day: string | null;
+  storeName: (o: Offer) => string;
+}
+
+/** /kit/<kit>: the cheapest shop that has it and how many do; with none here, where it can be had; sold out everywhere, what the shops still ask. */
+export function kitAnswer(i: KitInput, market: Market): Part[] {
+  const m = PLACE[market];
+  const shops = i.offers.filter((o) => o.currency === CURRENCY[o.market] && o.cents > 0 && !NOT_A_STORE.has(o.source)).sort((a, b) => a.cents - b.cents);
+  // One in hand comes before a pre-order, whatever they cost.
+  const openIn = (x: Market): Offer[] => {
+    const open = shops.filter((o) => o.market === x && o.inStock);
+    return open.some((o) => !o.preorder) ? open.filter((o) => !o.preorder) : open;
+  };
+  const at = (o: Offer): Part[] => [price(o.cents, o.market, market), ` at ${i.storeName(o).trim()}`];
+  const end = (o: Offer) => (i.storeName(o).trim().endsWith(".") ? "" : ".");
+  const here = openIn(market);
+  if (here.length) {
+    const n = new Set(here.map((o) => o.source)).size;
+    const more = n > 1 ? `, ${n} shops ${here[0].preorder ? "taking orders" : "in stock"}.` : end(here[0]);
+    return [`Cheapest ${i.name}${here[0].preorder ? " pre-order" : ""} in ${m.place}, checked by ${SITE.name}`, ...onDay(i.day), ": ", ...at(here[0]), more];
+  }
+  const other = MARKETS.map((x) => openIn(x)[0]).find(Boolean);
+  if (other) return [`${SITE.name} found no ${m.adjective} shop with ${i.name} in stock`, ...onDay(i.day), `. ${other.preorder ? "On pre-order in" : "In"} ${PLACE[other.market].place}: `, ...at(other), end(other)];
+  const listed = shops.find((o) => o.market === market) ?? MARKETS.map((x) => shops.find((o) => o.market === x)).find(Boolean);
+  return listed
+    ? [`${i.name} is sold out at every shop ${SITE.name} checked`, ...onDay(i.day), `. The lowest price still listed in ${PLACE[listed.market].place}: `, ...at(listed), end(listed)]
+    : [`No shop ${SITE.name} checked`, ...onDay(i.day), ` lists ${i.name}.`];
+}

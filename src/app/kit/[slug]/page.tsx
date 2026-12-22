@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
-import { gradeSlug, GRADE_LABEL, kitAdTiles, kitBest, kitBySlug, kitEbayOffers, kitImage, kitIsIndexable, kitLowsOf, kitOffers, kits, kitsUpdatedAt, popular, scaleHubOf } from "@/lib/kits";
+import { gradeSlug, GRADE_LABEL, kitAdTiles, kitBest, kitBySlug, kitEbayOffers, kitImage, kitListing, kitLowsOf, kitOffers, kits, kitsUpdatedAt, popular, scaleHubOf } from "@/lib/kits";
+import { byMarket, kitAnswer } from "@/lib/answer-lines";
 import { money } from "@/lib/format";
+import { robotsFor } from "@/lib/robots-meta";
+import { dayInWords } from "@/lib/type-list";
+import { AnswerLine } from "@/components/AnswerLine";
 import { PriceTable } from "@/components/PriceTable";
 import { CardStickyBuyBar, CardTopBuy, CheckedAgo } from "@/components/CardBuy";
 import { KitGrid } from "@/components/KitTile";
@@ -55,8 +59,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: { absolute: title },
     description,
     alternates: { canonical: `/kit/${k.slug}` },
-    // No price from anywhere: reachable, links followed, out of the index and the sitemap (lib/indexing.ts kitIndexable).
-    ...(kitIsIndexable(k) ? {} : { robots: { index: false, follow: true } }),
+    // Reachable, links followed, and out of Google's index unless two shops have it in stock; out of every index with no price from anywhere.
+    ...robotsFor(kitListing(k)),
     openGraph: { type: "website", siteName: SITE.name, url: `/kit/${k.slug}`, title, description, images },
     twitter: { card: "summary_large_image", images },
   };
@@ -86,7 +90,7 @@ export default function KitPage({ params }: { params: { slug: string } }) {
   // eBay ads of the kit itself first, then its grade's popular kits.
   const adTiles = kitAdTiles([k, ...sameGrade], 10);
   const lows = kitLowsOf(k.jan);
-  const markets = [...new Set(inStock.map((o) => o.market))];
+  const answer = { name: k.name, offers, day: dayInWords(kitsUpdatedAt()), storeName: sourceNameServer };
   // "Where is it cheapest?" from this kit's own shop prices and history (lib/buyer-read.ts, 2026-11-23 SEO quality pass):
   // shops only, never eBay or Amazon, each market in its own currency.
   const usLows = lows.US ?? [];
@@ -162,11 +166,7 @@ export default function KitPage({ params }: { params: { slug: string } }) {
               {k.image && <img src={kitImage(k.image, 200)} alt={k.name} className="plate h-[88px] w-[88px] shrink-0 object-contain p-1 md:hidden" width={88} height={88} />}
               <h1 className="font-display text-2xl font-black md:text-3xl">{k.name} price</h1>
             </div>
-            <p className="mt-2 text-sm text-muted">
-              {inStock.length
-                ? `${inStock.length} in-stock listing${inStock.length === 1 ? "" : "s"}${markets.length ? ` in ${markets.map((x) => MARKET_LABEL[x]).join(", ")}` : ""}.`
-                : "Sold out at every shop we track today."}
-            </p>
+            <AnswerLine lines={byMarket((mk) => kitAnswer(answer, mk))} className="mt-2 text-sm text-muted" />
             <CardTopBuy offers={withEbay} productId={pid} ebayQuery={search} amazon={amazon} />
             {SITE.priceAlerts && <WatchPrice site={SITE.key} productId={pid} prices={alertPrices} />}
           </header>

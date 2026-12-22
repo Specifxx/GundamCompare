@@ -33,11 +33,12 @@ export function typeRows(items: readonly Product[], today: string): TypeRow[] {
 /** "booster boxes", but "Illumineer's Troves" keeps its capitals: a label with a capital inside is a product's own name. */
 export const typeNoun = (label: string) => (/ [A-Z]/.test(label) ? label : label.toLowerCase());
 
-/** "22 December 2026", the day the prices were read. */
-export function checkedDay(): string | null {
-  const at = meta()?.updatedAt;
-  return at ? new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null;
-}
+/** "22 December 2026"; null is never guessed. */
+export const dayInWords = (at: string | null | undefined): string | null =>
+  at ? new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null;
+
+/** The day the prices were read. */
+export const checkedDay = (): string | null => dayInWords(meta()?.updatedAt);
 
 const bySale = (rows: readonly TypeRow[]) => rows.filter((r) => r.store && !r.upcoming).sort((a, b) => a.store!.cents - b.store!.cents);
 
