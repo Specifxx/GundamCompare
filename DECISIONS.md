@@ -3627,6 +3627,13 @@ Bill: a full SEO and AEO audit, shipped now; page visitors are the first priorit
 - **`/sets`** still described card lists and showed "0 cards" and an empty set value after the move to sealed only. It now shows each
   set's booster box price, the cheapest US store with it in stock and the number of sealed products, and links every type list.
 
+## 2026-12-22: Crawl audit: pages Google can read whole, and reach
+
+Bill: "I want fully optimised for crawling", and visitors first. From a crawl of the network's sites as phone and desktop Google.
+
+- **/embed works and has a way in.** Its example looked for a single card, and the site is sealed only, so it linked /embed/card/CARD-SLUG (a 404). It now shows a real sealed product, and /about links the page.
+- **The seasonal pages have a way in.** /boxing-day, /january-sales and /lunar-new-year were in the sitemap with no followed link to them. The Deal Finder links whichever is in season (`salesInSeason`), as one quiet text line.
+
 ## 2026-12-21: Measured shipping on the sealed price rows; unknown shipping is never free
 
 Reddit feedback (owner, 2026-12-21: "$95 + $20 shipping must rank behind $105 shipped"; "label unknown shipping, keep it out of
