@@ -11,6 +11,7 @@ import { searchFound } from "./search-demand";
 import fs from "node:fs";
 import path from "node:path";
 import type { Series } from "./series";
+import { ADS_ON } from "./traffic-gate";
 
 let cache: { root: string; file: KitFile; bySlug: Map<string, Kit>; byJan: Map<string, Kit> } | null = null;
 function load() {
@@ -206,3 +207,5 @@ export interface KitAdTile {
 export function kitAdTiles(list: Kit[], limit: number): KitAdTile[] {
   return list.filter((k) => k.image).slice(0, limit).map((k) => ({ jan: k.jan, name: k.name, image: kitImage(k.image!, 240) }));
 }
+/** The tiles a kit page hands to its own ad block: none while the traffic gate keeps the ordinary ads off (pageAds in lib/card-ads.ts). */
+export const pageKitTiles = (list: Kit[], limit: number): KitAdTile[] => (ADS_ON ? kitAdTiles(list, limit) : []);

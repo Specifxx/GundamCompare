@@ -8,7 +8,7 @@ import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
 import { setById } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
-import { adSearch, cardAds } from "@/lib/card-ads";
+import { adSearch, pageAds } from "@/lib/card-ads";
 import { sealedHubs } from "@/lib/hubs";
 import { checkedDay, typeAnswer, typeFaq, typeNoun, typeRows } from "@/lib/type-list";
 import { TYPE_NOTES } from "@/content/type-notes";
@@ -60,7 +60,7 @@ export default function SealedHub({ params }: { params: { type: string } }) {
         </div>
       </section>
       {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds ads={cardAds({ kind: "sealed", limit: 10 })} search={adSearch()} page="sealed-type" />
+      <InlineAds ads={pageAds({ kind: "sealed", limit: 10 })} search={adSearch()} page="sealed-type" />
     </div>
   );
 }

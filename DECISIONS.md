@@ -3884,3 +3884,11 @@ The import read only DexCompare's and MTG Compare's own lists of shops nobody ca
   (`lib/import/closed-shops.ts`) now reads that list as well. Kimochi Kardz, Bulwark Games and Atomili Collectables are sold out here from the next import: 15 sealed rows. Bulwark still posts model kits, and kits are not touched.
 - Same rules as before: only the shop's own words count, an entry over 72 hours old is forgotten, a list that cannot be read closes nobody. A shop that posts sealed product all the same is not on it for us (`posts`).
 - `tests/closed-shops.test.ts`. Undo: the last `try` block in `loadClosedShops`.
+
+## 2026-12-22: A page carries no ad tiles while the gate is closed
+
+The traffic gate (owner, 19 December) hid the ad blocks, but every page still carried their tiles in its HTML for blocks nobody saw. Pages now ask `pageAds()` / `pageRailAds()` (`lib/card-ads.ts`) and `pageKitTiles()` (`lib/kits.ts`), which
+hand over nothing while `ADS_ON` is false and exactly the old tiles once the gate opens. The quick view's own eBay tiles are not switched and still read `cardAds()`. YGO Compare has done the same since 22 December; Lorcana and Cyberpunk
+fetch their tiles in the browser and need nothing.
+
+- `tests/traffic-gate.test.ts`. Undo: let the three functions return the tiles whatever `ADS_ON` says.

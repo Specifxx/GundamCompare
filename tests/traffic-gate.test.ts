@@ -27,3 +27,16 @@ test("the build reads the daily gate file, and pop-ups never run without ads", (
   assert.match(readFileSync(cfg, "utf8"), /trafficGateEnv\("gundam"\)/);
   assert.match(readFileSync("src/lib/traffic-gate.ts", "utf8"), /export const POPUPS_ON = ADS_ON && /);
 });
+
+test("a page carries ad tiles only while the gate is open: they were part of every page's HTML for blocks nobody saw", async () => {
+  const { ADS_ON } = await import("@/lib/traffic-gate");
+  const { cardAds, pageAds, pageRailAds, sealedRailAds } = await import("@/lib/card-ads");
+  const { kitAdTiles, kits, pageKitTiles, popular } = await import("@/lib/kits");
+  const none = { ebay: {}, tcgplayer: [] };
+  assert.deepEqual(pageAds({ limit: 10 }), ADS_ON ? cardAds({ limit: 10 }) : none);
+  assert.deepEqual(pageRailAds(14), ADS_ON ? sealedRailAds(14) : none);
+  assert.deepEqual(pageKitTiles(popular(kits()), 12), ADS_ON ? kitAdTiles(popular(kits()), 12) : []);
+  for (const f of files("src/app").filter((x) => /(page|layout)\.tsx$/.test(x)))
+    assert.doesNotMatch(readFileSync(f, "utf8"), /\b(cardAds|sealedRailAds|kitAdTiles)\(/, `${f} hands its blocks pageAds() or pageKitTiles()`);
+  assert.match(readFileSync("src/app/api/quick/[slug]/route.ts", "utf8"), /ads: cardAds\(/, "the quick view's own eBay tiles are not switched");
+});

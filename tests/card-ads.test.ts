@@ -52,7 +52,7 @@ test("the ads are ONE native horizontal block per page (owner, 2026-11-13); the 
   const read = (f: string) => readFileSync(f, "utf8");
   assert.match(read("src/components/QuickView.tsx"), /Ad · live listings on eBay/);
   assert.doesNotMatch(read("src/components/QuickView.tsx"), /CompactCardAds/);
-  assert.match(read("src/app/layout.tsx"), /<DockAds ads=\{cardAds\(/);
+  assert.match(read("src/app/layout.tsx"), /<DockAds ads=\{pageAds\(/);
   assert.doesNotMatch(read("src/app/layout.tsx"), /SideAds/);
   for (const [f, page] of [["src/app/page.tsx", "home"], ["src/app/card/[slug]/page.tsx", "card"], ["src/app/sets/[slug]/page.tsx", "set"], ["src/app/sealed/page.tsx", "sealed"], ["src/app/sealed/[type]/page.tsx", "sealed-type"], ["src/app/kit/[slug]/page.tsx", "kit"], ["src/app/kits/page.tsx", "kits"], ["src/app/kits/grade/[grade]/page.tsx", "kit-grade"], ["src/app/kits/scale/[scale]/page.tsx", "kit-scale"]] as const) {
     const src = read(f);
@@ -122,6 +122,6 @@ test("the side rails (owner, 2026-12-06): TCGplayer only, three either side from
   assert.match(layout, /<main id="main" className="relative min-w-0 flex-1">/, "inside main, so it ends where the content ends");
   assert.match(layout, /<GutterAds /, "on every page");
   assert.doesNotMatch(layout, /AdRouteGate/, "no page is ad-free");
-  assert.match(layout, /const railTiles = sealedRailAds\(/, "sealed products, most popular first (owner, 2026-12-08)");
+  assert.match(layout, /const railTiles = pageRailAds\(/, "sealed products, most popular first (owner, 2026-12-08)");
   assert.match(layout, /<GutterAds ads=\{railTiles\}/, "the rails and the phone TCGplayer strip read the same list (2026-12-08)");
 });
