@@ -3789,3 +3789,20 @@ because a shop's key differs between sites. A mention older than 72 hours is for
 Four of our shops are on them today (Twin Moons, Common Ground Games, Game Realm, Gamer's Gauntlet): 30 in-stock rows on 20 products, the
 cheapest on none of them yet. The other card sites got the same rule today. Kits are not read from these shops. Undo: the
 `sellOutClosedShops` line in `scripts/import-all.ts`. `tests/closed-shops.test.ts`.
+
+## 2026-12-22: The first line fits in what an assistant keeps, and agrees with the price table
+
+ChatGPT's own index keeps about 200 characters of a page, counted from the heading. On 40 of 138 product pages the day came later than that, because the price row and the
+product's long name stood before it, and on 315 of 2,490 kit pages the price did. One kit is left.
+
+- **Product pages** (`productAnswer`, `lib/answer-lines.ts`): the day, the price and the store come first and the name after them. "Checked by Gundam
+  Compare on 22 December 2026: $69.99 at wolcow gaming is the cheapest in-stock price in US stores for Stardust Trails Booster Box. …" In the HTML the
+  line follows the heading; on the page it keeps its place under the price row (`order`). The same words for every reader.
+- **TCGplayer is a marketplace in it, never a store.** The old line could name it as the seller. A store's price answers, with TCGplayer's beside it where
+  that is lower (26 products); where no US store has the product (57) TCGplayer's price answers and the line says so.
+- **Kit pages** (`kitAnswer`) say it in the same order: "Checked by Gundam Compare on …: $11.57 at Galactic Toys is the cheapest in-stock price in US shops for …". A kit
+  only shops abroad have says where, then that no US shop has it; one sold out everywhere says so first.
+- **Set and pre-order pages** leave the set's name to the heading where saying it twice would push the first price out. With no US store in stock, an
+  American reads TCGplayer's market price first, because it is a US price.
+- **The home page and /sealed** give up "checked by Gundam Compare", then "Gundam", where the sentence would not fit with the store's name (`wantedAnswer`).
+- Titles, headings and descriptions are unchanged (title freeze to 25 Dec). `tests/answer-lines.test.ts`.
