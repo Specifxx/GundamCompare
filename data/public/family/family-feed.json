@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-22T00:43:04.523Z",
+ "generatedAt": "2026-12-22T23:13:04.353Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -15,13 +15,13 @@
    "region": "US",
    "title": "Starter Deck 03: Zeon's Rush",
    "url": "https://www.gundamcompare.com/card/starter-deck-03-zeons-rush",
-   "cents": 3200,
+   "cents": 4499,
    "currency": "USD",
-   "store": "Card Boyz",
+   "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5211,
+   "refCents": 5231,
    "refLabel": "TCGplayer market price",
-   "savingPct": 39
+   "savingPct": 14
   },
   {
    "kind": "deal",
@@ -33,7 +33,7 @@
    "currency": "USD",
    "store": "Double Infinity Gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/650748_200w.jpg",
-   "refCents": 13747,
+   "refCents": 13745,
    "refLabel": "TCGplayer market price",
    "savingPct": 13
   },
@@ -43,13 +43,13 @@
    "region": "US",
    "title": "Stardust Trails Booster Box",
    "url": "https://www.gundamcompare.com/card/stardust-trails-booster-box",
-   "cents": 6999,
+   "cents": 6995,
    "currency": "USD",
-   "store": "wolcow gaming",
+   "store": "Realgoodeal",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710652_200w.jpg",
-   "refCents": 7944,
+   "refCents": 7815,
    "refLabel": "TCGplayer market price",
-   "savingPct": 12
+   "savingPct": 10
   },
   {
    "kind": "deal",
@@ -61,7 +61,7 @@
    "currency": "USD",
    "store": "Zulus Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619072_200w.jpg",
-   "refCents": 30072,
+   "refCents": 30038,
    "refLabel": "TCGplayer market price",
    "savingPct": 10
   },
@@ -248,20 +248,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "CA",
-   "title": "HG 1/144 Cherudim Gundam Gnhw/R",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-cherudim-gundam-gnhw-r",
-   "cents": 2299,
-   "currency": "CAD",
-   "store": "Gundam Extra",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg00-cherudim-gundam-gnhw-r-00.jpg?v=1737660167",
-   "refCents": 3199,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "CA",
    "title": "HG 1/144 GQuuuuuuX",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-gquuuuuux",
    "cents": 2299,
@@ -331,6 +317,34 @@
   {
    "kind": "deal",
    "cluster": "hobby",
+   "region": "CA",
+   "title": "HG 1/144 Turn A Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-wd-m01",
+   "cents": 1999,
+   "currency": "CAD",
+   "store": "Gundam Extra",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgcc-wd-m01-turn-a-gundam-00.jpg?v=1737662353",
+   "refCents": 2597,
+   "refLabel": "median store price",
+   "savingPct": 23
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "HG 1/144 GQuuuuuuX",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gquuuuuux",
+   "cents": 1499,
+   "currency": "GBP",
+   "store": "Dragoon Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-gms-o-gquuuuuux-gp.jpg?v=1737756640",
+   "refCents": 2000,
+   "refLabel": "median store price",
+   "savingPct": 25
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
    "region": "UK",
    "title": "HG 1/144 Bocata's Gelgoog (GQ)",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-bokatas-gelgoog-gq",
@@ -360,57 +374,43 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MG 1/100 Unicorn Gundam",
-   "url": "https://www.gundamcompare.com/kit/mg-1-100-unicorn-gundam",
-   "cents": 4790,
+   "title": "HG 1/144 Gundam Barbatos",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-barbatos",
+   "cents": 1040,
    "currency": "GBP",
-   "store": "Red Sun Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-rx-0-unicorn-gundam-00.jpg?v=1737659864",
-   "refCents": 6095,
+   "store": "Dragoon Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-ibo-gundam-barbatos-00.jpg?v=1737663993",
+   "refCents": 1198,
    "refLabel": "median store price",
-   "savingPct": 21
+   "savingPct": 13
   },
   {
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MGSD Gundam Aerial",
-   "url": "https://www.gundamcompare.com/kit/mgsd-gundam-aerial",
-   "cents": 3200,
+   "title": "HG 1/144 Rising Freedom Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-rising-freedom-gundam",
+   "cents": 1899,
    "currency": "GBP",
-   "store": "GundamLAB",
-   "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/uVFEMDqxVHnyutI1.jpg?v=1762287184",
-   "refCents": 3900,
+   "store": "Dragoon Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-rising-freedom-gundam-gp2_1.jpg?v=1737728182",
+   "refCents": 2160,
    "refLabel": "median store price",
-   "savingPct": 18
+   "savingPct": 12
   },
   {
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "MGSD Gundam Barbatos",
-   "url": "https://www.gundamcompare.com/kit/mgsd-gundam-barbatos",
-   "cents": 3800,
+   "title": "HG 1/144 Gundam Barbatos Lupus",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-barbatos-lupus",
+   "cents": 1040,
    "currency": "GBP",
-   "store": "GundamLAB",
-   "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/153_5863_o_1hckgk9vf3cb14v2mgh1m091utm23_37c6a1c9-2479-49b8-b744-641a900e72c4.jpg?v=1762280928",
-   "refCents": 4495,
+   "store": "Dragoon Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-ibo-gundam-barbatos-lupus-00.jpg?v=1737664944",
+   "refCents": 1170,
    "refLabel": "median store price",
-   "savingPct": 15
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
-   "title": "RG 1/144 Aile Strike Gundam",
-   "url": "https://www.gundamcompare.com/kit/rg-1-144-aile-strike-gundam",
-   "cents": 2400,
-   "currency": "GBP",
-   "store": "GundamLAB",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/rg-gat-x105-aile-strike-gundam-00_1.jpg?v=1737660855",
-   "refCents": 2795,
-   "refLabel": "median store price",
-   "savingPct": 14
+   "savingPct": 11
   }
  ]
 }
