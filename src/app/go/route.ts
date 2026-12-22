@@ -19,10 +19,17 @@ const ALLOWED = [
   ...[...SITE.stores, ...(SITE.kits?.stores ?? [])].map((s) => new RegExp(`(^|\\.)${new URL(s.base).hostname.replace(/^www\./, "").replace(/\./g, "\\.")}$`, "i")),
 ];
 
-/** Our own page a buy link sits on: the product's, else the home page. */
+/** Our own page for the `p` a buy link carries: the product's, or the model kit's, whose `p` is its barcode; null when it is neither. */
+async function ourPage(pid: number): Promise<string | null> {
+  const product = (await import("@/lib/data")).productById(pid);
+  if (product) return `/card/${product.slug}`;
+  const kit = (await import("@/lib/kits")).kitByJan(String(pid));
+  return kit ? `/kit/${kit.slug}` : null;
+}
+
+/** An assistant's reader goes to the page the buy link sits on, else the home page. */
 async function toOurPage(pid: number | null, base: string): Promise<Response> {
-  const product = pid ? (await import("@/lib/data")).productById(pid) : null;
-  const res = NextResponse.redirect(new URL(product ? `/card/${product.slug}` : "/", base), 302);
+  const res = NextResponse.redirect(new URL((pid && (await ourPage(pid))) || "/", base), 302);
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
   res.headers.set("Cache-Control", "private, no-store");
   return res;

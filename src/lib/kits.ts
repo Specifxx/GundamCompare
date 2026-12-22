@@ -23,6 +23,7 @@ function load() {
 export const kitsOn = () => !!SITE.kits && load().file.kits.length > 0;
 export const kits = () => load().file.kits;
 export const kitBySlug = (slug: string) => load().bySlug.get(slug) ?? null;
+export const kitByJan = (jan: string) => load().byJan.get(jan) ?? null;
 export const kitsUpdatedAt = () => load().file.generatedAt || null;
 export const kitStoreStatus = () => load().file.stores;
 

@@ -3738,3 +3738,10 @@ most of this site: 2,490 of them.
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: An assistant that opens a kit's buy link lands on the kit's page
+
+Follow-up to "An assistant that opens a buy link lands on our product page". Checked on the live site after today's release: a card product's
+link did that, but a Gunpla kit's sent ChatGPT to the home page, because its `p` is the kit's barcode and only TCGplayer product ids were
+looked up. `/go` now tries the barcode too (`ourPage` in `src/app/go/route.ts`, `kitByJan` in `src/lib/kits.ts`). People go to the shop
+as before. `tests/ai-reader.test.ts`.
