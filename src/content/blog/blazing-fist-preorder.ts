@@ -8,7 +8,7 @@ export const post: Post = {
   date: "2026-12-07",
   keywords: ["blazing fist booster box", "gd07 pre order", "gundam card game blazing fist price", "blazing fist booster box price", "gd07 release date", "gundam card game gd07"],
   html: `
-<p><b>Blazing Fist (GD07)</b> is the seventh main booster set for the Gundam Card Game. TCGplayer lists it for <b>29 January 2027</b>, and stores are already taking pre-orders. This page answers the one question that matters before release: what is a fair price for a booster box today, and where is it cheapest?</p>
+<p><b>Blazing Fist (GD07)</b> is the seventh main booster set for the Gundam Card Game. Bandai dates it <b>29 January 2027</b>, and stores are already taking pre-orders. This page answers the one question that matters before release: what is a fair price for a booster box today, and where is it cheapest?</p>
 
 <h2>Blazing Fist booster box pre-order prices today</h2>
 <p>TCGplayer's market price for a Blazing Fist booster box is {{price:735345}} and for a case {{price:735347}}. Store pre-order prices often sit well under that, because TCGplayer's early figure is set by a handful of sellers. Every store we track, cheapest first:</p>
@@ -27,11 +27,20 @@ export const post: Post = {
 </ul>
 
 <h2>What we know, and what we don't</h2>
-<p>The set code (GD07), the name and the 29 January 2027 date come from TCGplayer's listing. We have not seen a full card list yet, so this page makes no claim about chase cards. When the list is published the set page will price every card: <a href="/sets">every set's prices</a>. For how earlier sets moved after release, see <a href="/blog/gundam-card-game-market-six-sets-in">the market six sets in</a>, and to decide between sealed and singles, <a href="/blog/gundam-card-game-booster-box-worth-it">is a booster box worth it?</a></p>
+<p>The 29 January 2027 date, the US$4.99 price for a 12-card pack and the new series, <i>Mobile Suit Gundam: The 08th MS Team</i>, come from <a href="https://www.gundam-gcg.com/en/products/gd07.html" rel="nofollow">Bandai's product page</a>. We have not seen a full card list yet, so this page makes no claim about chase cards. When the list is published the set page will price every card: <a href="/sets">every set's prices</a>. For how earlier sets moved after release, see <a href="/blog/gundam-card-game-market-six-sets-in">the market six sets in</a>, and to decide between sealed and singles, <a href="/blog/gundam-card-game-booster-box-worth-it">is a booster box worth it?</a></p>
+<h2>What comes after Blazing Fist</h2>
+<p>Bandai has dated the next three English releases on its product pages:</p>
+<ul>
+<li><b>Cosmic Crisis (EB02)</b>, 26 February 2027: an extra booster themed on the Gundam SEED series, US$4.99 for a 12-card pack.</li>
+<li><b>Unicorn Awakening (ST15)</b>, 16 April 2027: a starter deck at US$39.99.</li>
+<li><b>Astral Brightness (GD08)</b>, 23 April 2027: the eighth main set, adding <i>Mobile Suit Gundam F91</i>, US$4.99 for a 12-card pack.</li>
+</ul>
+<p>Each joins the <a href="/preorders">pre-orders page</a> once it has a product listing. If you would rather wait for a SEED set, Cosmic Crisis is only four weeks after Blazing Fist.</p>
 <p>Want an email when a box drops? Open the <a href="/card/blazing-fist-booster-box">booster box page</a> and set a price alert, or check any price with the <a href="/tools/is-this-a-good-price">is this a good price? tool</a>.</p>
 `,
   faq: [
-    { q: "When does Gundam Card Game Blazing Fist (GD07) release?", a: "TCGplayer lists it for 29 January 2027. Stores are taking pre-orders now." },
+    { q: "When does Gundam Card Game Blazing Fist (GD07) release?", a: "29 January 2027, by Bandai's product page. Stores are taking pre-orders now." },
+    { q: "What is the next Gundam Card Game set after Blazing Fist?", a: "Cosmic Crisis (EB02), an extra booster themed on the Gundam SEED series, on 26 February 2027. The next main set, Astral Brightness (GD08), follows on 23 April 2027." },
     { q: "How much is a Blazing Fist booster box?", a: "It changes daily. The table on this page lists every store's pre-order price today, cheapest first, next to TCGplayer's market price." },
     { q: "Should I pre-order Blazing Fist or wait?", a: "Pre-order if you want boxes on release weekend, since early allocations of the last set sold out. If you only want the cards, the last set's boxes cost less a few weeks after release than most pre-orders did." },
   ],

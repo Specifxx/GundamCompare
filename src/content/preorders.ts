@@ -28,10 +28,12 @@ export const PREORDER_COPY: PreorderCopy = {
     },
     "blazing-fist": {
       facts: [
-        { label: "Release", value: "29 January 2027 (TCGplayer listing)" },
+        { label: "Release", value: "29 January 2027" },
         { label: "Set code", value: "GD07" },
+        { label: "Pack MSRP", value: "US$4.99, 12 cards" },
+        { label: "New series", value: "The 08th MS Team" },
       ],
-      faq: [{ q: "When is GD07 Blazing Fist?", a: "29 January 2027 per TCGplayer's listing. Some stores already take pre-orders." }],
+      faq: [{ q: "When is GD07 Blazing Fist?", a: "29 January 2027, by Bandai's product page. Some stores already take pre-orders." }],
     },
   },
 };
