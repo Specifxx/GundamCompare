@@ -18,6 +18,7 @@ import { CURRENCY } from "@/lib/site-types";
 import { loadTcgcsv, referenceCents } from "@/lib/import/tcgcsv";
 import { readDemandSlugs } from "@/lib/import/demand";
 import { fetchStore, storeCurrency } from "@/lib/import/shopify";
+import { loadClosedShops, sellOutClosedShops } from "@/lib/import/closed-shops";
 import { buildIndex, handleOf, isForeign, isPreorder, isUnfitListing, looksSealed, matchCard, matchSealed, printingOf } from "@/lib/import/match";
 import {
   ebayCredentials,
@@ -161,6 +162,10 @@ async function main() {
     for (const [id, entry] of Object.entries(prevPrices.byId))
       for (const o of entry.offers) if (o.source !== "ebay" && o.source !== "tcgplayer") addOffer(Number(id), o);
   }
+
+  // A shop whose own pages say it takes no online orders, or posts nothing, is sold out here (lib/import/closed-shops.ts).
+  const closed = sellOutClosedShops(storeOffers.values(), SITE.stores, await loadClosedShops(now));
+  if (closed.length) console.log(`[store] written as sold out (no online orders, or nothing posted): ${closed.join(", ")}`);
 
   // 3. eBay
   const refUsd = new Map(products.map((p) => [p.id, referenceCents(tcg[p.id])]));
