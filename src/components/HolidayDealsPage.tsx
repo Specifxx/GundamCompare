@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
-import { deals, meta, storeDealsIn, type Deal } from "@/lib/data";
-import { money } from "@/lib/format";
-import { shortName } from "@/lib/names";
-import { sourceNameServer } from "@/lib/sources";
+import { deals, meta, storeDealsIn } from "@/lib/data";
 import { blackFriday, cyberMonday, EVENT_NAME, holidayFaq, longDate, seasonYear, splitDeals, type HolidayEvent } from "@/lib/black-friday";
 import { listRegions } from "@/lib/sale-seasons";
 import { FamilyCluster } from "@/components/FamilyCluster";
-import { ADJ, IN, UnderStores } from "@/components/SaleSeasonPage";
+import { SaleRows, type SaleRow } from "@/components/SaleRows";
+import { ADJ, IN, underMarket, underMiddle } from "@/components/SaleSeasonPage";
 import { AnswerParts } from "@/components/AnswerLine";
 import { dealLine, topDeal } from "@/lib/home-line";
 import { postsAbout } from "@/lib/posts";
@@ -76,14 +74,14 @@ export function HolidayDealsPage({ event }: { event: HolidayEvent }) {
         </p>
       </header>
 
-      <Section title="Sealed product under TCGplayer today" rows={sealed} empty="No sealed product is under TCGplayer's market price in a US store today." />
-      {!SITE.sealedOnly && <Section title="Cards under TCGplayer today" rows={cards} empty="No card worth $5 or more is under TCGplayer's market price in a US store today." />}
+      <Section title="Sealed product under TCGplayer today" rows={sealed.map(underMarket)} empty="No sealed product is under TCGplayer's market price in a US store today." />
+      {!SITE.sealedOnly && <Section title="Cards under TCGplayer today" rows={cards.map(underMarket)} empty="No card worth $5 or more is under TCGplayer's market price in a US store today." />}
 
       {others.map((m) => (
         <section key={m} id={m.toLowerCase()} className="flex scroll-mt-20 flex-col gap-4">
           <h2 className="text-2xl font-bold">{EVENT_NAME[event]} deals in {ADJ[m]} stores</h2>
-          <UnderStores title={`Sealed product under other ${ADJ[m]} stores`} rows={storeDealsIn(m, 12, "sealed")} m={m} />
-          {!SITE.sealedOnly && <UnderStores title={`Cards under other ${ADJ[m]} stores`} rows={storeDealsIn(m, 12, "card")} m={m} />}
+          <Section as="h3" title={`Sealed product under other ${ADJ[m]} stores`} rows={storeDealsIn(m, 12, "sealed").map(underMiddle)} empty={nothing(m)} />
+          {!SITE.sealedOnly && <Section as="h3" title={`Cards under other ${ADJ[m]} stores`} rows={storeDealsIn(m, 12, "card").map(underMiddle)} empty={nothing(m)} />}
         </section>
       ))}
 
@@ -116,33 +114,13 @@ export function HolidayDealsPage({ event }: { event: HolidayEvent }) {
   );
 }
 
-function Section({ title, rows, empty }: { title: string; rows: Deal[]; empty: string }) {
+const nothing = (m: Market) => `Nothing is 10% under the other stores in ${IN[m]} today. This fills in as stores cut prices.`;
+
+function Section({ title, rows, empty, as: Title = "h2" }: { title: string; rows: SaleRow[]; empty: string; as?: "h2" | "h3" }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="text-lg font-bold">{title}</h2>
-      {!rows.length ? (
-        <p className="text-sm text-muted">{empty}</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="text-xs uppercase text-muted">
-              <tr><th className="py-1 pr-3">Product</th><th className="py-1 pr-3 text-right">TCGplayer market</th><th className="py-1 pr-3 text-right">Store price</th><th className="py-1 pr-3">Store</th><th className="py-1 text-right">Under market</th></tr>
-            </thead>
-            <tbody>
-              {rows.map((d) => (
-                <tr key={d.p.id} className="border-t border-ink-800">
-                  <td className="py-1.5 pr-3"><Link className="hover:underline" href={`/card/${d.p.slug}`}>{shortName(d.p.name)}</Link></td>
-                  <td className="py-1.5 pr-3 text-right tabular-nums">{money(d.market)}</td>
-                  <td className="py-1.5 pr-3 text-right tabular-nums font-semibold">{money(d.offer.cents, d.offer.currency)}</td>
-                  <td className="py-1.5 pr-3">{sourceNameServer(d.offer)}</td>
-                  <td className="py-1.5 text-right tabular-nums text-up">{d.saving}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <Title className="text-lg font-bold">{title}</Title>
+      {rows.length ? <SaleRows rows={rows} /> : <p className="text-sm text-muted">{empty}</p>}
     </section>
   );
 }
-
