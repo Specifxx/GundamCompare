@@ -3875,6 +3875,8 @@ The chart's "Low" still remembered what the entries above took out: a US$10 sing
 - **Nothing is filled in.** Every new price is one a shop showed that day; where no other shop had the product in stock the line has a gap. Nine charts had never held a right price (seven
   tournament packs were only ever priced by a single card, in eight markets) and show TCGplayer's line alone.
 - `data/` belongs to the import and is never edited by hand. This was a script, run once, merged while no import was going. The next import carries on from the corrected record. To take it back, revert the pull request.
+- **23 December, one chart put right again:** where the right price later fell to the very number the wrong one had shown, the script kept the older, higher price up to the next import. Zeon's Rush in Canada is C$50.00
+  from 19 December, not from the 22nd.
 
 ## 2026-12-22: The daily list of closed shops is read too
 
