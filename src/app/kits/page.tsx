@@ -4,12 +4,15 @@ import Link from "@/components/Link";
 import { SITE } from "@/site.config";
 import { canon, KITS_SHARE_IMAGE } from "@/lib/site";
 import { gradeHubs, kits, kitsOn, kitsUpdatedAt, newKits, pageKitTiles, popular, scaleHubs } from "@/lib/kits";
+import { kitsLines } from "@/lib/kit-lines";
 import { KitGrid } from "@/components/KitTile";
+import { AnswerLine } from "@/components/AnswerLine";
 import { InlineAds } from "@/components/InlineAds";
 import { KitSearch } from "@/components/KitSearch";
 import { CheckedAgo } from "@/components/CardBuy";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { MARKET_LABEL } from "@/lib/site-types";
+import { IN } from "@/components/SaleSeasonPage";
+import { listRegions } from "@/lib/sale-seasons";
 import { FamilyCluster } from "@/components/FamilyCluster";
 
 export const revalidate = 86400; // data only changes with a release (DECISIONS.md, "Vercel cost")
@@ -39,8 +42,9 @@ export default function Kits() {
       <header>
         <Breadcrumbs items={[{ name: cfg.label }]} />
         <h1 className="list-h1 font-display text-3xl font-black">{cfg.label} prices</h1>
-        <p className="mt-2 max-w-3xl text-muted">
-          {all.length.toLocaleString()} {cfg.noun} compared across {cfg.stores.length} hobby shops in {markets.map((m) => MARKET_LABEL[m]).join(", ")}. Every kit is matched by the barcode on its box, so the prices you see are for the same kit. Cheapest in-stock first, in your own currency.
+        <AnswerLine lines={kitsLines(all)} className="mt-2 max-w-3xl text-muted" />
+        <p className="mt-2 max-w-3xl text-sm text-muted">
+          {all.length.toLocaleString("en-US")} {cfg.noun} at {cfg.stores.length} hobby shops in {listRegions(markets.map((m) => IN[m]))}, matched by the barcode on the box, in your own currency.
         </p>
         <div className="mt-2"><CheckedAgo at={kitsUpdatedAt()} /></div>
         <div className="mt-4 max-w-xl"><KitSearch /></div>

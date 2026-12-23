@@ -3917,3 +3917,32 @@ rules on 22 December; here they are read against this site's own catalogue. Ever
 - After changing a rule run `npx tsx scripts/ebay-title-audit.ts --pairs` and read what it prints by eye.
 - `tests/ebay-title.test.ts` (real titles), `tests/sanity.test.ts`. Undo: `listingMatches` without the `refusedTitle` line and without the
   line under it, `searchLowest` without its band.
+
+## 2026-12-23: The list pages open with their answer
+
+ChatGPT's index keeps a page's title and about 200 characters counted from its heading. Here the kit lists (19 times a day), the price movers, the Hot 100, the Deal Finder, the set list, the monthly price report and the Black Friday page still gave
+no price, or no day, in them: they said how the page works. They open with their own answer now (`lib/home-line.ts` picks the products from the
+day's data, `lib/answer-lines.ts` has the words), and the sentence that stood there got shorter, so no page grew:
+
+- **`/movers`**, **`/hot-100`**: the first riser and the first faller of the lists below.
+- **`/tools/deal-finder`**: the US store deal people want most.
+- **`/black-friday`, `/cyber-monday`**: the Deal Finder's deal, when the page's first table shows it.
+- **`/kits` and its grade and scale pages**: what half of the kits in stock cost at most, each at its cheapest shop, and the kit most shops in the
+  reader's market have (`kitsAnswer`, `lib/kit-lines.ts`). With fewer than five in stock the kits themselves are named, and with none the country
+  that has one. A kit is matched by its barcode, so a shop far under the next needs no second one behind it.
+- **`/sets`**: the newest set that has a booster box, and its cheapest prices in the reader's market.
+- **`/price-report`**: the booster box people want most, then how often a US store beats TCGplayer.
+
+**The report had said "Not enough US store prices yet to compare" since single cards left on 18 December**, because its answer compared cards alone.
+A US store beats TCGplayer's market price on 21 of 40 sealed products, and it says so now. The sale pages' tables about single cards, which could
+only say that nothing was under the other stores, are gone for the same reason, and so is the Deal Finder's choice between cards and sealed.
+A sentence says the game's name once (`again` in `lib/home-line.ts`): the heading above it has it too.
+
+Two rules came with it, the same as on TCG Prices, where reading every line against the product's own page had asked for them. They hold for the
+lines of the 22nd as well:
+
+- **A price no second store comes near is not named** (`lowest`: the next store asks at most a fifth more), and a product only one store has gives
+  way to one a second store backs. The home page's line is the same as before in all six markets.
+- **A deal is not one where TCGplayer's own row asks less** (`worthNaming`).
+
+`tests/answer-lines.test.ts`. To undo one page, take its `AnswerLine` or `AnswerParts` off.

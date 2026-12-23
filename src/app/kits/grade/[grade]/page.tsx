@@ -4,6 +4,8 @@ import Link from "@/components/Link";
 import { SITE } from "@/site.config";
 import { canon, KITS_SHARE_IMAGE } from "@/lib/site";
 import { gradeHubBySlug, gradeHubs, kitBestByMarket, pageKitTiles, scaleHubs } from "@/lib/kits";
+import { kitsLines } from "@/lib/kit-lines";
+import { AnswerLine } from "@/components/AnswerLine";
 import { InlineAds } from "@/components/InlineAds";
 import { KitGrid } from "@/components/KitTile";
 import { KitPrice } from "@/components/KitPrice";
@@ -34,7 +36,8 @@ export default function GradePage({ params }: { params: { grade: string } }) {
       <header>
         <Breadcrumbs items={[{ name: SITE.kits.label, href: "/kits" }, { name: h.label }]} />
         <h1 className="list-h1 font-display text-3xl font-black">{h.label} {SITE.kits.label} prices</h1>
-        <p className="mt-2 text-muted">{h.items.length} kits, the ones most shops have in stock first. Open a kit to compare every shop.</p>
+        <AnswerLine lines={kitsLines(h.items)} className="mt-2 max-w-3xl text-muted" />
+        <p className="mt-2 text-sm text-muted">{h.items.length.toLocaleString("en-US")} kits below, the ones most shops have first.</p>
       </header>
       <nav aria-label="Grades" className="flex flex-wrap gap-2">
         {gradeHubs().map((g) => (
