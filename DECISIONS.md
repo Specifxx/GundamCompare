@@ -3946,3 +3946,14 @@ lines of the 22nd as well:
 - **A deal is not one where TCGplayer's own row asks less** (`worthNaming`).
 
 `tests/answer-lines.test.ts`. To undo one page, take its `AnswerLine` or `AnswerParts` off.
+
+## 2026-12-23: No deal where TCGplayer asks less
+
+14 of the 24 US shop deals on the sale pages, and 6 of the 15 under TCGplayer's average of recent sales, were "deals" on something TCGplayer itself sells for over 5% less (the Phantom Aria booster pack: US$4.99 at a shop, US$4 on TCGplayer). They were real shop prices, and still nothing a buyer should be sent to first.
+
+- **When a row leaves.** TCGplayer's own row, which stands in the same price table one tap away, asks over 5% less (`tcgplayerBeats` in `lib/data.ts`). Inside a twentieth the two are the same price: a one-cent difference is no reason to hide a shop. The US only: TCGplayer sells in US dollars, and prices are never converted.
+- **Rows only leave.** The shop is not swapped for TCGplayer's row: a paid row is never called the cheapest, and these are lists of what shops ask. 10 US shop deals remain.
+- **Where it holds:** the Black Friday and seasonal pages' tables, the Deal Finder, the home page's deals and the deals in the alert feed. Gunpla kits are not on TCGplayer, so nothing changes for them. The pages say so under "How we calculate".
+- **The first line stays stricter:** it names a deal only when TCGplayer asks nothing less at all (`worthNaming` in `lib/home-line.ts`).
+
+`tests/no-deal-tcgplayer-beats.test.ts`. Undo: `tcgplayerBeats` returns false.
