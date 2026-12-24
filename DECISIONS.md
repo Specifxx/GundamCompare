@@ -4012,3 +4012,18 @@ The bar on the home page leads to /boxing-day from 24 to 31 December and to /jan
 The board a pre-order page gets on release day (Blazing Fist, 29 January) was a table at least 480 px wide: on a 390 px screen the cheapest price, the thing
 people come for, lay beyond the edge. A phone now gets two columns, the product with "In stock at 5 stores · 2 sold out" (and the MSRP line) under
 its name, and the price beside it. From `sm` up the table is as it was. A new column needs a place in both. `tests/launch-board.test.ts`.
+
+## 2026-12-24: Pages that went live empty: a folder shared by the processes of one build
+
+On 24 December `/boxing-day`, `/lunar-new-year`, `/preorders` and `/movers` were live without a product, although the stores had deals.
+
+- **What happened.** A release is built from the import it comes with, but every process of the build still downloaded the published prices
+  again, all into one folder of `/tmp` (`lib/live-data.ts`). One replaced that folder while another was reading it; the other kept an empty
+  catalogue and drew its share of the pages with it, for a day. Seen again on purpose: with four processes at once, 2 of 160 came up empty.
+- **Now.** A build whose own prices are the published ones downloads nothing (`servedAt`), and a manifest that GitHub still holds from
+  yesterday no longer replaces the prices of a newer build. A process that does download gets a folder of its own and clears up only that.
+- **The Hot 100 had no chart and a product's price history no TCGplayer line** on every process that had downloaded prices, since 16
+  December: `data/history` is not part of a snapshot. What a snapshot does not carry is now read from the build (`read`, `lib/data.ts`).
+- The publish step takes "built with" for a yes: when the release is live before the purge, no page of it is stale.
+
+`tests/live-data-folder.test.ts`. Lorcana Compare and Cyberpunk Compare share this code and got the same change.
