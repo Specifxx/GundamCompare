@@ -402,4 +402,5 @@ export const STORES: StoreConfig[] = [
   { key: "yourgamehaven", name: "Game Haven", base: "https://yourgamehaven.com", market: "US", collections: ["gundam"], kind: "sealed" },
   { key: "zenithgg", name: "Zenith GG", base: "https://zenithgg.com", market: "US", collections: ["gundam"], kind: "sealed" },
   { key: "zenithtcg", name: "Zenith TCG", base: "https://zenithtcg.com", market: "US", collections: ["gundam"], kind: "sealed" },
+  { key: "cardlandmarket", name: "Cardland Market", base: "https://cardlandmarket.com", market: "US", collections: ["gundam"], kind: "sealed" },
 ];
