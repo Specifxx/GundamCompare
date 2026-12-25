@@ -4027,3 +4027,17 @@ On 24 December `/boxing-day`, `/lunar-new-year`, `/preorders` and `/movers` were
 - The publish step takes "built with" for a yes: when the release is live before the purge, no page of it is stale.
 
 `tests/live-data-folder.test.ts`. Lorcana Compare and Cyberpunk Compare share this code and got the same change.
+
+## 2026-12-25: The full-screen hero and scroll motion
+
+Owner, 25 Dec: "I like the old hero was better, where it's just one massive screen, and it filled up the entire screen. And I want
+more scroll animations ... whilst keeping our ads there as well". Ported from TCG Prices (its DECISIONS.md, same day). It reverses
+the "no glow, short hero" look of 22 Dec.
+
+- The hero fills the window under the header. Same h1, sentence, search and pill; under them a hand of up to five real products, the
+  most opened ones with their cheapest price in the visitor's market (`lib/hero-hand.ts`), fanned out by the scroll, and the ways in
+  as one bar at its foot. A targeting reticle of our own drawing sits behind the boxes and turns with the scroll. The unused HeroArt, HeroCards and HeroSparks are gone; the page wrapper's bare `header` rule now names the site header only, so a page's own heading block no longer paints a box over the light.
+- One block at the end of `globals.css`, `show:start ... show:end`: blue and gold light behind the hero and, softer, behind the top of every
+  other page; rows, tiles, guides and price tables settle into place as they come into view. CSS scroll timelines only: no script,
+  transforms only, never opacity, so nothing is ever hidden. Reduced motion turns all of it off. Delete the block to undo the look.
+- Unchanged: URLs, titles, h1, h2 outline, JSON-LD, ads and paid rows.
