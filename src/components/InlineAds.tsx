@@ -20,7 +20,7 @@ import type { KitAdTile } from "@/lib/kits";
 import { ebaySearchUrl, goHref } from "@/lib/affiliate";
 import { money } from "@/lib/format";
 import { bannerSides, inlineReady } from "@/lib/inline-ads";
-import { tcgAdPrice, TCG_FX_NOTE } from "@/lib/ad-price";
+import { tcgAdPrice, TCG_USD_NOTE } from "@/lib/ad-price";
 import { useMarket } from "./ClientPrefs";
 import { PhoneTcgAds } from "./PhoneTcgAds";
 
@@ -43,7 +43,7 @@ export function InlineAds(props: { ads?: CardAds; search?: InlineSearch; kit?: K
 
 function InlineAdsOn({ ads, search, kit, page }: { ads?: CardAds; search?: InlineSearch; kit?: KitAdTile[]; page: string }) {
   useEffect(() => applyAdLook(), []);
-  const { market, fx } = useMarket();
+  const { market } = useMarket();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!inlineReady(ads, kit)) return null;
@@ -93,10 +93,10 @@ function InlineAdsOn({ ads, search, kit, page }: { ads?: CardAds; search?: Inlin
           sub="Market prices from TCGplayer"
           cta="Browse on TCGplayer"
           ctaHref={tcgAll}
-          note={`Ad: ${SITE.name} may earn a commission from TCGplayer purchases, at no cost to you.${!us ? ` ${TCG_FX_NOTE}` : ""}`}
+          note={`Ad: ${SITE.name} may earn a commission from TCGplayer purchases, at no cost to you.${!us ? ` ${TCG_USD_NOTE}` : ""}`}
         >
           {tcgplayer.map((t) => (
-            <BannerTile key={`t-${t.id}`} name={t.name} image={t.image!} price={tcgAdPrice(t.cents, market, fx)} line="Market price"
+            <BannerTile key={`t-${t.id}`} name={t.name} image={t.image!} price={tcgAdPrice(t.cents, market)} line="Market price"
               href={goHref({ url: t.url, source: "tcgplayer", market: "US" }, t.id, `${page}-banner-tcg`)} />
           ))}
         </Banner>
