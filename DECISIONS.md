@@ -4075,3 +4075,7 @@ chart's TCGplayer line is still converted, and labelled so: two currencies canno
   day its price last moved (`productLastmod`), a set, pre-order or type page its newest product's, a list rebuilt from the day's prices the
   import's time, and anything with no recorded change no date at all.
 - Model kits keep no price history, so a kit page carries no date.
+
+## The sign-in page: a Google button that is there from the start (2026-12-25)
+
+Owner: "continue with Google always takes a couple milliseconds longer to load … it needs to be the same size". Google's script draws its button inside an iframe, late and at most 400px wide. So our own "Continue with Google" link, the same size as Discord's, is in the page from the start and works by itself (the redirect sign-in); once Google's in-page button has loaded it is laid over the link at the same size (`GoogleLayer.tsx`), and nothing moves. `tests/signin-page.test.ts`.
