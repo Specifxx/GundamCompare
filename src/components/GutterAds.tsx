@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import type { AdTile, CardAds } from "@/lib/card-ads";
 import { goHref } from "@/lib/affiliate";
 import { money } from "@/lib/format";
-import { tcgAdPrice, TCG_FX_NOTE } from "@/lib/ad-price";
+import { tcgAdPrice, TCG_USD_NOTE } from "@/lib/ad-price";
 import { useMarket } from "./ClientPrefs";
 
 /** The narrowest window the rails are mounted at (the owner's wide-screen gate, kept from the earlier column). */
@@ -34,7 +34,7 @@ export function GutterAds(props: { ads: CardAds; search: { tcgplayerUrl: string 
 
 function GutterAdsOn({ ads }: { ads: CardAds }) {
   const [wide, setWide] = useState(false);
-  const { market, fx } = useMarket();
+  const { market } = useMarket();
   useEffect(() => {
     if (document.documentElement.matches(".capacitor-native")) return;
     const mq = window.matchMedia(`(min-width: ${GUTTER_MIN}px)`);
@@ -49,7 +49,7 @@ function GutterAdsOn({ ads }: { ads: CardAds }) {
   const { left, right } = splitSides(tcg);
   if (left.length < 1 || right.length < 1) return null;
   const us = market === "US";
-  const price = (t: AdTile) => tcgAdPrice(t.cents, market, fx);
+  const price = (t: AdTile) => tcgAdPrice(t.cents, market);
   const href = (t: AdTile) => goHref({ url: t.url, source: "tcgplayer", market: "US" }, t.id, "gutter-tcg");
 
   return (
