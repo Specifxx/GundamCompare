@@ -34,7 +34,7 @@ export const SITE: SiteConfig = {
   storeSpotlight: true,
   // This site's own invite to the Discord hub (lands in #announcements; owner, 2026-11-20: grow the Discord). Shown on the Hot 100 strip.
   discordInvite: "https://discord.gg/cmN2J9hCRQ",
-  instagram: "https://www.instagram.com/tcgprices.app/",
+  instagram: "https://www.instagram.com/riftcompare/",
   // The phone bottom nav (components/BottomNav.tsx, DECISIONS.md 2026-11-18): "optin" = only a visitor who opens any page with ?bn=1
   // sees it; "on" = everyone on a phone; "off" is the rollback (it ignores ?bn=1 too).
   bottomNav: "on",
