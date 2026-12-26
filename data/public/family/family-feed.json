@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-25T23:02:35.935Z",
+ "generatedAt": "2026-12-26T21:57:26.325Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5219,
+   "refCents": 5227,
    "refLabel": "TCGplayer market price",
    "savingPct": 14
   },
@@ -33,23 +33,9 @@
    "currency": "USD",
    "store": "wolcow gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710652_200w.jpg",
-   "refCents": 7893,
+   "refCents": 7940,
    "refLabel": "TCGplayer market price",
-   "savingPct": 11
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "US",
-   "title": "Eternal Nexus Booster Box",
-   "url": "https://www.gundamcompare.com/card/eternal-nexus-booster-box",
-   "cents": 7499,
-   "currency": "USD",
-   "store": "Collector Store LLC",
-   "image": "https://tcgplayer-cdn.tcgplayer.com/product/693103_200w.jpg",
-   "refCents": 8397,
-   "refLabel": "TCGplayer market price",
-   "savingPct": 11
+   "savingPct": 12
   },
   {
    "kind": "deal",
@@ -61,7 +47,7 @@
    "currency": "USD",
    "store": "Zulus Games",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619072_200w.jpg",
-   "refCents": 30062,
+   "refCents": 30028,
    "refLabel": "TCGplayer market price",
    "savingPct": 10
   },
@@ -262,20 +248,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "CA",
-   "title": "HG 1/144 Immortal Justice Gundam",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-immortal-justice-gundam",
-   "cents": 2899,
-   "currency": "CAD",
-   "store": "Gundam Extra",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-immortal-justice-gundam-gp.jpg?v=1737728203",
-   "refCents": 3999,
-   "refLabel": "median store price",
-   "savingPct": 28
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "CA",
    "title": "HG 1/144 Gundam Zagan",
    "url": "https://www.gundamcompare.com/kit/hg-1-144-gundam-zagan",
    "cents": 3399,
@@ -325,6 +297,20 @@
    "store": "Gundam Extra",
    "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-ms-05b-zaku-black-tri-star-01.jpg?v=1737658845",
    "refCents": 2199,
+   "refLabel": "median store price",
+   "savingPct": 23
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "CA",
+   "title": "HG 1/144 Turn A Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-wd-m01",
+   "cents": 1999,
+   "currency": "CAD",
+   "store": "Gundam Extra",
+   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgcc-wd-m01-turn-a-gundam-00.jpg?v=1737662353",
+   "refCents": 2597,
    "refLabel": "median store price",
    "savingPct": 23
   },
