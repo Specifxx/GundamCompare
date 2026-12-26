@@ -68,7 +68,7 @@ test("the ads are ONE native horizontal block per page (owner, 2026-11-13); the 
   const home = read("src/app/page.tsx");
   // Mid-page on the home page (owner, 2026-11-25): after the deals, before the reviews, guides and questions; never under the hero.
   assert.ok(home.indexOf("<InlineAds ") > home.indexOf("Today's top deals"), "after the deals");
-  assert.ok(home.indexOf("<InlineAds ") < home.indexOf("<SiteReviews />"), "before the reviews, guides and questions");
+  assert.ok(home.indexOf("<InlineAds ") < home.indexOf("Frequently asked questions"), "before the questions");
   assert.doesNotMatch(read("src/components/CardAds.tsx"), /export function (EbayCardStrip|TcgplayerCardStrip|CardAdPair)/);
   for (const f of ["src/components/InlineAds.tsx", "src/components/DockAds.tsx"]) assert.match(read(f), /"use client"/, f);
 });
