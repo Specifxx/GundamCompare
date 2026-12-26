@@ -1,0 +1,13 @@
+{
+  "game": "Gundam Card Game",
+  "poster": [710652,650748,693103,710643,662114],
+  "lights": ["30 110 230","255 186 80","120 80 230"],
+  "items": [
+    {"id":710652,"name":"Stardust Trails Booster Box","slug":"stardust-trails-booster-box","r":{"US":[69.99,"Wolcow Gaming",88.22],"CA":[119.95,"Forest City Collectibles",134.99],"UK":[84.45,"Total Cards",84.45],"EU":[68.9,"Fire & Dice",74.9],"AU":[159,"Spellroo Gaming",169]}},
+    {"id":693103,"name":"Eternal Nexus Booster Box","slug":"eternal-nexus-booster-box","r":{"US":[79.95,"Realgoodeal",84.06],"CA":[109.95,"Forest City Collectibles",107.99],"UK":[105,"The TCG Group",105],"EU":[68.9,"Fire & Dice",74.9],"AU":[149,"Good Games",179.95]}},
+    {"id":682302,"name":"Phantom Aria Booster Box","slug":"phantom-aria-booster-box","r":{"US":[109.99,"CardsHQ",104.99],"CA":[119.95,"Taps Games",124.95],"UK":[84.95,"Ultimate TCG Limited",92.95],"EU":[84.95,"CollGamers",84.95],"AU":[159,"Spellroo Gaming",159]}},
+    {"id":662114,"name":"Steel Requiem Booster Box","slug":"steel-requiem-booster-box","r":{"US":[109.99,"Awesome Cards, Collectibles, & Games",113],"CA":[140,"Game Breakers",130.99],"UK":[79.99,"Spellbound Games",79.99],"EU":[84.95,"Mirai Cards Portugal",84.95],"AU":[145,"Games Portal",139]}},
+    {"id":650748,"name":"Dual Impact Booster Box","slug":"dual-impact-booster-box","r":{"US":[119.99,"Double Infinity Gaming",120],"CA":[159.99,"Card Caster",159.99],"UK":[78,"Thirsty Meeples",78],"EU":[89.95,"Mirai Cards Portugal",89.99],"AU":[149.99,"Cherry Collectables",149.99]}},
+    {"id":710643,"name":"Starter Deck: Heavy Dominion (ST14)","slug":"starter-deck-14-heavy-dominion","r":{"US":[9.32,"Gamers Guild AZ",9.59],"CA":[16.99,"Fantasy Forged",14.99],"UK":[9.99,"Spellbound Games",12.8],"EU":[12.99,"Play-Maniac",12.99],"AU":[17.14,"One Place Trading Card Store",17.14]}}
+  ]
+}
