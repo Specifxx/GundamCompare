@@ -273,6 +273,8 @@ export default function CardPage({ params }: { params: { slug: string } }) {
             <div className="mt-3"><EbayCallout offers={e.offers} productId={p.id} query={`${SITE.ebay.query} ${name} ${p.number ?? ""}`.trim()} /></div>
             {SITE.priceAlerts && <PriceAlert site={SITE.key} productId={p.id} prices={lowestByMarket(e.offers)} />}
           </section>
+          {/* The page's one ad block, right after the prices (2026-12-27: it sat at the very end, where few got to); never above them or beside a buy button. */}
+          <InlineAds ads={pageAds({ setId: p.setId, kind: p.kind, exclude: p.id, fill: true, limit: 10 })} search={adSearch(set?.name, set)} page="card" about={set ? { id: set.id, name: set.name, skip: p.id } : null} />
           {openSet.length > 0 && (
             <div data-open-set="">
               <SealedQuickBuy
@@ -332,7 +334,6 @@ export default function CardPage({ params }: { params: { slug: string } }) {
           <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: geoFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
         </section>
       )}
-      <InlineAds ads={pageAds({ setId: p.setId, kind: p.kind, exclude: p.id, fill: true, limit: 10 })} search={adSearch(set?.name, set)} page="card" />
     </article>
   );
 }
