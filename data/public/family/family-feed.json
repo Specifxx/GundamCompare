@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-26T21:57:26.325Z",
+ "generatedAt": "2026-12-27T22:25:04.115Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,7 +19,7 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5227,
+   "refCents": 5219,
    "refLabel": "TCGplayer market price",
    "savingPct": 14
   },
@@ -33,7 +33,7 @@
    "currency": "USD",
    "store": "wolcow gaming",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710652_200w.jpg",
-   "refCents": 7940,
+   "refCents": 7941,
    "refLabel": "TCGplayer market price",
    "savingPct": 12
   },
