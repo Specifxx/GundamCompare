@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import { setRead } from "@/lib/buyer-read";
 import { historyThrough as _ht, priceOf as _po, refCents as _rc } from "@/lib/data";
 import type { Metadata } from "next";
@@ -52,6 +54,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       title: t,
       description: `${s.name} booster box, case and sealed prices at every store we track: ${n} sealed product${n === 1 ? "" : "s"}, the cheapest in-stock price in each market, beside TCGplayer, eBay and Amazon. Updated daily.`,
       ...canon(`/sets/${s.slug}`),
+      ...robotsFor(CARD_PAGE),
       openGraph: { ...canon(`/sets/${s.slug}`).openGraph, title: t.absolute },
     };
   }
@@ -71,6 +74,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
         ? `All ${count} ${s.name}${s.code ? ` (${s.code})` : ""} cards with prices. The most valuable is ${lead}; one of each comes to ${money(r!.totalCents)} at TCGplayer market. Every card's price and the cheapest store listing, updated daily.`
         : `${count > 0 ? `All ${count} ${s.name} cards` : `The ${s.name} card list`} with prices: the most valuable cards, every card's TCGplayer market price, and the cheapest store and eBay listings. Updated daily.`,
     ...canon(`/sets/${s.slug}`),
+    ...robotsFor(CARD_PAGE),
     openGraph: { ...canon(`/sets/${s.slug}`).openGraph, title: title.absolute },
   };
 }

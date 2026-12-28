@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import { SetOption } from "@/components/SetOption";
 import { shippedOffers } from "@/lib/store-shipping";
 import { listingWords, markupOffers, productOffers } from "@/lib/stock-words";
@@ -89,7 +91,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     alternates: { canonical: `/card/${p.slug}` },
     // Pack inserts (worth cents, DECISIONS.md 2026-10-28) and cards with no
     // price and no listing at all (lib/indexing.ts) stay out of the index.
-    ...(cardAsksIndex(p, ref, priceOf(p.id).offers.length, storeCountOf(p.id), set, searchFound(`/card/${p.slug}`)) ? {} : { robots: { index: false, follow: true } }),
+    ...(cardAsksIndex(p, ref, priceOf(p.id).offers.length, storeCountOf(p.id), set, searchFound(`/card/${p.slug}`)) ? robotsFor(CARD_PAGE) : { robots: { index: false, follow: true } }),
     // The image is ./opengraph-image.tsx: the card and its real price gap (lib/share.ts).
     openGraph: { type: "website", siteName: SITE.name, url: `/card/${p.slug}`, title, description },
     twitter: { card: "summary_large_image" },

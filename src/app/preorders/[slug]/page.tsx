@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -64,7 +66,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     ? `${s.name} pre-order prices: booster boxes, packs and sealed from every ${SITE.gameShort} store we track, cheapest first, in your currency. Out ${longDate(s.releasedOn)}.`
     : `${s.name} booster box and sealed prices from every ${SITE.gameShort} store we track, in-stock first, in your currency, updated daily. Released ${longDate(s.releasedOn)}.`;
   const path = preorderPath(s);
-  return { title, description, ...canon(path), openGraph: { ...canon(path).openGraph, title: title.absolute, description } };
+  return { title, description, ...canon(path), ...robotsFor(CARD_PAGE), openGraph: { ...canon(path).openGraph, title: title.absolute, description } };
 }
 
 export default function PreorderRelease({ params }: { params: { slug: string } }) {

@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import { fitDescription } from "@/lib/seo-title";
 import { abs } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
@@ -29,6 +31,7 @@ export function generateMetadata({ params }: { params: { type: string } }): Meta
     title: `${SITE.gameShort} ${h.label.toLowerCase()} — prices for every set`,
     description: fitDescription([`All ${h.items.length} ${SITE.game} ${typeNoun(h.label)} in release order: the cheapest US store in stock today${TYPE_NOTES[h.slug] ? ", MSRP" : ""} and TCGplayer market price for each, updated daily.`]),
     ...canon(`/sealed/${h.slug}`),
+    ...robotsFor(CARD_PAGE),
   };
 }
 

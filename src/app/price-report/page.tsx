@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
@@ -23,6 +25,7 @@ export function generateMetadata(): Metadata {
     title: `${SITE.gameShort} Price Report, ${month}: Stores vs TCGplayer`,
     description: `How ${SITE.game} prices compare across ${SITE.stores.length} stores in six markets this month: how often a store undercuts TCGplayer, the cheapest sealed boxes and the biggest price movers. Free to cite.`,
     ...canon("/price-report"),
+    ...robotsFor(CARD_PAGE),
   };
 }
 

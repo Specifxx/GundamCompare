@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
   title: `${SITE.gameShort} booster box prices — cheapest sealed product`,
   description: `Compare ${SITE.game} booster box, booster pack, starter deck and sealed product prices across TCGplayer, eBay and ${SITE.stores.length} stores.`,
   ...canon("/sealed"),
+  ...robotsFor(CARD_PAGE),
 };
 
 

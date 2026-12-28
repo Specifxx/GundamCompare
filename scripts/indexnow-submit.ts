@@ -12,7 +12,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import sitemap from "@/app/sitemap";
+import { allPages } from "@/lib/all-pages";
 import { kitAnswer, productAnswer, setAnswer } from "@/lib/answer-lines";
 import { partsText } from "@/lib/answer-parts";
 import { meta, products, sets, summaryOf } from "@/lib/data";
@@ -75,7 +75,7 @@ export async function pages(): Promise<Page[]> {
   for (const k of kits()) is.set(`/kit/${k.slug}`, kitBestByMarket(k.jan)[0]?.cents ?? null);
   // A grade's or a scale's page is its list of kits: sent again when one joins or leaves.
   for (const [at, hubs] of [["grade", gradeHubs()], ["scale", scaleHubs()]] as const) for (const h of hubs) is.set(`/kits/${at}/${h.slug}`, fingerprint(h.items.map((k) => k.slug).sort().join()));
-  const open = [...(await sitemap()).map((e) => e.url), ...kits().filter((k) => kitListing(k) !== "nobody").map((k) => `${SITE_URL}/kit/${k.slug}`)];
+  const open = [...(await allPages()).map((e) => e.url), ...kits().filter((k) => kitListing(k) !== "nobody").map((k) => `${SITE_URL}/kit/${k.slug}`)];
   return [...new Set(open)].map((url) => ({ url, is: is.get(new URL(url).pathname) ?? null }));
 }
 
