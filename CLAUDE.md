@@ -120,6 +120,11 @@ HG-size kit to one address per market and where it turns free → `data/public/k
 Delivery never decides the table's order, "Best price", a tile, the alert feed or structured data, never counts eBay or
 Amazon, and always says where to, when, and that a bigger box can cost more. `tests/kit-shipping.test.ts` pins it.
 
+## Quick view order (owner, 2026-12-28)
+
+Listings lead it: TCGplayer's under the photo on the left; eBay's at the top on the right, then the price history, then the price rows
+(`components/QuickListings.tsx`). Never move them below the rows. An empty block is not drawn; no Amazon in them.
+
 ## Matching
 
 `src/lib/import/match.ts`: a wrong match is worse than none. Every card match

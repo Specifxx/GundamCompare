@@ -48,9 +48,9 @@ test("eBay item links lose their old tracking; /go tags them again", () => {
   assert.equal(cleanEbayUrl("https://www.ebay.com/sch/i.html?_nkw=x"), "https://www.ebay.com/sch/i.html?_nkw=x");
 });
 
-test("the ads are ONE native horizontal block per page (owner, 2026-11-13); the quick view shows eBay tiles only (RiftCompare layout, 2026-12-06); no rails, no strips", () => {
+test("the ads are ONE native horizontal block per page (owner, 2026-11-13); the quick view has its own listings (tests/quick-listings.test.ts); no rails, no strips", () => {
   const read = (f: string) => readFileSync(f, "utf8");
-  assert.match(read("src/components/QuickView.tsx"), /Ad · live listings on eBay/);
+  assert.match(read("src/components/QuickView.tsx"), /<QuickEbayListings /);
   assert.doesNotMatch(read("src/components/QuickView.tsx"), /CompactCardAds/);
   assert.match(read("src/app/layout.tsx"), /<DockAds ads=\{pageAds\(/);
   assert.doesNotMatch(read("src/app/layout.tsx"), /SideAds/);
