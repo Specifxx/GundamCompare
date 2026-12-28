@@ -38,5 +38,6 @@ test("a page carries ad tiles only while the gate is open: they were part of eve
   assert.deepEqual(pageKitTiles(popular(kits()), 12), ADS_ON ? kitAdTiles(popular(kits()), 12) : []);
   for (const f of files("src/app").filter((x) => /(page|layout)\.tsx$/.test(x)))
     assert.doesNotMatch(readFileSync(f, "utf8"), /\b(cardAds|sealedRailAds|kitAdTiles)\(/, `${f} hands its blocks pageAds() or pageKitTiles()`);
-  assert.match(readFileSync("src/app/api/quick/[slug]/route.ts", "utf8"), /ads: cardAds\(/, "the quick view's own eBay tiles are not switched");
+  assert.match(readFileSync("src/app/api/quick/[slug]/route.ts", "utf8"), /ads: quickViewAds\(/, "the quick view's own eBay tiles are not switched");
+  assert.doesNotMatch(readFileSync("src/lib/card-ads.ts", "utf8").match(/export function quickViewAds[\s\S]*?\n}/)![0], /ADS_ON|pageAds/, "nor inside quickViewAds()");
 });
