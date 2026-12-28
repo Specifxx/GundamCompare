@@ -1,3 +1,4 @@
+import { MoreRow } from "@/components/MoreRow";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
@@ -36,9 +37,11 @@ export default function Sealed() {
         <AnswerLine lines={homeLine(heading)} tail="Newest sets first within each type." className="mt-2 max-w-3xl text-muted" />
       </header>
       <div className="flex flex-col gap-4">
-        <ul className="scroller type-row">
-          {groups.filter((g) => sealedHref(g.t)).map((g) => <li key={g.t}><Link href={sealedHref(g.t)!} className="type-pill"><TypeArt type={g.t} />{PLURAL[g.t] ?? g.t}</Link></li>)}
-        </ul>
+        <MoreRow>
+          <ul className="scroller type-row">
+            {groups.filter((g) => sealedHref(g.t)).map((g) => <li key={g.t}><Link href={sealedHref(g.t)!} className="type-pill"><TypeArt type={g.t} />{PLURAL[g.t] ?? g.t}</Link></li>)}
+          </ul>
+        </MoreRow>
         <SealedSearch placeholder={`Search sealed: a set, a code or “booster box”`} />
       </div>
       {/* On a phone each type is one sideways row (2026-11-23: the page was 23,800 px of two-column tiles); the grid from sm up. */}
