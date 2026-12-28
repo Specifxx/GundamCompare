@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
@@ -53,6 +55,7 @@ export function generateMetadata(): Metadata {
     description: `The ${SITE.game} products whose TCGplayer market price rose most in the last seven days, ranked, with each one's place on last week's chart, and the biggest drops. From ${SITE.name}'s daily price history.`,
     // No `images` key: the sibling opengraph-image.tsx is the preview.
     alternates: { canonical: "/hot-100" },
+    ...robotsFor(CARD_PAGE),
     openGraph: { type: "website", siteName: SITE.name, url: "/hot-100" },
     twitter: { card: "summary_large_image" },
   };

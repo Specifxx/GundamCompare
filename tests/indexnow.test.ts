@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { changed, fingerprint, MAX_URLS, pages, pick, productWords } from "../scripts/indexnow-submit";
-import sitemap from "@/app/sitemap";
+import { allPages } from "@/lib/all-pages";
 import { products } from "@/lib/data";
 import { kitIsIndexable, kitListing, kits } from "@/lib/kits";
 import { SITE_URL } from "@/lib/site";
@@ -29,14 +29,14 @@ test("a run is capped: lists, sets and guides first, then products, dearest firs
   assert.equal(pick([{ url: "u/a", is: 1000 }], { "u/a": 1000 }).length, 0);
 });
 
-test("the list is the sitemap and the kits held back from Google alone, each page once: sets, types, grades and guides by their words, products and kits by their price", async () => {
+test("the list is every page we ask an engine to list and the kits held back from Google alone, each page once: sets, types, grades and guides by their words, products and kits by their price", async () => {
   const all = await pages();
   const is = new Map(all.map((p) => [p.url.slice(SITE_URL.length) || "/", p.is]));
   assert.equal(is.size, all.length, "no address twice");
-  const map = new Set((await sitemap()).map((e) => e.url));
+  const map = new Set((await allPages()).map((e) => e.url));
   for (const url of map) assert.ok(is.has(url.slice(SITE_URL.length) || "/"), url);
   const more = [...is.keys()].filter((p) => !map.has(`${SITE_URL}${p === "/" ? "" : p}`));
-  assert.ok(more.length > 0 && more.every((p) => p.startsWith("/kit/")), "beyond the sitemap, kits only");
+  assert.ok(more.length > 0 && more.every((p) => p.startsWith("/kit/")), "beyond that, kits only");
   assert.equal(more.length, kits().filter((k) => kitListing(k) === "not-google" && !kitIsIndexable(k)).length);
   for (const gone of ["/cards", "/tools/rising"]) assert.ok(!is.has(gone), `${gone} is a search page or a redirect, sent every day until 2026-12-22`);
   for (const [p, v] of is) if (/^\/(sets|preorders|sealed|kits)(\/|$)|^\/blog\//.test(p)) assert.equal(typeof v, "string", `${p} is compared by its words`);

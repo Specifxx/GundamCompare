@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
   description: `The ${SITE.game} cards whose prices moved most this week and this month, from daily TCGplayer market prices.`,
   // No `images` key: the sibling opengraph-image.tsx is the preview (more shareable artefacts, 2026-11-18).
   alternates: { canonical: "/movers" },
+  ...robotsFor(CARD_PAGE),
   openGraph: { type: "website", siteName: SITE.name, url: "/movers" },
   twitter: { card: "summary_large_image" },
 };

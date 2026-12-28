@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
@@ -24,6 +26,7 @@ export const metadata: Metadata = {
   title: fitTitle([`${SITE.gameShort} Sets in Order — Release Dates & Prices`, `${SITE.gameShort} Sets in Order`]),
   description: fitDescription([`Every ${SITE.game} set in release order, newest first, with its release date, today's booster box price${SETS_EXTRA_TYPE ? `, its ${SETS_EXTRA_TYPE.label} price` : ""} and the cheapest US store in stock.`]),
   ...canon("/sets"),
+  ...robotsFor(CARD_PAGE),
 };
 
 // Sealed only (2026-12-18): a set is its boxes, not a card list. A set with no sealed product 301s to /sealed, so it is not listed.

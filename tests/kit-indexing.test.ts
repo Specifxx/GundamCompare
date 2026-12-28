@@ -35,6 +35,6 @@ test("the kit page takes its robots tag from kitListing and keeps its canonical;
   // A Product with no offers is a Search Console error: drawn only when an in-stock US shop backs it.
   assert.match(page, /\{usOffers\.length > 0 && \(\s*<JsonLd/);
   assert.doesNotMatch(page, /offers: usOffers\.length\s*\?/);
-  assert.match(read("src/app/sitemap.ts"), /kits\(\)\.filter\(kitIsIndexable\)\.map\(\(k\) => \(\{ url: `\$\{SITE_URL\}\/kit\//);
+  assert.match(read("src/lib/all-pages.ts"), /kits\(\)\.filter\(kitIsIndexable\)\.map\(\(k\) => \(\{ url: `\$\{SITE_URL\}\/kit\//);
   assert.match(read("src/lib/kits.ts"), /kitIndexable\(kitOffers\(k\.jan\), kitEbayOffers\(k\.jan\)\.length\)/);
 });

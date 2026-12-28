@@ -55,7 +55,7 @@ test("scoring, streaks and the share text", () => {
 });
 
 test("the page is in the sitemap and the tools list", () => {
-  assert.match(fs.readFileSync("src/app/sitemap.ts", "utf8"), /"\/daily"/);
+  assert.match(fs.readFileSync("src/lib/all-pages.ts", "utf8"), /"\/daily"/);
   assert.match(fs.readFileSync("src/lib/tool-list.ts", "utf8"), /href: "\/daily"/);
 });
 

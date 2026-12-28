@@ -1,3 +1,5 @@
+import { CARD_PAGE } from "@/lib/google-cards";
+import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
@@ -26,6 +28,7 @@ export function generateMetadata(): Metadata {
     title,
     description: `Every upcoming ${SITE.game} release with its release date and a page comparing every store's booster box and sealed pre-order prices, cheapest first. Updated daily.`,
     ...canon("/preorders"),
+    ...robotsFor(CARD_PAGE),
   };
 }
 

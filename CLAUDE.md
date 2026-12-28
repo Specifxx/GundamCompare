@@ -33,6 +33,11 @@ hand as WargameCompare does. Game-specific facts still live in `src/site.config.
   own eBay results and TCGplayer prices (`lib/card-ads.ts`); they never fetch, never call
   eBay, never show Amazon, and the rails are browser-only above 1864px.
 
+## Card pages hidden from Google only (owner, 2026-12-28, "one site per game"; DECISIONS.md)
+
+`lib/google-cards.ts`: the card game's pages say noindex to Google by name (`robotsFor(CARD_PAGE)`) and are not in `/sitemap.xml`; every
+other engine keeps them. Kits, home, guides and tools stay in Google. A new page type goes in `lib/all-pages.ts`.
+
 ## Deploys are gated — do not add `[deploy]` to commit subjects
 
 **One production build per 12 hours, and production only (owner, 2026-11-02: Vercel spend capped at $5–6 a

@@ -37,7 +37,7 @@ test("a scale hub exists only with enough kits, and the header and phone menu re
 });
 
 test("the scale hubs are in the sitemap and the CDN rules", () => {
-  assert.match(readFileSync("src/app/sitemap.ts", "utf8"), /kits\/scale/);
+  assert.match(readFileSync("src/lib/all-pages.ts", "utf8"), /kits\/scale/);
   assert.match(readFileSync("next.config.js", "utf8"), /"\/kits\/scale\/:scale"/);
 });
 

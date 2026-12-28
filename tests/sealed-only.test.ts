@@ -37,7 +37,7 @@ test("no navigation, tool list or sitemap points at a card page or card tool", (
   const hrefs = [...navGroups().flatMap((g) => g.links), ...phoneNav()].map((l) => l.href);
   assert.ok(!hrefs.includes("/cards"), "no Cards link in the nav");
   for (const t of TOOLS) assert.ok(!["/tools/rising", "/tools/demand", "/tools/trade", "/tools/best-basket"].includes(t.href), t.href);
-  const sitemap = readFileSync("src/app/sitemap.ts", "utf8");
+  const sitemap = readFileSync("src/lib/all-pages.ts", "utf8");
   assert.match(sitemap, /SITE\.sealedOnly \? new Set\(\["\/cards", "\/tools\/rising", "\/tools\/demand", "\/tools\/best-basket", "\/tools\/trade"\]\)/);
   const search = readFileSync("src/app/cards/page.tsx", "utf8");
   assert.match(search, /robots: \{ index: false, follow: true \}/, "/cards, the search page, is noindex");

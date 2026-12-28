@@ -4185,3 +4185,18 @@ The owner, 27 Dec: "boxing day is now over so the sites should now go back to de
 - **Kept off:** the top banner, the side rails and the eBay strips. Tags are unchanged (`<page>-phone-tcg`), so clicks compare by date: before 27 Dec
   against after. No A/B test. Still behind the traffic gate
   (`ADS_ON`): nothing shows until the site has the visitors for it.
+
+## 2026-12-28 · The card pages are hidden from Google only; the kits stay
+
+The owner's card, 28 Dec: "Yes, one site per game" (YGO, SWU, Fab, Gundam cards and release-date product pages hidden from Google only;
+links between our sites stop counting; all stay open, and it can be undone). Why: a dozen of our sites carry the same prices of the same
+products and mostly link to each other, and Google has taken most of them out whole. That this is the cause is our best reading, not proven.
+
+- **`lib/google-cards.ts`:** product, set, sealed type, pre-order, Hot 100, movers and price report pages of the card game say noindex to
+  Google by name and stay open to every other engine and assistant. TCG Prices shows Google those prices. The home page, every kit page,
+  the guides, tools and shops stay in Google as they were.
+- **Two lists:** `lib/all-pages.ts` is every page we ask some engine to list (IndexNow sends Bing all of it); `/sitemap.xml` is that list
+  less the card side. A new page type goes in `all-pages.ts`; a new card page also takes `robotsFor(CARD_PAGE)`.
+- Undo: `CARDS_HIDDEN_FROM_GOOGLE = false`. `tests/google-cards.test.ts`.
+- **Links between our own sites are `nofollow`** (the footer cluster and `/our-sites`). They look and work the same for people. Rift Compare's change waits for
+  February (its release push). Undo: take `nofollow` off again; the tests that pin it say where.
