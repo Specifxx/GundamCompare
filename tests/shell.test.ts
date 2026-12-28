@@ -67,9 +67,9 @@ test("every rail link points at a page of the site, and prices come first", () =
   for (const l of phoneNav()) assert.ok(l.href === "/tools" || rail.includes(l.href), `${l.href} is in the phone row but not the rail`);
 });
 
-test("the homepage order: hero, most popular (2026-11-20), sealed, deals, the ad block (mid-page, 2026-11-25), reviews, guides, FAQ", () => {
+test("the homepage order: hero, ads, what is moving (2026-12-28), most popular (2026-11-20), guides, the ad block (mid-page, 2026-11-25), FAQ", () => {
   const src = readFileSync("src/app/page.tsx", "utf8");
-  const order = ["<CreatorsBubble />", "<SealedHero", "title={`Most popular", 'title="Guides"', "Today's top deals", "<InlineAds ", "Frequently asked questions"];
+  const order = ["<CreatorsBubble />", "</Hero>", "<BrowseAds", "<HomeMoving", "title={`Most popular", 'title="Guides"', "<InlineAds ", "Frequently asked questions"];
   let at = -1;
   for (const o of order) {
     const i = src.indexOf(o, at + 1);
