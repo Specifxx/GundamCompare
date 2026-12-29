@@ -4277,3 +4277,14 @@ what's moving before you buy". Ported from DexCompare; Gundam, Lorcana, YGO and 
   gradients stand in for them there; the falling cards, their blur-in and the scroll motion stay. A computer is unchanged.
 - Measured on a phone screen with a processor slowed four times: Gundam 13 to 60 frames a second at rest and 26 to 42 while scrolling the hero, Rift 10 to 60
   and 22 to 44. Never put a filter, mask or backdrop blur back on the stage under 1024px: `tests/hero-phone.test.ts`.
+
+## 2026-12-29 · Cases get their own block, with the price of one box (owner: "capture the market for Gundam")
+
+- **Every Gundam booster box case holds 12 boxes** (`SITE.boxesPerCase`): GD01, GD02, GD03, GD05, GD06 and GD07 in shops' own listings (Flip Side Gaming,
+  Pastimes, Dave & Adam's, Baruz Card). `lib/case-boxes.ts` counts booster box cases only, never a deck, sleeved pack or Deck Build Box case.
+- `/sealed` opens with the cases someone can order today, newest set first (`#cases`, `from=sealed_cases`), and the home page's "Sealed" way in is now
+  "Cases": the link to all sealed products sits right above it.
+- The buy block says what one box costs inside a case, marks a pre-order, says US$ outside the US, and shows TCGplayer when it is cheaper than the shop in
+  the same currency (an Eternal Nexus case read $1,895 with TCGplayer at $1,115).
+- No new page, URL, title or heading outline change on set pages. The case guide is on TCG Prices, which shows Google the card game.
+- Read on 12 January and after Blazing Fist (29 January 2027). `tests/case-boxes.test.ts`.

@@ -22,6 +22,7 @@ import { abs } from "@/lib/site";
 import { fitTitle, sealedSetTitleCandidates, setTitleCandidates } from "@/lib/seo-title";
 import { postsAbout } from "@/lib/posts";
 import { imageAt } from "@/lib/image";
+import { boxesInCase } from "@/lib/case-boxes";
 import { SealedQuickBuy } from "@/components/SealedQuickBuy";
 import { InlineAds } from "@/components/InlineAds";
 import { adSearch, pageAds } from "@/lib/card-ads";
@@ -150,7 +151,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
       <SealedQuickBuy
         title={`Buy ${s.name} booster boxes and sealed`}
         upcoming={isPreorder(s)}
-        items={sealedInSet(s.id).slice(0, 6).map((p) => ({ id: p.id, slug: p.slug, name: shortName(p.name), image: imageAt(p.image, "200w"), best: summaryOf(p.id).best, stores: summaryOf(p.id).listedSources }))}
+        items={sealedInSet(s.id).slice(0, 6).map((p) => ({ id: p.id, slug: p.slug, name: shortName(p.name), image: imageAt(p.image, "200w"), best: summaryOf(p.id).best, stores: summaryOf(p.id).listedSources, boxes: boxesInCase(p) }))}
       />
       {cards.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">Most valuable {s.name} cards</h2><TileGrid items={cards.slice(0, 18)} /></section>)}
       {sealed.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">{s.name} booster boxes and sealed</h2><TileGrid items={sealed.slice(0, 12)} /></section>)}

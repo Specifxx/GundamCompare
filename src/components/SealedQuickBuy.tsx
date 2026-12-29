@@ -7,6 +7,7 @@
 // in the visitor's market, through /go like every buy button (from=set_quickbuy).
 import Link from "@/components/Link";
 import { goHref } from "@/lib/affiliate";
+import { perBoxCents } from "@/lib/case-boxes";
 import { money } from "@/lib/format";
 import { MARKET_LABEL, type Offer } from "@/lib/site-types";
 import { useMarket } from "./ClientPrefs";
@@ -20,11 +21,15 @@ export interface QuickBuyItem {
   /** summaryOf(id).best: the cheapest in-stock offer per market, plus TCGplayer. */
   best: Offer[];
   stores: number;
+  /** A case's booster boxes (lib/case-boxes.ts), when known: shows what one box costs. */
+  boxes?: number | null;
+  /** This product's set isn't out, in a list that mixes sets. */
+  upcoming?: boolean;
 }
 
 /**
  * `paidFirst` (card pages, owner 2026-12-17: boxes and cases, TCGplayer and eBay rows first): the button is TCGplayer's when it has
- * the product in stock, and the cheapest local store is named beside it when that is cheaper. Without it: the cheapest local store.
+ * the product in stock, and the cheapest local store is named beside it when that is cheaper. Without it: the cheapest local store, or TCGplayer when it is cheaper in the same currency.
  */
 export function SealedQuickBuy({ items, title, upcoming = false, from = "set_quickbuy", paidFirst = false }: { items: QuickBuyItem[]; title: string; /** the set isn't out: every price is a pre-order */ upcoming?: boolean; from?: string; paidFirst?: boolean }) {
   const { market } = useMarket();
@@ -39,7 +44,9 @@ export function SealedQuickBuy({ items, title, upcoming = false, from = "set_qui
         {items.map((p) => {
           const local = p.best.find((o) => o.market === market && o.inStock && o.source !== "tcgplayer");
           const tcg = p.best.find((o) => o.source === "tcgplayer" && o.inStock);
-          const o = paidFirst ? tcg ?? local ?? null : local ?? tcg ?? null;
+          // TCGplayer's when it is the cheaper of the two in the same currency (2026-12-29: a case showed a shop's $1,895 over TCGplayer's $1,115).
+          const tcgWins = !!(tcg && local && tcg.currency === local.currency && tcg.cents < local.cents);
+          const o = paidFirst || tcgWins ? tcg ?? local ?? null : local ?? tcg ?? null;
           // Named only when a local store beats the paid button's price in the same currency.
           const cheaper = paidFirst && o === tcg && local && local.currency === tcg.currency && local.cents < tcg.cents ? local : null;
           return (
@@ -48,15 +55,16 @@ export function SealedQuickBuy({ items, title, upcoming = false, from = "set_qui
               <div className="min-w-0 flex-1">
                 <Link href={`/card/${p.slug}`} className="line-clamp-2 text-sm font-semibold hover:underline sm:line-clamp-1">{p.name}</Link>
                 <p className="text-xs text-muted">
-                  {o ? <><b className="text-base text-fg tabular-nums">{money(o.cents, o.currency)}</b> at {sourceName(o)}{o.preorder && !upcoming ? " · pre-order" : ""}</> : "No live price in your market yet"}
+                  {o ? <><b className="text-base text-fg tabular-nums">{o.currency === "USD" && market !== "US" ? "US" : ""}{money(o.cents, o.currency)}</b> at {sourceName(o)}{(o.preorder || p.upcoming) && !upcoming ? " · pre-order" : ""}</> : "No live price in your market yet"}
                   {cheaper && <> · from {money(cheaper.cents, cheaper.currency)} at {sourceName(cheaper)}</>}
                   {" · "}
                   <Link href={`/card/${p.slug}`} className="link">compare {p.stores} store{p.stores === 1 ? "" : "s"}</Link>
                 </p>
+                {p.boxes && o && <p className="text-xs text-muted" data-per-box>{p.boxes} × <b className="tabular-nums text-fg">{o.currency === "USD" && market !== "US" ? "US" : ""}{money(perBoxCents(o.cents, p.boxes), o.currency)}</b> a box</p>}
               </div>
               {o ? (
                 <a href={goHref(o, p.id, from)} rel="sponsored nofollow noopener" target="_blank" className={`btn-soft min-h-10 shrink-0 whitespace-nowrap`}>
-                  Buy now <span aria-hidden="true">↗</span>
+                  {p.upcoming ? "Pre-order" : "Buy now"} <span aria-hidden="true">↗</span>
                 </a>
               ) : (
                 <Link href={`/card/${p.slug}`} className="btn-ghost min-h-10 shrink-0 px-3 py-1.5">Compare</Link>
