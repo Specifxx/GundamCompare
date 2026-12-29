@@ -4299,3 +4299,12 @@ TCGplayer's price whenever it was the cheapest. People reuse this file on their 
   the same currency (an Eternal Nexus case read $1,895 with TCGplayer at $1,115).
 - No new page, URL, title or heading outline change on set pages. The case guide is on TCG Prices, which shows Google the card game.
 - Read on 12 January and after Blazing Fist (29 January 2027). `tests/case-boxes.test.ts`.
+
+## 2026-12-29: the new-year guide, with blocks that move as you scroll (owner)
+
+Bill asked for new-year guides on every site with scroll animations on the posts themselves. Ours: `/blog/gundam-card-game-2027-release-dates`. Every 2027 date is from Bandai's own product pages, set beside what the 2026 boxes and cases cost.
+
+- `lib/story.ts` + `styles/story.css`: a photo shelf, a timeline, bars and figures in plain HTML with CSS scroll timelines. No script; every word and
+  number is in the page with motion off; only transform and (on a computer) blur move, and reduced motion turns it off. `blog/[slug]/layout.tsx`
+  imports the stylesheet, because the tests render the page itself.
+- Prices in the text are dated figures from our own daily history, so the comparison stays true when prices move. No forecast.

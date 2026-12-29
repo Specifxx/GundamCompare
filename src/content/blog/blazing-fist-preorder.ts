@@ -13,7 +13,7 @@ export const post: Post = {
 <h2>Blazing Fist booster box pre-order prices today</h2>
 <p>TCGplayer's market price for a Blazing Fist booster box is {{price:735345}} and for a case {{price:735347}}. Store pre-order prices often sit well under that, because TCGplayer's early figure is set by a handful of sellers. Every store we track, cheapest first:</p>
 {{sealed:24826}}
-<p>The live page, with every store's stock: <a href="/card/blazing-fist-booster-box">Blazing Fist booster box</a>. All open pre-orders are on <a href="/preorders">the pre-orders page</a>.</p>
+<p>The live page, with every store's stock: <a href="/card/blazing-fist-booster-box">Blazing Fist booster box</a>. Every set after it is on <a href="/blog/gundam-card-game-2027-release-dates">2027 release dates</a>. All open pre-orders are on <a href="/preorders">the pre-orders page</a>.</p>
 
 <h2>Is the pre-order price a good one?</h2>
 <p>The two sets before it are the best yardstick, because they show what a box costs once stock is on shelves. A Stardust Trails (GD06) box is {{price:710652}} at TCGplayer market today, five weeks after release, and a Freedom Ascension (GD05) box is {{price:693621}}. If a Blazing Fist pre-order costs much more than a GD06 box does now, you are paying for being first.</p>
