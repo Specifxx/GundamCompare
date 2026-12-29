@@ -4,7 +4,7 @@ import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
-import { byValue, products, setById } from "@/lib/data";
+import { byValue, products, setById, summaryOf } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { adSearch, pageAds } from "@/lib/card-ads";
 import { SEALED_ORDER as ORDER, SEALED_PLURAL as PLURAL, sealedHref } from "@/lib/hubs";
@@ -14,6 +14,10 @@ import { homeLine } from "@/lib/home-line";
 import { PageFan } from "@/components/list/PageFan";
 import { TypeArt } from "@/components/list/TypeArt";
 import { TileGrid } from "@/components/ProductTile";
+import { SealedQuickBuy, type QuickBuyItem } from "@/components/SealedQuickBuy";
+import { boxesInCase } from "@/lib/case-boxes";
+import { imageAt } from "@/lib/image";
+import { shortName } from "@/lib/names";
 import { SealedSearch } from "@/components/SealedSearch";
 
 export const revalidate = 86400; // data only changes with a release (DECISIONS.md, "Vercel cost")
@@ -24,6 +28,15 @@ export const metadata: Metadata = {
   ...robotsFor(CARD_PAGE),
 };
 
+/** The booster box cases someone can order today, newest set first (2026-12-29, DECISIONS.md): the dearest thing a shopper here buys. */
+function caseItems(): QuickBuyItem[] {
+  const day = (p: { setId: number }) => setById(p.setId)?.releasedOn ?? "";
+  return products()
+    .filter((p) => boxesInCase(p) && summaryOf(p.id).best.some((o) => o.inStock))
+    .sort((a, b) => day(b).localeCompare(day(a)))
+    .slice(0, 8)
+    .map((p) => ({ id: p.id, slug: p.slug, name: shortName(p.name), image: imageAt(p.image, "200w"), best: summaryOf(p.id).best, stores: summaryOf(p.id).listedSources, boxes: boxesInCase(p), upcoming: !!setById(p.setId)?.upcoming }));
+}
 
 export default function Sealed() {
   const heading = `${SITE.gameShort} booster box and sealed prices`;
@@ -44,6 +57,7 @@ export default function Sealed() {
         </MoreRow>
         <SealedSearch placeholder={`Search sealed: a set, a code or “booster box”`} />
       </div>
+      <div id="cases" className="scroll-mt-24"><SealedQuickBuy title={`${SITE.gameShort} booster box cases`} from="sealed_cases" items={caseItems()} /></div>
       {/* On a phone each type is one sideways row (2026-11-23: the page was 23,800 px of two-column tiles); the grid from sm up. */}
       {groups.map((g) => (
         <section key={g.t}>

@@ -62,7 +62,8 @@ export const revalidate = 21600;
 // The hero's ways in: the site's main sections, as plain links (the left sidebar is gone, owner 2026-12-06).
 const waysIn = (): Way[] => [
   ...(SITE.sealedOnly ? [{ href: "/sealed/booster-box", label: "Booster boxes", icon: "box" as const }] : [{ href: "/cards", label: "All cards", icon: "grid" as const }]),
-  { href: "/sealed", label: "Sealed", icon: "pack" },
+  // Six ways fill two rows on a phone: where the cases have their block, that link takes the place of the general one ("All N sealed products" is above).
+  SITE.boxesPerCase ? { href: "/sealed#cases", label: "Cases", icon: "pack" as const } : { href: "/sealed", label: "Sealed", icon: "pack" as const },
   ...(SITE.kits && kitsOn() ? [{ href: "/kits", label: "Gunpla kits", icon: "gift" as const }] : []),
   { href: "/tools/deal-finder", label: "Deals", icon: "tag" },
   { href: "/sets", label: "Sets", icon: "sets" },

@@ -4288,3 +4288,14 @@ TCGplayer's price whenever it was the cheapest. People reuse this file on their 
 - `/collection` and the profile read a new static `/collection-prices.json` with the prices our product pages show, so a member's total
   does not change. It is for our own pages: not open to other origins and not advertised.
 - The alert feed is unchanged. `tests/price-api.test.ts` checks every price in the file against a store's own listing.
+
+## 2026-12-29 · Cases get their own block, with the price of one box (owner: "capture the market for Gundam")
+
+- **Every Gundam booster box case holds 12 boxes** (`SITE.boxesPerCase`): GD01, GD02, GD03, GD05, GD06 and GD07 in shops' own listings (Flip Side Gaming,
+  Pastimes, Dave & Adam's, Baruz Card). `lib/case-boxes.ts` counts booster box cases only, never a deck, sleeved pack or Deck Build Box case.
+- `/sealed` opens with the cases someone can order today, newest set first (`#cases`, `from=sealed_cases`), and the home page's "Sealed" way in is now
+  "Cases": the link to all sealed products sits right above it.
+- The buy block says what one box costs inside a case, marks a pre-order, says US$ outside the US, and shows TCGplayer when it is cheaper than the shop in
+  the same currency (an Eternal Nexus case read $1,895 with TCGplayer at $1,115).
+- No new page, URL, title or heading outline change on set pages. The case guide is on TCG Prices, which shows Google the card game.
+- Read on 12 January and after Blazing Fist (29 January 2027). `tests/case-boxes.test.ts`.
