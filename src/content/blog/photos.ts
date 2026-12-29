@@ -5,6 +5,7 @@
 // Pick a product the catalogue has a picture for: TCGplayer lists many pre-orders without one, and its address then answers 403 (22 Dec
 // 2026: five posts showed the missing Blazing Fist box). That guide shows the two sets it compares; put 735345 first once it has a picture.
 export const BLOG_PHOTOS: Record<string, number[]> = {
+  "gundam-card-game-2027-release-dates": [710652, 693621, 682302],
   "gundam-card-game-ban-list": [713274, 707601, 675727],
   "gundam-card-game-black-friday-2026": [710652, 693621, 710628],
   "blazing-fist-gd07-pre-order-prices": [710652, 693621],
