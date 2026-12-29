@@ -86,6 +86,8 @@ export interface SellerWords {
 }
 
 export interface SiteConfig {
+  /** Booster boxes in every sealed booster box case of this game (lib/case-boxes.ts). Left out, no count is shown unless a title states one. */
+  boxesPerCase?: number;
   key: string;
   name: string;
   shortName: string;

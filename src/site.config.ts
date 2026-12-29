@@ -81,6 +81,9 @@ export const SITE: SiteConfig = {
   // engine"): no single-card pages (3 of 104 buy clicks in the 28 days to 17 Dec were cards), boxes, cases, decks and
   // Gunpla kits only. Every old card URL 301s to its set (DECISIONS.md 2026-12-18).
   sealedOnly: true,
+  // GD01, GD02, GD03, GD05, GD06 and GD07 in shops' own listings (Flip Side Gaming "[x12]", Pastimes "Sealed Case (12 Boxes)", Dave & Adam's
+  // "12-Box Case", Baruz Card "sealed case 12 booster box"), 2026-12-29.
+  boxesPerCase: 12,
   numberStyle: "code",
   // Crawlable hubs by card attribute (/cards/<facet>/<slug>), 2026-11-01.
   cardHubs: [
