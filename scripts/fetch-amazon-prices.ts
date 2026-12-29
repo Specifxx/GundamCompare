@@ -2,11 +2,11 @@
 // ASINs scripts/amazon-asins.ts found, written to data/amazon-live/<MARKET>.json (git-ignored). Amazon's licence lets a
 // price be kept for 24 hours and shown with its time, so prices are fetched by each build and never committed; the product
 // page shows one only while under 24 hours old (lib/amazon-live.ts) and the browser hides it after that. Most-compared
-// products first, AMAZON_BUILD_CALLS getItems calls a market (ten ASINs each, one a second; 0 by default (owner, 2026-11-19: the network's Amazon API allowance is shared, mostly ScentCompare's), about 35
+// products first, AMAZON_BUILD_CALLS getItems calls a market (ten ASINs each, one a second; BUILD_CALLS by default, about 35
 // seconds of build each). A price under 60% or over 160% of the product's in-stock store median is dropped (a different
 // count, a marketplace seller's fantasy). Without credentials, or on any error, it writes nothing and never fails the
 // build; a store whose account has no API access yet (403) is skipped and the next market still runs.
-// Gunpla kits (2026-11-10) follow the sealed products with their own AMAZON_KIT_BUILD_CALLS (0 by default since 2026-11-19), keyed by JAN and
+// Gunpla kits (2026-11-10) follow the sealed products with their own AMAZON_KIT_BUILD_CALLS (KIT_BUILD_CALLS by default), keyed by JAN and
 // held to the same 60–160% of the kit's in-stock hobby-shop median.
 //   npx tsx scripts/fetch-amazon-prices.ts
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -18,6 +18,10 @@ import type { Market } from "@/lib/site-types";
 import { API_MARKETS, marketKits, marketSealed, median } from "./amazon-shared";
 
 const asinsFile = (m: Market) => path.join(process.cwd(), "data", "amazon", `asins-${m}.json`);
+/** getItems calls a build, ten ASINs each (owner, 2026-12-29: each site's share of the network's Amazon calls is its share of buy clicks). */
+const BUILD_CALLS = { us: 5, other: 2 };
+/** The same share's calls for Gunpla kits. */
+const KIT_BUILD_CALLS = { us: 25, other: 8 };
 const OUT_DIR = path.join(process.cwd(), "data", "amazon-live");
 
 async function market(m: Market) {
@@ -27,13 +31,15 @@ async function market(m: Market) {
   const creds = credentialsFor(m);
   if (!creds || !existsSync(asinsFile(m))) return console.log(`Amazon prices ${m}: no credentials or no ASINs yet, skipped.`);
   const known = JSON.parse(readFileSync(asinsFile(m), "utf8")) as AsinFile;
+  const cap = m === "US" ? BUILD_CALLS.us : BUILD_CALLS.other;
   const sealed = marketSealed(m)
     .filter((x) => known[String(x.p.id)]?.asin)
-    .slice(0, Math.min(0, Number(process.env.AMAZON_BUILD_CALLS || 0)) * 10)
+    .slice(0, Math.min(cap, Number(process.env.AMAZON_BUILD_CALLS || cap)) * 10)
     .map((x) => ({ key: String(x.p.id), prices: x.prices }));
+  const kitCap = m === "US" ? KIT_BUILD_CALLS.us : KIT_BUILD_CALLS.other;
   const kitRows = marketKits(m)
     .filter((k) => known[k.jan]?.asin)
-    .slice(0, Math.min(0, Number(process.env.AMAZON_KIT_BUILD_CALLS || 0)) * 10)
+    .slice(0, Math.min(kitCap, Number(process.env.AMAZON_KIT_BUILD_CALLS || kitCap)) * 10)
     .map((k) => ({ key: k.jan, prices: k.prices }));
   const todo = [...sealed, ...kitRows];
   if (!todo.length) return console.log(`Amazon prices ${m}: no ASINs for in-stock products yet.`);

@@ -11,7 +11,7 @@
 // externalIds carry that JAN (barcodeMatches), never by title. Kept in the same file under the JAN (the kit page's
 // product id is Number(jan)). Three failed calls in a row end a market: a store our credential can't serve fails every
 // call, and the workflow shouldn't spend minutes learning it again.
-//   npx tsx scripts/amazon-asins.ts            AMAZON_SEARCH_BUDGET=0 (owner, 2026-11-19: the network's Amazon API allowance is shared, mostly ScentCompare's) sealed searches, AMAZON_KIT_CALLS=0 kit calls
+//   npx tsx scripts/amazon-asins.ts            SEARCH_BUDGET calls (AMAZON_SEARCH_BUDGET can only lower it) sealed searches, KIT_SEARCH_BUDGET kit calls
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { AMAZON_STORES } from "@/lib/affiliate";
@@ -25,6 +25,10 @@ import { API_MARKETS, marketKits, marketSealed } from "./amazon-shared";
 
 const DIR = path.join(process.cwd(), "data", "amazon");
 const RECHECK_MISS_DAYS = 30;
+/** searchItems calls a run (owner, 2026-12-29: each site's share of the network's Amazon calls is its share of buy clicks). */
+const SEARCH_BUDGET = { us: 10, other: 3 };
+/** The same share's searches for Gunpla kits. */
+const KIT_SEARCH_BUDGET = { us: 20, other: 5 };
 
 /** Whether an Amazon title is this product and no other: the store matcher lands on it. */
 export const amazonTitleMatches = (p: Pick<Product, "id">, title: string, idx: MatchIndex): boolean => matchSealed(title, idx)?.product.id === p.id;
@@ -40,7 +44,8 @@ async function market(m: Market, idx: MatchIndex) {
     status({ state: "off" });
     return console.log(`Amazon ASINs ${m}: no AMAZON_CREATORS_* credentials yet, skipped.`);
   }
-  const budget = Math.min(0, Number(process.env.AMAZON_SEARCH_BUDGET || 0));
+  const cap = m === "US" ? SEARCH_BUDGET.us : SEARCH_BUDGET.other;
+  const budget = Math.min(cap, Number(process.env.AMAZON_SEARCH_BUDGET || cap));
   const today = new Date().toISOString().slice(0, 10);
   const known: AsinFile = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : {};
   const list = marketSealed(m);
@@ -79,7 +84,8 @@ async function market(m: Market, idx: MatchIndex) {
   }
   // Gunpla kits: by barcode only.
   const kitTodo = refused || failed >= 3 ? [] : kitList.filter((k) => due(k.jan));
-  const kitBudget = Math.min(0, Number(process.env.AMAZON_KIT_CALLS || 0));
+  const kitCap = m === "US" ? KIT_SEARCH_BUDGET.us : KIT_SEARCH_BUDGET.other;
+  const kitBudget = Math.min(kitCap, Number(process.env.AMAZON_KIT_CALLS || kitCap));
   const resources = ["itemInfo.title", "itemInfo.externalIds"];
   let kitCalls = 0, kitSearched = 0, kitFound = 0;
   failed = 0;
