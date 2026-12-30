@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
@@ -5,8 +6,6 @@ import type { Metadata } from "next";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
 import { byValue, products, setById, summaryOf } from "@/lib/data";
-import { InlineAds } from "@/components/InlineAds";
-import { adSearch, pageAds } from "@/lib/card-ads";
 import { SEALED_ORDER as ORDER, SEALED_PLURAL as PLURAL, sealedHref } from "@/lib/hubs";
 import Link from "@/components/Link";
 import { AnswerLine } from "@/components/AnswerLine";
@@ -48,6 +47,7 @@ export default function Sealed() {
         <PageFan srcs={byValue(sealed).map((p) => p.image)} />
         <h1 className="list-h1 font-display text-3xl font-black">{heading}</h1>
         <AnswerLine lines={homeLine(heading)} tail="Newest sets first within each type." className="mt-2 max-w-3xl text-muted" />
+        <TitleAds />
       </header>
       <div className="flex flex-col gap-4">
         <MoreRow>
@@ -65,8 +65,6 @@ export default function Sealed() {
           <TileGrid items={g.items.sort((a, b) => (setById(b.setId)?.releasedOn ?? "").localeCompare(setById(a.setId)?.releasedOn ?? "")).slice(0, 24)} rail />
         </section>
       ))}
-      {/* Ads sit below the page's own content, never above it (2026-11-19, core-update quality pass). */}
-      <InlineAds ads={pageAds({ kind: "sealed", limit: 10 })} search={adSearch()} page="sealed" />
     </div>
   );
 }

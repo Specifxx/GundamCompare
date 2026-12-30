@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { BlogThumb } from "@/components/BlogThumb";
 import { blogPhotoUrls } from "@/content/blog/photos";
@@ -27,6 +28,7 @@ export default function Blog() {
           {posts().length} buying guides and price explainers, with today&apos;s prices in every one: booster box vs box,
           pre-orders, box or singles, the ban list, Gunpla grades and where to buy.
         </p>
+        <TitleAds />
       </header>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {posts().map((p) => (
