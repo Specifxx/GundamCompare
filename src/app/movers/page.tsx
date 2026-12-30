@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
 import type { Metadata } from "next";
@@ -42,6 +43,7 @@ export default function Movers() {
         <List title="Risers this month" rows={mo.up} />
         <List title="Fallers this month" rows={mo.down} />
       </div>
+      <PremiumLine at="movers" />
       <p className="text-xs text-muted">Products worth $3 or more. Based on TCGplayer market price, recorded daily.</p>
     </div>
   );
