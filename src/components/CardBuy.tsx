@@ -2,27 +2,20 @@
 // The card page's phone buy path, ported from RiftCompare (CardMobileBuy.tsx).
 // At 390px the price table started below the first screen, under the card
 // image. Below md:
-//   • CardStickyBuyBar pins "$X at {store} · Buy" to the bottom of the screen
+//   • CardStickyBuyBar pins "From $X · N stores" and a button to the price table (no one store: owner, 2026-12-30) to the bottom of the screen
 //     once the photo and name (data-top-buy) have scrolled away, and hides again whenever the price
 //     table itself is on screen.
 // It reads lib/price-rows.ts, the table's own order, so it can never
 // disagree with its "Cheapest" row. Links go through /go like every buy
 // button, so buy_click events count them (from=card_bar).
 import { useEffect, useState } from "react";
-import { goHref } from "@/lib/affiliate";
 import { ago, money } from "@/lib/format";
 import { priceRows, totalCents } from "@/lib/price-rows";
 import { type Offer } from "@/lib/site-types";
 import { useMarket } from "./ClientPrefs";
-import { PRICE_TABLE_ID, sourceName } from "./PriceTable";
+import { PRICE_TABLE_ID } from "./PriceTable";
 
 const TOP_BUY_ATTR = "data-top-buy";
-
-function buyClass(o: Offer) {
-  // Paid links (eBay, TCGplayer, Amazon) wear the store rows' button, never eBay's blue or the loud green (owner, 2026-12-05).
-  if (o.source === "ebay") return "btn-ghost px-4 py-2";
-  return "btn-soft px-4 py-2";
-}
 
 export function CardStickyBuyBar({ offers, productId }: { offers: Offer[]; productId: number }) {
   const { market } = useMarket();
@@ -49,7 +42,7 @@ export function CardStickyBuyBar({ offers, productId }: { offers: Offer[]; produ
     };
   }, [show]);
   if (!best) return null;
-  const name = sourceName(best);
+  const open = new Set(offers.filter((o) => o.market === market && o.inStock && o.source !== "ebay" && o.source !== "tcgplayer" && o.source !== "amazon").map((o) => o.source)).size;
   return (
     <div
       aria-hidden={!show}
@@ -58,11 +51,12 @@ export function CardStickyBuyBar({ offers, productId }: { offers: Offer[]; produ
     >
       <div className="mx-auto flex max-w-xl items-center gap-2">
         <div className="min-w-0 flex-1 truncate text-sm">
+          <span className="text-muted">From </span>
           <span className="font-bold tabular-nums text-fg">{money(totalCents(best), best.currency)}</span>
-          <span className="text-muted"> at {name.length > 22 ? `${name.slice(0, 21)}…` : name}</span>
+          {open > 0 && <span className="text-muted"> · {open} {open === 1 ? "store" : "stores"} in stock</span>}
         </div>
-        <a href={goHref(best, productId, "card_bar")} tabIndex={show ? 0 : -1} rel="sponsored nofollow noopener" target="_blank" className={`${buyClass(best)} min-h-11 shrink-0`}>
-          Buy →
+        <a href={`#${PRICE_TABLE_ID}`} tabIndex={show ? 0 : -1} className="btn-soft min-h-11 shrink-0 px-4 py-2">
+          See all prices
         </a>
       </div>
     </div>
