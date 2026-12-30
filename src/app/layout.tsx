@@ -42,7 +42,7 @@ import { adSearch, pageAds, pageRailAds } from "@/lib/card-ads";
 import { GutterAds } from "@/components/GutterAds";
 import { SiteTakeover } from "@/components/SiteTakeover";
 import { SuggestedForYou } from "@/components/SuggestedForYou";
-import { PhoneTcgProvider, PhoneTopAd } from "@/components/PhoneTcgAds";
+import { PhoneTcgProvider } from "@/components/PhoneTcgAds";
 import { ReturnBeacon } from "@/components/ReturnBeacon";
 import { SinceLastVisit } from "@/components/SinceLastVisit";
 import { SiteBanner } from "@/components/SiteBanner";
@@ -126,8 +126,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <main id="main" className="relative min-w-0 flex-1">
               <PhoneTcgProvider tiles={railTiles.tcgplayer}>
                 <div className="page py-6">
-                  {/* Phones: the TCGplayer strip at the top, in the first screen (owner, 2026-12-10; PhoneTcgAds.tsx PhoneTopAd). */}
-                  <PhoneTopAd allUrl={adSearch().tcgplayerUrl} />
                   {SITE.priceAlerts && <SinceLastVisit />}
                   {children}
                   {/* Pages that draw no banner of their own get this one (lib/own-banner-paths.ts); the same for every visitor. */}
