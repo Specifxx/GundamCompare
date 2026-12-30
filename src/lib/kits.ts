@@ -10,6 +10,7 @@ import type { Listing } from "./robots-meta";
 import { searchFound } from "./search-demand";
 import fs from "node:fs";
 import path from "node:path";
+import type { CardAds } from "./card-ads";
 import type { Series } from "./series";
 import { ADS_ON } from "./traffic-gate";
 
@@ -206,6 +207,19 @@ export interface KitAdTile {
 
 export function kitAdTiles(list: Kit[], limit: number): KitAdTile[] {
   return list.filter((k) => k.image).slice(0, limit).map((k) => ({ jan: k.jan, name: k.name, image: kitImage(k.image!, 240) }));
+}
+/** A kit page's eBay listings in the quick view's shape (components/QuickListings.tsx): the first kit's own, then the others', one each a market. */
+export function kitListingAds(list: Kit[], limit = 8): CardAds {
+  const ebay: CardAds["ebay"] = {};
+  for (const k of list) {
+    if (!k.image) continue;
+    for (const o of kitEbayOffers(k.jan)) {
+      if (!o.inStock || o.stale || o.cents <= 0) continue;
+      const row = (ebay[o.market] ??= []);
+      if (row.length < limit && !row.some((t) => t.slug === k.slug)) row.push({ id: Number(k.jan), slug: k.slug, name: k.name, image: kitImage(k.image, 240), cents: o.cents, currency: o.currency, url: o.url, ref: null });
+    }
+  }
+  return { ebay, tcgplayer: [] };
 }
 /** The tiles a kit page hands to its own ad block: none while the traffic gate keeps the ordinary ads off (pageAds in lib/card-ads.ts). */
 export const pageKitTiles = (list: Kit[], limit: number): KitAdTile[] => (ADS_ON ? kitAdTiles(list, limit) : []);

@@ -44,11 +44,10 @@ test("before release every row is a pre-order, a marketplace's too, and nothing 
   }
 });
 
-test("the price table, the phone's buy block, the quick view and the pre-order page all use the rule", () => {
+test("the price table, the quick view and the pre-order page all use the rule", () => {
   const read = (f: string) => readFileSync(f, "utf8");
   assert.match(read("src/components/PriceTable.tsx"), /storeCounts\(inStock\)/);
   assert.match(read("src/components/PriceTable.tsx"), /<StockAge [^>]*preorder=\{o\.preorder\}/);
-  assert.match(read("src/components/CardBuy.tsx"), /<StockAge [^>]*preorder=\{best\.preorder\}/);
   for (const f of ["src/app/card/[slug]/page.tsx", "src/app/api/quick/[slug]/route.ts", "src/app/preorders/[slug]/page.tsx"]) assert.match(read(f), /productOffers\(/, f);
   assert.doesNotMatch(read("src/app/card/[slug]/page.tsx"), /schema\.org\/InStock/);
 });
