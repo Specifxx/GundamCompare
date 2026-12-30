@@ -1,21 +1,23 @@
 "use client";
 import { ADS_ON } from "@/lib/traffic-gate";
 // The side rails (owner, 2026-12-06: "two TCGplayer cards on the left and two on the right of the page, in the empty side space,
-// blending into the background, the Ad label in extremely small fine print"). Two of the import's own TCGplayer tiles on the left and
-// two on the right of a wide window (lib/card-ads.ts: no request, no eBay call). Gundam is a light-ad site: TCGplayer only.
+// blending into the background, the Ad label in extremely small fine print"). eBay on the left and TCGplayer on the right of a wide
+// window (owner, 2026-12-30: "get more eBay ads more attention"), from the import's own picks (lib/card-ads.ts, lib/ebay-turn.ts: no
+// request, no eBay call).
 //
 //   • Only where it fits: from GUTTER_MIN px wide, sized to the empty space either side of the page (globals.css `.gutter-ads`), never
 //     over the content, the header or the footer. Absolutely placed in <main>, so nothing moves when it mounts (CLS 0).
 //   • Browser only: nothing in the server HTML (no SEO change). No card, no border, no background, no pop-up: the tiles take the page's
 //     own text colour, and the "Ad" label is tiny print.
-//   • Rel sponsored through /go under `gutter-tcg`. Never in the app (.capacitor-native). Never eBay or Amazon here.
+//   • Rel sponsored through /go under `gutter-ebay` and `gutter-tcg`. Never in the app (.capacitor-native). Never Amazon.
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import type { AdTile, CardAds } from "@/lib/card-ads";
+import type { CardAds } from "@/lib/card-ads";
 import { goHref } from "@/lib/affiliate";
-import { money } from "@/lib/format";
-import { tcgAdPrice, TCG_USD_NOTE } from "@/lib/ad-price";
+import { tcgAdPrice } from "@/lib/ad-price";
+import { dealPairs } from "@/lib/ebay-turn";
 import { useRailTop } from "@/lib/use-rail-top";
+import { ebayTurnLink } from "./ebay-turn-link";
 import { useMarket } from "./ClientPrefs";
 
 /** The narrowest window the rails are mounted at (the owner's wide-screen gate, kept from the earlier column). */
@@ -50,35 +52,37 @@ function GutterAdsOn({ ads }: { ads: CardAds }) {
   const top = useRailTop(wide, usePathname() || "/");
   if (!wide || top === null) return null;
 
-  const tcg = ads.tcgplayer.filter((t) => t.image).slice(0, GUTTER_TILES);
-  const { left, right } = splitSides(tcg);
+  // The products are dealt between the two, so none shows twice: eBay takes the left rail, TCGplayer the right.
+  const now = Date.now();
+  const { left, right } = splitSides(dealPairs(ads.tcgplayer.filter((t) => t.image).slice(0, GUTTER_TILES), market, now));
   if (left.length < 1 || right.length < 1) return null;
-  const us = market === "US";
-  const price = (t: AdTile) => tcgAdPrice(t.cents, market);
-  const href = (t: AdTile) => goHref({ url: t.url, source: "tcgplayer", market: "US" }, t.id, "gutter-tcg");
-
+  const ebay = left.map((t): RailTile => ({ id: t.id, image: t.image!, name: t.name, ...ebayTurnLink(t, market, now, "gutter-ebay") }));
+  const tcg = right.map((t): RailTile => ({ id: t.id, image: t.image!, name: t.name, price: tcgAdPrice(t.cents, market), href: goHref({ url: t.url, source: "tcgplayer", market: "US" }, t.id, "gutter-tcg") }));
   return (
     <>
-      <Rail side="left" tiles={left} price={price} href={href} top={top} />
-      <Rail side="right" tiles={right} price={price} href={href} top={top} />
+      {ebay.length >= 1 && <Rail side="left" shop="eBay" tiles={ebay} top={top} />}
+      {tcg.length >= 1 && <Rail side="right" shop="TCGplayer" tiles={tcg} top={top} />}
     </>
   );
 }
 
-function Rail({ side, tiles, price, href, top }: { side: "left" | "right"; tiles: AdTile[]; price: (t: AdTile) => string; href: (t: AdTile) => string; top: number }) {
+type RailTile = { id: number; href: string; image: string; name: string; price: string | null };
+
+function Rail({ side, shop, tiles, note, top }: { side: "left" | "right"; shop: "eBay" | "TCGplayer"; tiles: RailTile[]; note?: string; top: number }) {
   return (
     <div className={`gutter-ads gutter-ads-${side}`} data-ad="gutter" style={top ? { top } : undefined}>
-      <p className="gutter-ad-label">Ad</p>
+      <p className="gutter-ad-label" title={note}>Ad · {shop}</p>
       <ul role="list" className="gutter-list">
         {tiles.map((t) => (
           <li key={t.id}>
-            <a href={href(t)} rel="sponsored nofollow noopener" target="_blank" className="group block" aria-label={`${t.name}, ${price(t)}, on TCGplayer (sponsored)`}>
+            <a href={t.href} rel="sponsored nofollow noopener" target="_blank" className="group block" aria-label={`${t.name}${t.price ? `, ${t.price}` : ""}, on ${shop} (sponsored)`}>
               <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.image!} alt={t.name} width={160} height={213} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain opacity-90 transition-opacity group-hover:opacity-100" />
+                <img src={t.image} alt={t.name} width={160} height={213} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain opacity-90 transition-opacity group-hover:opacity-100" />
               </span>
               <span className="mt-1 line-clamp-1 block text-[11px] leading-4 opacity-70">{t.name}</span>
-              <span className="block text-xs font-semibold tabular-nums opacity-80">{price(t)}</span>
+              {t.price && <span className="block text-xs font-semibold tabular-nums opacity-80">{t.price}</span>}
+              {shop === "eBay" && <span className="mt-1 block rounded bg-[#0064d2] py-0.5 text-center text-[10px] font-bold leading-4 text-white">View on eBay</span>}
             </a>
           </li>
         ))}
