@@ -2,29 +2,21 @@
 // The card page's phone buy path, ported from RiftCompare (CardMobileBuy.tsx).
 // At 390px the price table started below the first screen, under the card
 // image. Below md:
-//   • CardTopBuy puts the cheapest in-stock listing in the visitor's market
-//     and its Buy button directly under the card name;
 //   • CardStickyBuyBar pins "$X at {store} · Buy" to the bottom of the screen
-//     once that block has scrolled away, and hides again whenever the price
+//     once the photo and name (data-top-buy) have scrolled away, and hides again whenever the price
 //     table itself is on screen.
-// Both read lib/price-rows.ts, the table's own order, so they can never
+// It reads lib/price-rows.ts, the table's own order, so it can never
 // disagree with its "Cheapest" row. Links go through /go like every buy
-// button, so buy_click events count them (from=card_top / card_bar).
+// button, so buy_click events count them (from=card_bar).
 import { useEffect, useState } from "react";
-import { ebaySearchUrl, goHref } from "@/lib/affiliate";
+import { goHref } from "@/lib/affiliate";
 import { ago, money } from "@/lib/format";
-import { PAID_ALTERNATIVE_BAND, priceRows, totalCents } from "@/lib/price-rows";
-import type { AmazonCell } from "@/lib/amazon-live";
-import { MARKET_LABEL, type Market, type Offer } from "@/lib/site-types";
+import { priceRows, totalCents } from "@/lib/price-rows";
+import { type Offer } from "@/lib/site-types";
 import { useMarket } from "./ClientPrefs";
-import { PRICE_TABLE_ID, sourceName, StockAge } from "./PriceTable";
+import { PRICE_TABLE_ID, sourceName } from "./PriceTable";
 
 const TOP_BUY_ATTR = "data-top-buy";
-
-function postage(o: Offer) {
-  if (o.shippingCents == null) return o.source === "tcgplayer" ? "" : " · + postage";
-  return o.shippingCents === 0 ? " · free postage" : ` · + ${money(o.shippingCents, o.currency)} postage`;
-}
 
 function buyClass(o: Offer) {
   // Paid links (eBay, TCGplayer, Amazon) wear the store rows' button, never eBay's blue or the loud green (owner, 2026-12-05).
@@ -32,71 +24,10 @@ function buyClass(o: Offer) {
   return "btn-soft px-4 py-2";
 }
 
-const AMAZON_MAX_AGE_MS = 24 * 3600_000;
-
-export function CardTopBuy({ offers, productId, ebayQuery, amazon = null, checkedAt }: { offers: Offer[]; productId: number; ebayQuery?: string; /** Kit pages: Amazon's row per market (lib/amazon-live.ts amazonCells), a candidate for the paid alternative (2026-11-10) */ amazon?: Partial<Record<Market, string | AmazonCell>> | null; checkedAt?: string | null }) {
-  const { market } = useMarket();
-  const { cheapest: best, paidAlternative: rowAlt } = priceRows(offers, market);
-  // Amazon's own listing of the kit (matched by JAN) counts as a paid alternative like eBay's, at its live price, in the same
-  // currency and band, and only while that price is under 24 hours old (its licence; checked again in the browser).
-  const cell = amazon?.[market];
-  const live = typeof cell === "object" ? cell.live : undefined;
-  const [fresh, setFresh] = useState(false);
-  useEffect(() => setFresh(!!live && Date.now() - Date.parse(live.at) < AMAZON_MAX_AGE_MS), [live]);
-  const amazonAlt =
-    best && fresh && typeof cell === "object" && live?.cents && live.currency === best.currency && best.source !== "ebay" && best.source !== "tcgplayer" && live.cents <= best.cents * PAID_ALTERNATIVE_BAND
-      ? { offer: { source: "amazon", market, currency: live.currency, cents: live.cents, inStock: true, url: cell.url, title: "" } as Offer, pctMore: Math.max(0, Math.round(((live.cents - best.cents) / best.cents) * 100)) }
-      : null;
-  const alt = amazonAlt && (!rowAlt || amazonAlt.offer.cents < rowAlt.offer.cents) ? amazonAlt : rowAlt;
-  if (!best) return null;
-  // No eBay or TCGplayer row close enough: a labelled eBay search instead (owner, 2026-10-28: push eBay harder). Never a price.
-  const searchMarket = market === "UK" || market === "AU" || market === "CA" ? market : "US";
-  const search = !alt && ebayQuery && best.source !== "ebay" && best.source !== "tcgplayer" ? goHref({ url: ebaySearchUrl(ebayQuery, searchMarket), source: "ebay", market: searchMarket }, productId, "card_top_ebay_search") : null;
-  return (
-    <div {...{ [TOP_BUY_ATTR]: "" }} className="mt-3 card p-3 md:hidden">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="eyebrow">Cheapest in {MARKET_LABEL[market]}</div>
-          <div className="text-lg font-bold tabular-nums text-fg">{money(totalCents(best), best.currency)}</div>
-          <div className="truncate text-xs text-muted">at {sourceName(best)} · {money(best.cents, best.currency)} item{postage(best)}</div>
-          <StockAge at={best.checkedAt ?? checkedAt} preorder={best.preorder} />
-        </div>
-        <a href={goHref(best, productId, "card_top")} rel="sponsored nofollow noopener" target="_blank" className={`${buyClass(best)} min-h-11 shrink-0`}>
-          Buy →
-        </a>
-      </div>
-      {/* A store that pays nothing is cheapest: name eBay or TCGplayer when
-          within 50% (lib/price-rows.ts paidAlternative), or Amazon on a kit page, else an eBay search. */}
-      {alt && (
-        <div className="mt-2 flex items-center gap-2 border-t border-line pt-1 text-xs text-muted">
-          <a
-            href={goHref(alt.offer, productId, "card_top_alt")}
-            rel="sponsored nofollow noopener"
-            target="_blank"
-            className="block min-w-0 flex-1 truncate py-2 font-semibold text-brand-400 hover:underline"
-          >
-            or <span className="tabular-nums">{money(totalCents(alt.offer), alt.offer.currency)}</span> on {alt.offer.source === "ebay" ? "eBay" : alt.offer.source === "amazon" ? "Amazon" : "TCGplayer"}
-            {alt.pctMore > 0 ? ` (+${alt.pctMore}%)` : ""} →
-          </a>
-          <span className="shrink-0 ad-pill">Paid link</span>
-        </div>
-      )}
-      {search && (
-        <div className="mt-2 flex items-center gap-2 border-t border-line pt-1 text-xs text-muted" data-ebay-search="">
-          <a href={search} rel="sponsored nofollow noopener" target="_blank" className="block min-w-0 flex-1 truncate py-2 font-semibold text-brand-400 hover:underline">
-            or check listings on eBay →
-          </a>
-          <span className="shrink-0 ad-pill">Paid link</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function CardStickyBuyBar({ offers, productId }: { offers: Offer[]; productId: number }) {
   const { market } = useMarket();
   const best = priceRows(offers, market).cheapest;
-  // Starts hidden: on first paint the top buy block is on screen.
+  // Starts hidden: on first paint the photo and name are on screen.
   const [show, setShow] = useState(false);
   useEffect(() => {
     if (!best) return;
