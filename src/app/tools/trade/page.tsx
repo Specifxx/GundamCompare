@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import type { Metadata } from "next";
 import { SITE } from "@/site.config";
 import { canon } from "@/lib/site";
@@ -15,6 +16,7 @@ export default function Page() {
     <div>
       <h1 className="font-display text-3xl font-black">{SITE.gameShort} trade calculator</h1>
       <p className="mt-2 text-muted">One card per line on each side (&ldquo;2 Card Name&rdquo; works). Valued at today&apos;s TCGplayer market price.</p>
+      <TitleAds />
       <Trade />
     </div>
   );

@@ -1,3 +1,4 @@
+import { TitleAds } from "@/components/TitleAds";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
 import { setRead } from "@/lib/buyer-read";
@@ -24,8 +25,7 @@ import { postsAbout } from "@/lib/posts";
 import { imageAt } from "@/lib/image";
 import { boxesInCase } from "@/lib/case-boxes";
 import { SealedQuickBuy } from "@/components/SealedQuickBuy";
-import { InlineAds } from "@/components/InlineAds";
-import { adSearch, pageAds } from "@/lib/card-ads";
+import { pageAds } from "@/lib/card-ads";
 import { ShareButton } from "@/components/ShareButton";
 import { setReadout } from "@/lib/set-readout";
 
@@ -145,6 +145,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
         {preorderSetList().some((x) => x.id === s.id) && (
           <p className="mt-2"><Link className="link font-semibold" href={preorderPath(s)}>{isPreorder(s) ? `${s.name} pre-order prices at every store →` : `${s.name} booster box prices at every store →`}</Link></p>
         )}
+        <TitleAds own={pageAds({ setId: s.id, fill: true, limit: 10 }).tcgplayer} about={{ id: s.id, name: s.name }} />
       </header>
       </div>
       {/* Booster boxes first with a buy button each (components/SealedQuickBuy.tsx), before the card list. */}
@@ -155,8 +156,6 @@ export default function SetPage({ params }: { params: { slug: string } }) {
       />
       {cards.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">Most valuable {s.name} cards</h2><TileGrid items={cards.slice(0, 18)} /></section>)}
       {sealed.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">{s.name} booster boxes and sealed</h2><TileGrid items={sealed.slice(0, 12)} /></section>)}
-      {/* The page's one ad block, right after the products (2026-12-27); never above them. */}
-      <InlineAds ads={pageAds({ setId: s.id, fill: true, limit: 10 })} search={adSearch(s.name, s)} page="set" about={{ id: s.id, name: s.name }} />
       {cards.length > 0 && (
         <section>
           <h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">Full {s.name} card list with prices</h2>
