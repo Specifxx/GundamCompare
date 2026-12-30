@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { freeLows, recordedByMarket } from "@/lib/history-chart";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { SITE } from "@/site.config";
@@ -185,7 +186,7 @@ export default function KitPage({ params }: { params: { slug: string } }) {
           {Object.keys(lows).length > 0 && (
             <section id="history" className="order-4 min-w-0 scroll-mt-24 lg:order-none card-surface p-4">
               <h2 className="mb-2 font-display text-xl font-bold">Price history</h2>
-              <PriceHistory lows={lows} fx={m?.fx} through={historyThrough()} days={365} />
+              <PriceHistory lows={freeLows(lows, historyThrough())} recorded={recordedByMarket(lows, historyThrough())} src={`/api/price-history/kit~${params.slug}`} fx={m?.fx} through={historyThrough()} />
             </section>
           )}
           <section id="prices" className="order-6 min-w-0 scroll-mt-24 lg:order-none">
