@@ -6,6 +6,7 @@ export const post: Post = {
   description:
     "Gundam Card Game GD07 Blazing Fist is listed for 29 January 2027. Booster box pre-order prices at every store we track, compared with the last two sets, updated daily.",
   date: "2026-12-07",
+  updated: "2026-12-30",
   keywords: ["blazing fist booster box", "gd07 pre order", "gundam card game blazing fist price", "blazing fist booster box price", "gd07 release date", "gundam card game gd07"],
   html: `
 <p><b>Blazing Fist (GD07)</b> is the seventh main booster set for the Gundam Card Game. Bandai dates it <b>29 January 2027</b>, and stores are already taking pre-orders. This page answers the one question that matters before release: what is a fair price for a booster box today, and where is it cheapest?</p>
@@ -27,7 +28,7 @@ export const post: Post = {
 </ul>
 
 <h2>What we know, and what we don't</h2>
-<p>The 29 January 2027 date, the US$4.99 price for a 12-card pack and the new series, <i>Mobile Suit Gundam: The 08th MS Team</i>, come from <a href="https://www.gundam-gcg.com/en/products/gd07.html" rel="nofollow">Bandai's product page</a>. We have not seen a full card list yet, so this page makes no claim about chase cards. When the list is published the set page will price every card: <a href="/sets">every set's prices</a>. For how earlier sets moved after release, see <a href="/blog/gundam-card-game-market-six-sets-in">the market six sets in</a>, and to decide between sealed and singles, <a href="/blog/gundam-card-game-booster-box-worth-it">is a booster box worth it?</a></p>
+<p>The 29 January 2027 date, the US$4.99 price for a 12-card pack and the new series, <i>Mobile Suit Gundam: The 08th MS Team</i>, come from <a href="https://www.gundam-gcg.com/en/products/gd07.html" rel="nofollow">Bandai's product page</a>. 87 of the 130 cards have been shown so far: see the <a href="/blog/blazing-fist-gd07-card-list">Blazing Fist card list</a>. It is too early to say which will be the chase cards. For how earlier sets moved after release, see <a href="/blog/gundam-card-game-market-six-sets-in">the market six sets in</a>, and to decide between sealed and singles, <a href="/blog/gundam-card-game-booster-box-worth-it">is a booster box worth it?</a></p>
 <h2>What comes after Blazing Fist</h2>
 <p>Bandai has dated the next three English releases on its product pages:</p>
 <ul>
