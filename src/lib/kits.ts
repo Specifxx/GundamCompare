@@ -71,13 +71,19 @@ export function kitLowsOf(jan: string): Record<string, Series> {
   return lows![jan] ?? {};
 }
 
+/** LESS IS MORE (owner, 2026-12-31; DECISIONS.md): the grades people look a kit up by name in. Google showed about 300 of our 1,033 kit pages in
+ *  90 days for two clicks, so it is asked to read these and the grade and scale lists; every other kit page stays live, linked and open to the
+ *  other engines. By grade, never by stock or price, so a page does not flip in and out. To undo it: null. */
+export const GOOGLE_GRADES: ReadonlySet<string> | null = new Set(["PG", "MGEX", "MGSD", "MG", "RE/100", "RG"]);
+export const kitForGoogle = (k: Pick<Kit, "grade">): boolean => GOOGLE_GRADES === null || (k.grade !== null && GOOGLE_GRADES.has(k.grade));
+
 /** Whether the kit's page asks to be indexed and is in the sitemap (lib/indexing.ts kitIndexable): any shop price, sold out
  *  included, or an eBay row. */
-export const kitIsIndexable = (k: Pick<Kit, "jan" | "slug">) =>
-  kitAsksIndex(kitIndexable(kitOffers(k.jan), kitEbayOffers(k.jan).length), kitInStockStores(k.jan), searchFound(`/kit/${k.slug}`));
+export const kitIsIndexable = (k: Pick<Kit, "jan" | "slug" | "grade">) =>
+  kitForGoogle(k) && kitAsksIndex(kitIndexable(kitOffers(k.jan), kitEbayOffers(k.jan).length), kitInStockStores(k.jan), searchFound(`/kit/${k.slug}`));
 
 /** Which engines a kit's page asks to list it (lib/robots-meta.ts): Google only by the rule above, the others whenever a shop prices it. */
-export const kitListing = (k: Pick<Kit, "jan" | "slug">): Listing =>
+export const kitListing = (k: Pick<Kit, "jan" | "slug" | "grade">): Listing =>
   kitIsIndexable(k) ? "everyone" : kitIndexable(kitOffers(k.jan), kitEbayOffers(k.jan).length) ? "not-google" : "nobody";
 
 /** The cheapest in-stock offer in one market. */
