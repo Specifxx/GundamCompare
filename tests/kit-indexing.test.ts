@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { kitIndexable } from "@/lib/indexing";
-import { kitIsIndexable, kitListing, kitOffers, kits } from "@/lib/kits";
+import { kitForGoogle, kitIsIndexable, kitListing, kitOffers, kits } from "@/lib/kits";
 import { robotsFor } from "@/lib/robots-meta";
 
 const read = (p: string) => readFileSync(p, "utf8");
@@ -37,4 +37,12 @@ test("the kit page takes its robots tag from kitListing and keeps its canonical;
   assert.doesNotMatch(page, /offers: usOffers\.length\s*\?/);
   assert.match(read("src/lib/all-pages.ts"), /kits\(\)\.filter\(kitIsIndexable\)\.map\(\(k\) => \(\{ url: `\$\{SITE_URL\}\/kit\//);
   assert.match(read("src/lib/kits.ts"), /kitIndexable\(kitOffers\(k\.jan\), kitEbayOffers\(k\.jan\)\.length\)/);
+});
+
+test("Google is asked to read the sought-after grades only, by grade and never by stock (owner, 2026-12-31: less is more)", () => {
+  assert.equal(kitForGoogle({ grade: "PG" }), true);
+  for (const g of ["HG", "SD", "30 Minutes", null]) assert.equal(kitForGoogle({ grade: g }), false, String(g));
+  const google = kits().filter(kitIsIndexable);
+  assert.ok(google.length < 400 && google.every(kitForGoogle), `${google.length} kits for Google`);
+  assert.ok(kits().some((k) => !kitForGoogle(k) && kitListing(k) === "not-google"), "the rest stay open to the other engines");
 });
