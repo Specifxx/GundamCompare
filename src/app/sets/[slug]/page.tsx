@@ -25,6 +25,7 @@ import { postsAbout } from "@/lib/posts";
 import { imageAt } from "@/lib/image";
 import { boxesInCase } from "@/lib/case-boxes";
 import { SealedQuickBuy } from "@/components/SealedQuickBuy";
+import { casesOnTop, ebayButtonOf } from "@/lib/case-list";
 import { pageAds } from "@/lib/card-ads";
 import { ShareButton } from "@/components/ShareButton";
 import { setReadout } from "@/lib/set-readout";
@@ -148,11 +149,11 @@ export default function SetPage({ params }: { params: { slug: string } }) {
         <TitleAds own={pageAds({ setId: s.id, fill: true, limit: 10 }).tcgplayer} about={{ id: s.id, name: s.name }} />
       </header>
       </div>
-      {/* Booster boxes first with a buy button each (components/SealedQuickBuy.tsx), before the card list. */}
+      {/* The set's cases, then its booster boxes, with a buy button each (components/SealedQuickBuy.tsx), before the card list. */}
       <SealedQuickBuy
         title={`Buy ${s.name} booster boxes and sealed`}
         upcoming={isPreorder(s)}
-        items={sealedInSet(s.id).slice(0, 6).map((p) => ({ id: p.id, slug: p.slug, name: shortName(p.name), image: imageAt(p.image, "200w"), best: summaryOf(p.id).best, stores: summaryOf(p.id).listedSources, boxes: boxesInCase(p) }))}
+        items={casesOnTop(sealedInSet(s.id)).slice(0, 6).map((p) => ({ id: p.id, slug: p.slug, name: shortName(p.name), image: imageAt(p.image, "200w"), best: summaryOf(p.id).best, stores: summaryOf(p.id).listedSources, ebay: ebayButtonOf(p), boxes: boxesInCase(p) }))}
       />
       {cards.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">Most valuable {s.name} cards</h2><TileGrid items={cards.slice(0, 18)} /></section>)}
       {sealed.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">{s.name} booster boxes and sealed</h2><TileGrid items={sealed.slice(0, 12)} /></section>)}
