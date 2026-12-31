@@ -37,6 +37,8 @@ hand as WargameCompare does. Game-specific facts still live in `src/site.config.
 
 `lib/google-cards.ts`: the card game's pages say noindex to Google by name (`robotsFor(CARD_PAGE)`) and are not in `/sitemap.xml`; every
 other engine keeps them. Kits, home, guides and tools stay in Google. A new page type goes in `lib/all-pages.ts`.
+**Kits too, by grade (owner, 2026-12-31: "less is more"):** Google is asked to read PG, MGEX, MGSD, MG, RE/100 and RG kits only (`GOOGLE_GRADES`, `lib/kits.ts`);
+the other kit pages are `not-google`. Never by stock or price. `tests/kit-indexing.test.ts`.
 
 ## Deploys are gated — do not add `[deploy]` to commit subjects
 

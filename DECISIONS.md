@@ -4530,6 +4530,15 @@ those items."
   the home search and, where three real cases can be bought, the first board of "See what's moving"; the cases list and a set's page open with sealed cases, each
   with its own eBay and TCGplayer button and tag. US$600 and up first, then what most stores have; none past US$4,000; with none to buy, nothing is drawn.
 
+## 2026-12-31 · Google reads the kits people look up by name; other engines keep them all (owner: "less is more")
+
+- Bill: "lets cut down on stuff to make our SEO better - less is more". We listed 1,079 addresses, 1,033 of them kit pages; Google showed 309 kits in 90
+  days, all but one under 20 times, for two clicks, and 7 pages in the last 28 days.
+- `GOOGLE_GRADES` (`lib/kits.ts`): Perfect Grade, MGEX, MGSD, Master Grade, RE/100 and Real Grade kits stay in Google's list (about 210), with the home
+  page, /kits, every grade and scale list, the guides and tools. High Grade, SD, 30 Minutes and ungraded kits say noindex to Google by name only.
+- They stay live, linked and in what IndexNow sends Bing and the others. By grade, never stock or price. To undo: `GOOGLE_GRADES = null`.
+  Read on 10 and 24 January. `tests/kit-indexing.test.ts`.
+
 ## 2026-12-31 · The collection opens as a binder (owner)
 
 Bill: "for the collection as well, I kind of want it to like, feel like a binder ... You can kind of like click on a button and it opens it as a
