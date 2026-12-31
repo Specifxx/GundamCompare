@@ -1,3 +1,5 @@
+import { CaseBuy } from "@/components/CaseBuy";
+import { caseBuyFor } from "@/lib/case-buy";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { windowPoints } from "@/lib/history-access";
 import { freeLows, recordedByMarket } from "@/lib/history-chart";
@@ -119,6 +121,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
   const ads = quickViewAds(p);
   const m = meta();
   const series = historyOf(p);
+  const kase = caseBuyFor(p); // the same set's case, advertised above the prices (owner, 2026-12-31; lib/case-buy.ts)
   const name = shortName(p.name);
   const siblings = byValue(productsInSet(p.setId).filter((x) => x.kind === p.kind));
   const related = relatedPicks(
@@ -265,6 +268,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
               <h2 className="font-display text-xl font-bold">Compare prices</h2>
               <CheckedAgo at={m?.updatedAt} />
             </div>
+            {kase && <CaseBuy data={kase} page="item" className="mb-3" />}
             <PriceTable {...shippedOffers(e.offers)} fx={m?.fx ?? { USD: 1 }} productId={p.id} page="card" amazon={amazon} fetchTcg={fetchTcg} image={p.image ? imageAt(p.image, "200w") : null} product={`${name}${p.number ? ` ${p.number}` : ""}`} checkedAt={m?.updatedAt ?? null} />
               {options.length > 0 && <SetOption options={options} />}
             {/* Fiverr usability review, 2026-11-25: "is this looking at all the pricing, or only the sites you get a commission from?" */}
