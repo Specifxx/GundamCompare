@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-30T23:47:48.839Z",
+ "generatedAt": "2026-12-31T23:46:35.861Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -19,9 +19,9 @@
    "currency": "USD",
    "store": "Impact Gaming Center",
    "image": "https://tcgplayer-cdn.tcgplayer.com/product/619148_200w.jpg",
-   "refCents": 5179,
+   "refCents": 5203,
    "refLabel": "TCGplayer market price",
-   "savingPct": 13
+   "savingPct": 14
   },
   {
    "kind": "preorder",
