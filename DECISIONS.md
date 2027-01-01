@@ -4550,3 +4550,9 @@ pockets or four box pockets a page, set tabs, and a card that comes out of its p
 - It never opens by itself. Motion is transforms only, no blur or mask (they lag phones), and off for reduced motion. The phone's Back button closes it.
 - A sheet's `z-index` is React's: a drag must put its own value back, never "", or a sheet let go half way drops under the pile.
 - Event `binder_open` (items). `tests/binder.test.ts`.
+
+## 2027-01-01 · A guide to the new anime's kits and deck (owner: "All", from the daily ideas)
+
+- `/blog/gundam-rg-xarx-zero-kits-release-dates`: the four dated products of Mobile Suit Gundam RG XARX-ZERO (anime, April 2027) and every shop's
+  live price for the first one. One page, updated as kits get shop listings; no page per kit beyond the kit pages themselves.
+- `{{kit:JAN}}` in a post draws every shop's price for a kit in the shop's own currency (`lib/post-render.ts`, `tests/xarx-zero.test.ts`).

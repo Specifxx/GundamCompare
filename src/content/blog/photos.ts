@@ -22,6 +22,7 @@ export const BLOG_PHOTOS: Record<string, number[]> = {
 
 // Gunpla posts: TCGplayer lists no kits, so the kits' own store photos from data/public/kits.json (hotlinked, as the kit pages do).
 export const BLOG_KIT_PHOTOS: Record<string, string[]> = {
+  "gundam-rg-xarx-zero-kits-release-dates": ["https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hg-xarx-0-gundam-zero-tbase.jpg?v=1792110317"],
   "gunpla-grades-explained-hg-rg-mg-pg-prices": [
     "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hguc-rx-78-2-gundam-revive-00_1.jpg?v=1737663235",
     "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/mg-rx-78-2-gundam-ver-3-0-00_1.jpg?v=1737662037",
