@@ -27,7 +27,7 @@ ${storyTimeline([
   { when: "26 February 2027", title: "Cosmic Crisis (EB02)", text: "The second extra booster, four weeks after Blazing Fist. Packs of 12 at US$4.99.", soon: true },
   { when: "16 April 2027", title: "Unicorn Awakening (ST15)", text: "A bigger starter deck at US$39.99: 50 cards, 25 extra cards, tokens, dice and a bonus pack.", soon: true },
   { when: "23 April 2027", title: "Astral Brightness (GD08)", text: "The eighth main set, a week after the Unicorn deck. Packs of 12 at US$4.99.", soon: true },
-  { when: "16 July 2027", title: "XARX-ZERO (ST16)", text: "A standard starter deck at US$15.99.", soon: true },
+  { when: "16 July 2027", title: `<a href="/blog/gundam-rg-xarx-zero-kits-release-dates">XARX-ZERO (ST16)</a>`, text: "A standard starter deck at US$15.99.", soon: true },
   { when: "30 July 2027", title: "Newtype Resonance (GD09)", text: "The ninth main set. Packs of 12 at US$4.99.", soon: true },
 ])}
 <p>These are Bandai's dates for the US. Japan and the Asian English edition follow one day later. They come from Bandai's own product pages for <a href="https://www.gundam-gcg.com/en/products/gd07.html" rel="nofollow">GD07</a>, <a href="https://www.gundam-gcg.com/en/products/eb02.html" rel="nofollow">EB02</a>, <a href="https://www.gundam-gcg.com/en/products/st15.html" rel="nofollow">ST15</a>, <a href="https://www.gundam-gcg.com/en/products/gd08.html" rel="nofollow">GD08</a>, <a href="https://www.gundam-gcg.com/en/products/st16.html" rel="nofollow">ST16</a> and <a href="https://www.gundam-gcg.com/en/products/gd09.html" rel="nofollow">GD09</a>. Shops can ship a few days either side.</p>

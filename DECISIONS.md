@@ -4560,3 +4560,9 @@ Owner: "are the ads on the sides doing anything? if not we can get rid of them".
 - `GUTTER_ADS_ON` is false on every card site (`components/GutterAds.tsx`). The strip under a page's title (`TitleAds`), eBay and TCGplayer taking
   turns, now shows at every width, where wide windows used to hide it. Home pages keep their hero and browse ads.
 - The rail's code stays, unused, so the switch can go back. `tests/phone-tcg-ads.test.ts` pins it off.
+
+## 2027-01-01 · A guide to the new anime's kits and deck (owner: "All", from the daily ideas)
+
+- `/blog/gundam-rg-xarx-zero-kits-release-dates`: the four dated products of Mobile Suit Gundam RG XARX-ZERO (anime, April 2027) and every shop's
+  live price for the first one. One page, updated as kits get shop listings; no page per kit beyond the kit pages themselves.
+- `{{kit:JAN}}` in a post draws every shop's price for a kit in the shop's own currency (`lib/post-render.ts`, `tests/xarx-zero.test.ts`).

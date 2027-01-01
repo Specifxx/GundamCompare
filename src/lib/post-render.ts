@@ -6,11 +6,13 @@
 //   {{rarity:NAME:N}}        the N most valuable cards of one rarity
 //   {{sealed:SETID}}         the set's sealed products, cheapest in-stock offer
 //   {{card:ID}}              link to a product page with its name
+//   {{kit:JAN}}              every hobby shop's price for one Gunpla kit, in the shop's own currency
 //   {{attrstats:FACET}}      per value of an attribute hub (SITE.cardHubs): cards, median, $10+, most valuable
 import { byValue, priceOf, productById, products, productsInSet, refCents, setById, summaryOf } from "./data";
 import { money, pct } from "./format";
 import { shortName } from "./names";
 import { escapeHtml } from "./html";
+import { kitByJan, kitOffers, kitStoreNames } from "./kits";
 import type { Product } from "./site-types";
 import { facetStats } from "./hubs";
 
@@ -26,6 +28,20 @@ function table(rows: Product[], withSet: boolean): string {
   return `<table><thead><tr><th>#</th><th>Card</th>${withSet ? "<th>Set</th>" : ""}<th>Rarity</th><th>Market</th><th>7d</th></tr></thead><tbody>${tr}</tbody></table>`;
 }
 
+/** Shops with the kit to buy or pre-order today, market by market, each in its own currency. Nobody sells it: says so. */
+function kitTable(jan: string): string {
+  const k = kitByJan(jan);
+  const rows = kitOffers(jan).filter((o) => o.inStock);
+  if (!k || !rows.length) return "<p>No hobby shop we read takes orders for it today.</p>";
+  const names = kitStoreNames();
+  const markets = [...new Set(rows.map((o) => o.market))].sort((a, b) => Number(b === "US") - Number(a === "US") || a.localeCompare(b));
+  const tr = markets
+    .flatMap((m) => rows.filter((o) => o.market === m).sort((a, b) => a.cents - b.cents))
+    .map((o) => `<tr><td><a href="/kit/${k.slug}">${escapeHtml(names[o.source] ?? o.source)}</a></td><td>${o.market}</td><td>${money(o.cents, o.currency)}</td><td>${o.preorder ? "Pre-order" : "Can be ordered"}</td></tr>`)
+    .join("");
+  return `<table><thead><tr><th>Shop</th><th>Country</th><th>Price</th><th>Today</th></tr></thead><tbody>${tr}</tbody></table>`;
+}
+
 export function renderPost(html: string): string {
   return wrapTables(fill(html));
 }
@@ -38,6 +54,7 @@ function wrapTables(html: string): string {
 function fill(html: string): string {
   return html
     .replace(/\{\{price:(\d+)\}\}/g, (_, id) => money(refCents(Number(id))))
+    .replace(/\{\{kit:(\d+)\}\}/g, (_, jan) => kitTable(jan))
     .replace(/\{\{card:(\d+)\}\}/g, (_, id) => {
       const p = productById(Number(id));
       return p ? `<a href="/card/${p.slug}">${escapeHtml(shortName(p.name))}</a>` : "";
