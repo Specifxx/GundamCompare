@@ -4631,3 +4631,14 @@ March 2027 please?" He set the month; the figures and the day are ours, and the 
 - `lib/buy-tier.ts` reads it from words: an ad's own, else the product its row links to, else the page's. An ad never counts as the page it sits
   on. When nothing names a product, nothing is claimed.
 - Case and box numbers on this site start with the release after this. Never compare them with the days before. `tests/buy-tier.test.ts`.
+
+## 2027-01-01: Hidden from Google no longer means hidden from Brave and Claude
+
+Owner, 1 Jan: "we need to capture all of these AEO opportunities". A page held back from Google alone carried
+`<meta name="googlebot" content="noindex, follow">`. Brave, one of the indexes Claude answers from, has no sitemap or IndexNow: it meets
+pages through its own browser, and that code (`brave/web-discovery-project`) throws away a page when the letters "noindex" stand anywhere
+in its `<head>`, without asking which engine they name. Read live the same day: every sealed list sampled carried it.
+The tag now says `none`, Google's documented short form of `noindex, nofollow`. Google's answer is the same, the page stays out; the only
+difference is that it no longer follows that page's links, and the pages we want in Google are linked from the home page and the
+sitemap. Not a header (`X-Robots-Tag: googlebot: noindex`): we could not confirm that Bing reads the name in it. Brave still has to meet
+each page, so this opens the door and promises nothing. Undo: write `{ index: false, follow: true }` back.
