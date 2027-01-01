@@ -23,7 +23,7 @@ test("a kit held back from Google is held back from Google alone, and one with n
   assert.ok(of("everyone").length > 0 && of("not-google").length > 0);
   for (const k of of("not-google")) assert.ok(kitOffers(k.jan).some((o) => o.cents > 0), k.slug);
   assert.deepEqual(robotsFor("everyone"), {}, "no key at all: the site's own tag stays");
-  assert.deepEqual(robotsFor("not-google").robots, { index: true, follow: true, googleBot: { index: false, follow: true } });
+  assert.deepEqual(robotsFor("not-google").robots, { index: true, follow: true, googleBot: "none" });
   assert.deepEqual(robotsFor("nobody").robots, { index: false, follow: true });
 });
 
