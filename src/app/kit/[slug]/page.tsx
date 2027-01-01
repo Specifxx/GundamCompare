@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import { freeLows, recordedByMarket } from "@/lib/history-chart";
 import { notFound } from "next/navigation";
@@ -199,6 +200,7 @@ export default function KitPage({ params }: { params: { slug: string } }) {
               <a className="link font-semibold" rel="sponsored nofollow noopener" target="_blank" href={goHref({ url: ebaySearchUrl(search, "US"), source: "ebay", market: "US" }, pid, "kit_ebay_search")}>Check eBay listings →</a>
               <span className="rounded bg-ink-800 px-1.5 py-0.5 text-[10px] text-muted">Paid link</span>
             </p>
+            <PremiumLine at="item" />
           </section>
           <section className="order-9 min-w-0 lg:order-none prose-site max-w-none text-sm">
             <h2>Where is {k.name} cheapest?</h2>
