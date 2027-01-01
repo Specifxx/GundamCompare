@@ -1,3 +1,4 @@
+import { LaunchAlertRow } from "@/components/LaunchAlertRow";
 import { TitleAds } from "@/components/TitleAds";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
@@ -157,6 +158,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
       />
       {cards.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">Most valuable {s.name} cards</h2><TileGrid items={cards.slice(0, 18)} /></section>)}
       {sealed.length > 0 && (<section><h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">{s.name} booster boxes and sealed</h2><TileGrid items={sealed.slice(0, 12)} /></section>)}
+      <LaunchAlertRow set={s} place="set" />
       {cards.length > 0 && (
         <section>
           <h2 className="mb-4 font-display text-xl font-bold sm:text-2xl">Full {s.name} card list with prices</h2>
