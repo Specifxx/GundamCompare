@@ -24,7 +24,8 @@ test("photo and name, TCGplayer's listings, then eBay's, the price history and t
 test("a phone reads the same order in one column", () => {
   for (const [f] of PAGES) {
     const s = readFileSync(f, "utf8");
-    for (const [k, part] of [[1, 'data-item="head"'], [2, 'data-item="ebay"'], [5, 'data-item="actions"']] as const) assert.match(s, new RegExp(`order-${k} [^\n]*${part}`), f);
+    for (const [k, part] of [[1, 'data-item="head"'], [3, 'data-item="ebay"'], [5, 'data-item="actions"']] as const) assert.match(s, new RegExp(`order-${k} [^\n]*${part}`), f);
+    if (f.includes("/card/")) assert.match(s, /order-2 [^\n]*data-item="tcg"/, "TCGplayer's listings first (owner, 2027-01-02); a kit has none");
     assert.match(s, /id="history" className="order-4 /);
     assert.match(s, /id="prices" className="order-6 /);
   }
