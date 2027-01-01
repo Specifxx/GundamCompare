@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "gundam",
- "generatedAt": "2026-12-31T23:46:35.861Z",
+ "generatedAt": "2027-01-01T23:45:23.941Z",
  "links": {
   "US": {
    "deals": "https://www.gundamcompare.com/black-friday",
@@ -108,15 +108,15 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
-   "title": "HG 1/144 Build Gundam Mk-II",
-   "url": "https://www.gundamcompare.com/kit/hg-1-144-build-gundam-mk-ii",
-   "cents": 2299,
+   "title": "HG 1/144 Altron Gundam",
+   "url": "https://www.gundamcompare.com/kit/hg-1-144-xxxg-01s2-altron-gundam",
+   "cents": 3299,
    "currency": "AUD",
-   "store": "Frontline Hobbies",
-   "image": "https://cdn.shopify.com/s/files/1/0671/4769/4277/files/hgbf-build-gundam-mk-ii-00.jpg?v=1737662588",
-   "refCents": 3750,
+   "store": "HobbyTech Toys",
+   "image": "https://cdn.shopify.com/s/files/1/0727/8355/files/1bdc9b85-80cb-4753-acdb-502a9d7ddc69.webp?v=1762287243",
+   "refCents": 5495,
    "refLabel": "median store price",
-   "savingPct": 39
+   "savingPct": 40
   },
   {
    "kind": "deal",
