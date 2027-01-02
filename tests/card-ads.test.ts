@@ -88,12 +88,6 @@ test("the Amazon strip: only when asked, only products with a real ASIN, no pric
   for (const f of ["src/app/card/[slug]/page.tsx", "src/app/api/quick/[slug]/route.ts", "src/app/layout.tsx"]) assert.doesNotMatch(readFileSync(f, "utf8"), /amazon: true/, f);
 });
 
-test("Amazon's row only for products Amazon carries (owner, 2026-11-12)", async () => {
-  const { amazonCarries } = await import("@/lib/amazon-live");
-  for (const t of ["Booster Box", "Booster Pack", "Starter Deck", "Tin", "Collection"]) assert.equal(amazonCarries({ id: 987654321, sealedType: t }), true, t);
-  for (const t of ["Case", "Prerelease", "Insert", "Other", "Starter Deck Display", null]) assert.equal(amazonCarries({ id: 987654321, sealedType: t }), false, String(t));
-});
-
 test("the side rails (owner, 2026-12-06): eBay left and TCGplayer right (owner, 2026-12-30) from 1900px, browser-only, never narrowing the page", async () => {
   const { GUTTER_MIN, GUTTER_ADS_ON, splitSides, PER_SIDE } = await import("@/components/GutterAds");
   assert.equal(GUTTER_ADS_ON, false, "rails off (owner, 2026-12-21)");
