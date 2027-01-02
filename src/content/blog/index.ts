@@ -15,6 +15,7 @@ import { post as deckBuild } from "./deck-build-box-vs-box";
 import { post as releaseDates2027 } from "./release-dates-2027";
 import { post as xarxZero } from "./xarx-zero";
 
-export const POSTS: Post[] = [gd07List, xarxZero, releaseDates2027, deckBuild, grades, blazingFist, gd06VsGd05, blackFriday, fakeCards, sixSetsIn, giftGuide, banList, rarities, whereToBuy, boxOrSingles];
+import { post as msrpGuide } from "./msrp";
+export const POSTS: Post[] = [msrpGuide, gd07List, xarxZero, releaseDates2027, deckBuild, grades, blazingFist, gd06VsGd05, blackFriday, fakeCards, sixSetsIn, giftGuide, banList, rarities, whereToBuy, boxOrSingles];
 // Retired 2026-12-18 (sealed only): the six set-chase posts, the most expensive cards, colours by price and the GD06 card
 // list were card price tables; their URLs 301 to the set or /sealed (next.config.js RETIRED).

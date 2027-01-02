@@ -38,6 +38,7 @@ export const post: Post = {
 <li><b>You are deciding between sets:</b> <a href="/blog/stardust-trails-vs-freedom-ascension-booster-box">Stardust Trails vs Freedom Ascension</a> compares the two newest boxes.</li>
 </ul>
 <p>Prices are each store's own, before postage. Add delivery before you decide.</p>
+<p>List prices for every pack, box and deck are on <a href="/blog/gundam-card-game-msrp-packs-boxes-starter-decks">the Gundam Card Game MSRP page</a>.</p>
 `,
   faq: [
     { q: "What is in the Gundam Card Game Deck Build Box Freedom Ascension?", a: "125 reprint cards (25 per colour), 4 Freedom Ascension packs, a half storage box, 10 resource cards, 2 token cards, a bonus pack with 1 of 3 exclusive EX Base cards, a rule/playsheet and a damage counter (Bandai)." },

@@ -74,6 +74,7 @@ ${storyFigures([
 <li><b>Offered a price in person?</b> Check it with <a href="/tools/is-this-a-good-price">Is this a good price?</a></li>
 </ul>
 <p>For how the first year went set by set, read <a href="/blog/gundam-card-game-market-six-sets-in">Six sets in</a>. Every set shops are taking orders for is on the <a href="/preorders">pre-orders page</a>.</p>
+<p>What each product should cost: <a href="/blog/gundam-card-game-msrp-packs-boxes-starter-decks">Gundam Card Game MSRP for packs, boxes and decks</a>.</p>
 `,
   faq: [
     { q: "When does Gundam Card Game GD07 come out?", a: "Blazing Fist (GD07) releases on 29 January 2027 in the US and on 30 January in Japan and Asia, by Bandai's product pages." },
