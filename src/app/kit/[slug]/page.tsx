@@ -181,7 +181,7 @@ export default function KitPage({ params }: { params: { slug: string } }) {
           </dl>
         </div>
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6" data-item="main">
-          <div className="order-2 min-w-0 empty:hidden lg:order-none" data-item="ebay"><QuickEbayListings page ads={ads} query={search} productId={pid} /></div>
+          <div className="order-3 min-w-0 empty:hidden lg:order-none" data-item="ebay"><QuickEbayListings page ads={ads} query={search} productId={pid} /></div>
           {/* The cheapest in-stock shop price in the visitor's market, recorded daily from 2026-11-20 (shops only, never eBay or
               Amazon). Drawn once the kit has a recorded day. */}
           {Object.keys(lows).length > 0 && (
