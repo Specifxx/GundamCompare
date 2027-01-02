@@ -70,8 +70,8 @@ const waysIn = (): Way[] => [
   SITE.boxesPerCase ? { href: "/sealed#cases", label: "Cases", icon: "pack" as const } : { href: "/sealed", label: "Sealed", icon: "pack" as const },
   ...(SITE.kits && kitsOn() ? [{ href: "/kits", label: "Gunpla kits", icon: "gift" as const }] : []),
   { href: "/tools/deal-finder", label: "Deals", icon: "tag" },
-  { href: "/sets", label: "Sets", icon: "sets" },
   { href: "/preorders", label: "Pre-orders", icon: "calendar" },
+  { href: "/events", label: "Events", icon: "calendar" },
 ];
 
 // The page (owner, 2026-12-28; DECISIONS.md): the full-screen hero with cards falling through its light; the two browse ads; ONE section of
