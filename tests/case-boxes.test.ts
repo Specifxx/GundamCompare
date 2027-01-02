@@ -24,6 +24,8 @@ test("the sealed page sells cases, the home page leads there, the buy block says
   assert.match(readFileSync("src/components/SealedQuickBuy.tsx", "utf8"), /data-per-box/);
 });
 
-test("the buy block never shows a dearer shop over TCGplayer in the same currency", () => {
-  assert.match(readFileSync("src/components/SealedQuickBuy.tsx", "utf8"), /tcg\.currency === local\.currency && tcg\.cents < local\.cents/);
+test("the buy block leads with TCGplayer (owner, 2027-01-02) and still names a shop's lower price", () => {
+  const s = readFileSync("src/components/SealedQuickBuy.tsx", "utf8");
+  assert.match(s, /const paid = paidFirst \|\| !!tcg;/);
+  assert.match(s, /local\.currency !== tcg\.currency \|\| local\.cents < tcg\.cents/);
 });
