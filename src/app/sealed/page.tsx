@@ -1,3 +1,4 @@
+import { RegionLine } from "@/components/RegionLine";
 import { TitleAds } from "@/components/TitleAds";
 import { MoreRow } from "@/components/MoreRow";
 import { CARD_PAGE } from "@/lib/google-cards";
@@ -47,6 +48,7 @@ export default function Sealed() {
         <PageFan srcs={byValue(sealed).map((p) => p.image)} />
         <h1 className="list-h1 font-display text-3xl font-black">{heading}</h1>
         <AnswerLine lines={homeLine(heading)} tail="Newest sets first within each type." className="mt-2 max-w-3xl text-muted" />
+        <RegionLine />
         <TitleAds />
       </header>
       <div className="flex flex-col gap-4">

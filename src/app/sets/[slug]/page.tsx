@@ -1,4 +1,5 @@
 import { LaunchAlertRow } from "@/components/LaunchAlertRow";
+import { RegionLine } from "@/components/RegionLine";
 import { TitleAds } from "@/components/TitleAds";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
@@ -147,6 +148,7 @@ export default function SetPage({ params }: { params: { slug: string } }) {
         {preorderSetList().some((x) => x.id === s.id) && (
           <p className="mt-2"><Link className="link font-semibold" href={preorderPath(s)}>{isPreorder(s) ? `${s.name} pre-order prices at every store →` : `${s.name} booster box prices at every store →`}</Link></p>
         )}
+        <RegionLine />
         <TitleAds own={pageAds({ setId: s.id, fill: true, limit: 10 }).tcgplayer} about={{ id: s.id, name: s.name }} />
       </header>
       </div>

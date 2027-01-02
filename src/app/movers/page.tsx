@@ -1,3 +1,4 @@
+import { RegionLine } from "@/components/RegionLine";
 import { TitleAds } from "@/components/TitleAds";
 import { PremiumLine } from "@/components/plans/PremiumLine";
 import { CARD_PAGE } from "@/lib/google-cards";
@@ -36,6 +37,7 @@ export default function Movers() {
           <Link className="link" href="/hot-100">This week&apos;s {SITE.gameShort} Hot 100 →</Link>
           <ShareButton path="/movers" name={`${SITE.gameShort} price movers`} medium="movers" text={`This week's biggest ${SITE.gameShort} price moves, from daily TCGplayer market prices`} />
         </div>
+        <RegionLine />
         <TitleAds />
       </header>
       <MoversTable rows={tableRows(w, mo)} noun="products" />

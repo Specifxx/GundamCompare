@@ -15,6 +15,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { IN } from "@/components/SaleSeasonPage";
 import { listRegions } from "@/lib/sale-seasons";
 import { FamilyCluster } from "@/components/FamilyCluster";
+import { RegionLine } from "@/components/RegionLine";
 
 export const revalidate = 86400; // data only changes with a release (DECISIONS.md, "Vercel cost")
 
@@ -49,6 +50,7 @@ export default function Kits() {
         </p>
         <div className="mt-2"><CheckedAgo at={kitsUpdatedAt()} /></div>
         <div className="mt-4 max-w-xl"><KitSearch /></div>
+        <RegionLine />
       </header>
       <MoreRow>
         <nav aria-label="Grades" className="scroller type-row sm:flex-wrap">
