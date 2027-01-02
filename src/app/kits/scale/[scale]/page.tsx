@@ -11,6 +11,7 @@ import { InlineAds } from "@/components/InlineAds";
 import { KitGrid } from "@/components/KitTile";
 import { KitPrice } from "@/components/KitPrice";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamic = "force-dynamic"; // one CDN copy per URL (next.config.js CDN_PAGES), never ISR
 
@@ -39,6 +40,7 @@ export default function ScalePage({ params }: { params: { scale: string } }) {
         <h1 className="list-h1 font-display text-3xl font-black">{h.scale} scale {SITE.kits.label} prices</h1>
         <AnswerLine lines={kitsLines(h.items)} className="mt-2 max-w-3xl text-muted" />
         <p className="mt-2 text-sm text-muted">{h.items.length.toLocaleString("en-US")} kits below, the ones most shops have first.</p>
+        <RegionLine />
       </header>
       <MoreRow>
         <nav aria-label="Scales" className="scroller type-row sm:flex-wrap">

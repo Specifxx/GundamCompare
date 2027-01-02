@@ -1,3 +1,4 @@
+import { RegionLine } from "@/components/RegionLine";
 import { TitleAds } from "@/components/TitleAds";
 import { CARD_PAGE } from "@/lib/google-cards";
 import { robotsFor } from "@/lib/robots-meta";
@@ -122,6 +123,7 @@ export default function PreorderRelease({ params }: { params: { slug: string } }
           {sealed.length > 0 ? " · " : null}
           <Link className="link" href={`/sets/${s.slug}`}>All {s.name} boxes and packs →</Link>
         </p>
+        <RegionLine />
         <TitleAds />
         {copy && copy.facts.length > 0 && (
           <dl className="mt-5 grid max-w-3xl grid-cols-2 gap-3 md:grid-cols-4">
